@@ -266,8 +266,63 @@ go viral | стати вірусним | Videos about cats often go viral.`;
 function parse(txt,d){let c="Words";const out=[];txt.split("\n").forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith("#")){c=l.slice(1).trim();return}const p=l.split("|").map(s=>s.trim());if(p.length>=2)out.push({en:p[0],ua:p[1],ex:p[2]||"",cat:c,d,k:d+"|"+p[0]})});return out}
 
 /* ---------- storage ---------- */
+const BASE_1B=`# Appearance
+curly hair | кучеряве волосся | She has short curly hair.
+straight hair | пряме волосся | He has long straight hair.
+bald | лисий | My uncle is completely bald.
+a beard | борода | He has a beard and a moustache.
+well-built | міцної статури | He's tall and well-built.
+slim | стрункий | She's slim and quite tall.
+a bit overweight | трохи повний | He's a bit overweight but very fit.
+average height | середнього зросту | She's average height with dark hair.
+good-looking | гарний на вигляд | Her brother is very good-looking.
+blue-eyed | блакитноокий | He was a blue-eyed boy with freckles.
+in her forties | їй за сорок | She's in her forties, I think.
+# Personality
+talkative | балакучий | He's very talkative — he never stops!
+generous | щедрий | She's generous with her time.
+mean | скупий (брит.) | He's a bit mean — he never pays.
+hard-working | працьовитий | She's really hard-working.
+shy | сором'язливий | He's shy with people he doesn't know.
+easy-going | легкий у спілкуванні | My dad is very easy-going.
+bossy | любить командувати | My sister can be a bit bossy.
+reliable | надійний | Tom is reliable — you can count on him.
+sensible | розсудливий | That was a sensible decision.
+sensitive | чутливий | She's very sensitive to criticism.
+stubborn | упертий | He's as stubborn as a mule.
+# Big Five
+adventurous | сміливий, відкритий до нового | She's adventurous and loves travelling.
+cautious | обережний | He's cautious with money.
+conscientious | сумлінний | A conscientious student checks every detail.
+outgoing | товариський | She's outgoing and makes friends easily.
+reserved | стриманий | He's quite reserved at first.
+trusting | довірливий | She's too trusting with strangers.
+suspicious | підозріливий | Detectives have to be suspicious.
+# Character collocations
+speak your mind | казати, що думаєш | She always speaks her mind at meetings.
+lose your temper | втратити самовладання | Don't lose your temper with the printer.
+keep a secret | тримати таємницю | Can you keep a secret?
+take risks | ризикувати | Adventurous people like to take risks.
+break the rules | порушувати правила | Rebels often break the rules.
+meet deadlines | вкладатися в терміни | Conscientious people meet deadlines.
+take responsibility | брати відповідальність | A good leader will take responsibility.
+# Describing people
+What does she look like? | Як вона виглядає? | What does she look like? — She's tall.
+What's she like? | Яка вона (за характером)? | What's she like? — She's very kind.
+look like | бути схожим (зовні) | You look like your mother.
+tend to | мати схильність | He tends to work late.
+have a habit of | мати звичку | She has a habit of interrupting.
+come across as | справляти враження | He can come across as cold.
+hardly ever | майже ніколи | I hardly ever eat meat.
+# From the reading
+piercing eyes | пронизливі очі | Holmes has sharp, piercing eyes.
+stained | заплямований | His hands are stained with ink.
+regular habits | сталий розпорядок | He's quiet and has regular habits.
+first impression | перше враження | My first impression of her was good.
+snap judgement | миттєве судження | Don't make a snap judgement.
+trustworthy | вартий довіри | Does his face look trustworthy?`;
 /* ---------- decks: add a new lesson = add one object here ---------- */
-const DECKS=[{id:"pre-1A",title:"Pre-Int 1A · All about you",text:BASE}];
+const DECKS=[{id:"pre-1A",title:"Pre-Int 1A · All about you",text:BASE},{id:"pre-1B",title:"Pre-Int 1B · Looking good",text:BASE_1B}];
 const KEY="wb-b2";let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 S.st=S.st||{};S.own=S.own||[];S.star=S.star||[];S.best=S.best||0;S.page=S.page||1;S.deck=S.deck||"all";
 try{const q=new URLSearchParams(location.search).get("deck");if(q&&DECKS.some(d=>d.id===q))S.deck=q}catch(e){}
@@ -383,7 +438,10 @@ ex.mist=()=>{const items=shuffle(X("mist")).slice(0,10);runMC("mist",items,it=>(
 const SIT=[["Колега назвав прізвище, а ти не розчула.",["Sorry, can you repeat that, please?","Sorry, can you say again?","Repeat, please you?"]],["Хочеш дізнатися, як пишеться ім'я нового студента.",["How do you spell your name?","How your name is spelled you?","How do you write letters your name?"]],["Тебе питають, чи працюєш ти у вихідні, а відповідь — по-різному.",["It depends.","It's depending.","Depends of."]],["Ти розповіла про своє хобі й хочеш повернути питання.",["What about you?","And about you?","What you?"]],["Пропонуєш колегам перепочити після довгого засідання.",["Let's take a break.","Let's do a break.","Let's make a break."]],["Дзвониш у готель перед конференцією: у тебе вже є бронь.",["I have a reservation for two nights.","I have a reservation on two nights.","I am reserved for two nights."]],["Питаєш студента, чи ладнає він із групою.",["Do you get on with your group?","Are you get on with your group?","Do you get with your group on?"]],["Знайомий на конференції говорить трьома мовами; питаєш, яка в нього рідна.",["What's your mother tongue?","What your mother tongue is?","What does your mother tongue?"]],["Хочеш дізнатися, де колега читає новини.",["Where do you read the news?","Where you read the news?","Where do you read news the?"]],["Пояснюєш іноземному колезі, чим займаєшся як науковиця.",["I do research on detective fiction.","I make research on detective fiction.","I do a research about detective fiction."]]];
 ex.sit=()=>{runMC("sit",shuffle(X("sit")).slice(0,8),it=>({q:`<div class="q">${esc(it[0])}</div>`,o:shuffle(it[1]),a:it[1][0],say:it[1][0]}),"sit")};
 
-const XDATA={"pre-1A":{forks:FORKS,mist:MIST,sit:SIT}};
+const FORKS_1B=[["___ your temper","lose","miss"],["___ a secret","keep","hold"],["___ risks","take","make"],["___ the rules","break","cross"],["___ deadlines","meet","reach"],["___ your mind","speak","say"],["___ responsibility","take","make"],["she ___ like her mum","looks","is look"],["he ___ to work late","tends","is tend"],["___ ever (almost never)","hardly","hard"],["curly ___ hair","dark","dark-haired"],["a blue-___ boy","eyed","eyes"],["as stubborn as a ___","mule","horse"],["she ___ glasses","wears","carries"]];
+const MIST_1B=[["He have two sisters.","He has two sisters."],["She doesn't likes jazz.","She doesn't like jazz."],["What is she look like?","What does she look like?"],["I go always to work by bus.","I always go to work by bus."],["He hardly ever goes out.",""],["I am agree with you.","I agree with you."],["She is often late.",""],["My sister studys medicine.","My sister studies medicine."],["He looks his father.","He looks like his father."],["Does he wear glasses?",""],["She's very sensible — she cries at films.","She's very sensitive — she cries at films."],["He tends to work late.",""],["She hardly never calls me.","She hardly ever calls me."],["My boss is very mean — he never pays.",""]];
+const SIT_1B=[["Колега питає, яка ваша нова завідувачка за характером.",["She's friendly but very demanding.","She looks like friendly.","She likes friendly."]],["Тебе просять описати незнайомця, якого ти бачила біля кафедри.",["He's tall and well-built, with short grey hair and glasses.","He's tall and well-built, with grey short hair and glasses.","He has tall and well-built, short grey hair."]],["Хочеш м'яко сказати, що студент не дуже старанний.",["He isn't very hard-working.","He's very lazy.","He is lazy man."]],["Подруга схожа на свою маму зовні.",["You look like your mum.","You look your mum.","You are look like your mum."]],["Твій колега завжди перебиває — і це дратує.",["He's always interrupting me!","He always is interrupting me!","He interrupts me always."]],["Пояснюєш, що людина справляє враження холодної, але насправді добра.",["She comes across as cold, but she's very kind.","She looks like cold, but she's very kind.","She comes across cold, but kind she is."]],["Питаєш про здоров'я маминої подруги.",["How is she?","What is she like?","What does she like?"]],["Описуєш, як часто бачишся з братом (раз на місяць).",["I see my brother once a month.","I see once a month my brother.","I once a month see my brother."]]];
+const XDATA={"pre-1A":{forks:FORKS,mist:MIST,sit:SIT},"pre-1B":{forks:FORKS_1B,mist:MIST_1B,sit:SIT_1B}};
 function X(n){const ids=S.deck==="all"?DECKS.map(d=>d.id):[S.deck];let a=ids.flatMap(i=>(XDATA[i]||{})[n]||[]);if(!a.length)a=Object.values(XDATA).flatMap(x=>x[n]||[]);return a}
 /* ---------- 11 own words ---------- */
 function drawCats(){$("aC").innerHTML=CATSf().concat(["My words"]).map(c=>`<option ${c==="My words"?"selected":""}>${esc(c)}</option>`).join("")}drawCats();

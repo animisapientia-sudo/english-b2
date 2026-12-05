@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1B Looking good</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lively, observant — a police sketch artist's studio crossed with a portrait gallery
+   IDEA: the identikit: a face assembled from features, words for each part
+   PICTURE: an SVG identikit face that changes as you choose features (hero, labelling, game)
+   COLOUR and TYPE: white + deep plum band, sunflower highlights, coral for "not yet"; Bebas Neue + Source Sans 3
+   LAYOUT: sticky plum band with page numbers, one task per page, Back / Next */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141018);--panel:light-dark(#ffffff,#1d1724);--ink:light-dark(#1f1726,#efe9f3);--soft:light-dark(#625a6b,#a99fb3);--line:light-dark(#e6dfea,#33293d);--plum:light-dark(#4a2350,#c79bd4);--plum2:light-dark(#f4ecf6,#2a1f33);--sun:light-dark(#f2b705,#f5c842);--cor:light-dark(#d9434f,#ff7d87);--ok:light-dark(#1d7a5c,#5fd3a8);--bad:light-dark(#d9434f,#ff7d87)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1;text-wrap:balance;margin:0 0 .35em}
+h1{font-size:clamp(46px,7vw,72px)}h2{font-size:clamp(36px,4.6vw,48px)}h3{font-size:26px;margin-top:.8em}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--plum);background:var(--panel);border-radius:999px;padding:8px 18px;min-height:44px;font-weight:700}
+button:hover{background:var(--plum2)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button.main{background:var(--plum);color:light-dark(#fff,#141018)}
+select,input[type=text],textarea{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 10px;font-size:16px;min-height:44px}
+a{color:var(--plum);font-weight:600}
+.hint{font-style:italic;color:var(--soft);margin:.1em 0 .9em}
+.ok{color:var(--ok)!important;border-color:var(--ok)!important}.bad{color:var(--bad)!important;border-color:var(--bad)!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px);margin:14px 0}
+.tag{display:inline-block;background:var(--sun);color:#1f1726;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.res{font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--plum);color:light-dark(#fff,#141018);padding:8px max(4vw,12px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.bar a{color:inherit;text-decoration:none;white-space:nowrap}
+.bar b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:26px;letter-spacing:.04em}
+.nums{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+.nums button{min-height:34px;min-width:34px;padding:0 8px;border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;font-size:14px;opacity:.75}
+.nums button.on{background:var(--sun);border-color:var(--sun);color:#1f1726;opacity:1}.nums button.done{opacity:1}
+.score{font-size:14px;white-space:nowrap}
+main{max-width:1060px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 110px}
+.pg{display:none}.pg.on{display:block;animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;padding:10px max(4vw,12px);z-index:5}
+details.key{margin-top:18px;border:2px dashed var(--line);border-radius:14px;padding:6px 14px}
+details.key summary{cursor:pointer;font-weight:700;color:var(--plum);min-height:40px;display:flex;align-items:center}
+details.key li{margin:.25em 0}
+audio{width:100%;max-width:520px;margin:6px 0}
+.face svg{width:100%;height:auto;display:block}
+.wl{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0}
+.wl span{display:flex;flex-direction:column;align-items:center;cursor:pointer;border-bottom:2px dotted var(--plum);padding:2px 4px}
+.wl em{font-size:13px;color:var(--soft)}
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:10px;border:2px dashed var(--line);border-radius:14px;margin-bottom:12px}
+.chip{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 11px;min-height:40px;font-weight:600;font-size:15.5px}.chip.sel{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun) inset}
+.bins{display:grid;gap:10px;margin-bottom:10px}.bin{border:2px solid var(--line);border-radius:14px;padding:10px;min-height:96px;background:var(--panel);cursor:pointer}.bin h4{margin:0 0 8px;font-size:15px;color:var(--plum)}.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+.src{font-size:13px;font-weight:700;color:var(--plum);border:2px solid var(--plum);border-radius:999px;padding:1px 10px;display:inline-block;margin-bottom:8px}
+</style>
+<div class="bar"><a href="../index.html" title="Усі уроки">← Усі уроки</a><b>1B · Looking good</b><div class="nums" id="nums"></div><span class="score" id="sc"></span></div>
+<main>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
+.frame{background:var(--plum2);border-radius:24px;padding:18px;position:relative}
+.frame .lbl{position:absolute;left:18px;bottom:14px;font-family:"Bebas Neue",sans-serif;font-size:22px;color:var(--plum);background:var(--panel);border-radius:8px;padding:2px 10px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.skills span{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:30px;padding:3px 12px 3px 4px;font-size:14px;font-weight:700}
+.skills i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:14px}.plan ol{margin:.3em 0;padding-left:1.3em}
+.fact{border-left:6px solid var(--sun);padding-left:14px}
+@media(max-width:720px){.hero,.plan{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="s-brief" data-t="Brief">
+ <div class="hero">
+  <div>
+   <span class="tag">English File 5e Pre-Int · File 1 · Lesson B</span>
+   <h1>Looking good</h1>
+   <p>Present simple · describing people: appearance and personality · final -s / -es. Learn to describe anyone so precisely that a sketch artist could draw them — and to say what they're really like.</p>
+   <p class="hint">Повторюємо present simple на рівні B1 і йдемо далі до B2: звички (tend to, will, always + -ing), stative verbs, складні прикметники, модель особистості Big Five.</p>
+   <div class="skills"><span><i style="background:var(--plum)">G</i>Grammar</span><span><i style="background:#b0730a">V</i>Vocabulary</span><span><i style="background:#1d7a5c">P</i>Pronunciation</span><span><i style="background:#2f5fb3">L</i>Listening</span><span><i style="background:#8a3b8f">R</i>Reading</span><span><i style="background:#c2410c">W</i>Writing</span></div>
+  </div>
+  <div class="frame"><div class="face" id="heroFace"></div><span class="lbl">Suspect #1B</span></div>
+ </div>
+ <div class="card"><h3 style="margin-top:0">Can-do</h3><ol>
+  <li>I can describe a person's appearance and personality in detail and ask <i>What does she look like? / What's she like?</i></li>
+  <li>I can use the present simple for habits and states, with adverbs of frequency in the right place.</li>
+  <li>I can pronounce final -s / -es correctly: /s/, /z/, /ɪz/.</li>
+  <li>I can write a structured description of a person (B2 level).</li></ol>
+  <p class="hint">Наприкінці (остання сторінка) відміть кожен пункт: «без підручника / з опорою / ще ні».</p></div>
+ <div class="plan">
+  <div class="card"><h3 style="margin-top:0">Session 1 · ≈80 min</h3><ol start="2"><li>Warm-up + listening 1.8: Adam and Mel — 10'</li><li>Appearance: label the identikit — 10'</li><li>Personality cards — 10'</li><li>look / look like / be like — 5'</li><li>Present simple: discover — 5'</li><li>Present simple: the full picture — 15'</li><li>Where does the adverb go? — 8'</li><li>-s / -es sounds — 7'</li><li>Translate into English — 10'</li></ol></div>
+  <div class="card"><h3 style="margin-top:0">Session 2 · ≈90 min</h3><ol start="11"><li>Listening 1.14–1.15: a blind date — 15'</li><li>Reading: Watson's notebook — 20'</li><li>Big Five personality (Roadmap B2) — 15'</li><li>Game: the sketch artist — 10'</li><li>Writing: a person who influenced you — 30'</li><li>Extra reading (weekend): first impressions — 15'</li><li>Case closed — 5'</li></ol><p class="hint">Окремо: Workbook 1B (15'), щодня 10' у <a href="../wordbank.html?deck=pre-1B">Word Bank</a>, у вихідні — Vocabulary in Use Upper-Int, Units 7–8.</p></div>
+ </div>
+ <div class="card fact"><b>Fun fact.</b> Police identikits began as transparent sheets: in the 1950s an American detective, Hugh McDonald, created a kit of hundreds of drawn eyes, noses, chins and hairlines that a witness could combine into a face. Today's software does the same — but the witness still needs the words.</div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Урок іде за алгоритмом із плану. Нове: на кожному уроці тепер є матеріали з Roadmap B2 (позначка «Roadmap B2»), Successful Writing (письмо) і кроки «до B2».</li>
+  <li>Аудіо з підручника: кнопка «Підключити папку з аудіо підручника» на сторінках з аудіо (треки 1.8–1.15).</li>
+  <li>Повторення 1A: на сторінці 2 — питання з порядком слів QuASI, а з 1A ти вже знаєш <i>What's she like?</i></li>
+ </ul></details>
+</section>
+
+<style>
+.tick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tick button{border-radius:10px;border-color:var(--line);font-weight:600;min-height:40px;padding:5px 12px}
+.tick button.sel{background:var(--plum);color:light-dark(#fff,#141018);border-color:var(--plum)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .card{margin:0}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="s-adam" data-t="Adam & Mel">
+ <span class="tag">Warm-up · Listening 1.8</span>
+ <h2>Tell me about him</h2>
+ <div class="card"><b>Warm-up (from 1A).</b> Put the words in order and ask the questions aloud. Then answer them about a member of your family.
+  <p class="hint">Розминка: питання з уроку 1A. Склади, скажи вголос і відповідай про когось із родини.</p>
+  <div id="wu"></div><div class="row"><button class="main" onclick="checkWu()">Check</button><span class="res" id="wur"></span></div></div>
+ <div class="card"><p><b>Listen to two friends talking about their brother and sister. Tick everything you hear about Adam and about Mel.</b></p>
+  <p class="hint">Послухай двічі: спершу зовнішність, потім характер. Познач лише те, що чуєш.</p>
+  <audio controls preload="none" data-track="1-8"></audio>
+  <div class="two"><div class="card"><h3 style="margin-top:0">Adam</h3><div class="tick" id="tkA"></div></div><div class="card"><h3 style="margin-top:0">Mel</h3><div class="tick" id="tkM"></div></div></div>
+  <div class="row" style="margin-top:10px"><button class="main" onclick="checkTick()">Check</button><span class="res" id="tkr"></span></div></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Розминка: Do you have any brothers or sisters? · What does he look like? · What's she like? · Who does she look like? · How often do you see them?</li>
+  <li>Adam: quite tall, well-built, bald, big dark eyes, warm and friendly, always smiling. Mel: not very tall, slim, very long blonde hair, green eyes, quiet and serious, very funny.</li>
+  <li>Зверни увагу: <i>She's not thin, but slim</i> — slim звучить як комплімент; <i>fat</i> — неввічливо, краще <i>a bit overweight / well-built</i>. Blonde — про жінок, blond — про чоловіків.</li>
+  <li>Скрипт — SB p.127. Друге прослуховування — зі скриптом: випиши 5 фраз (I'd say he's…, he goes to the gym a lot, he always has a smile on his face…).</li>
+ </ul></details>
+</section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.lab .stage{position:relative;background:var(--plum2);border-radius:20px;padding:10px}
+.spot{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px dashed var(--plum);background:color-mix(in srgb,var(--panel) 70%,transparent);font-weight:700;font-size:13px;padding:0;min-height:0;display:grid;place-items:center}
+.spot.done{border-style:solid;background:var(--ok);color:#fff;border-color:var(--ok)}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.words button{border-radius:10px;border-color:var(--line);min-height:40px;padding:5px 12px}
+.words button.sel{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun) inset}.words button.used{opacity:.35}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.order span{border-radius:8px;padding:6px 10px;font-weight:700}
+@media(max-width:720px){.lab{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="s-app" data-t="Appearance">
+ <span class="tag">Vocabulary · appearance</span>
+ <h2>What does he look like?</h2>
+ <p><b>Tap a word, then tap the number on the picture where it belongs.</b></p>
+ <p class="hint">Підпиши фоторобот: тапни слово, потім номер на малюнку. Кожне слово — з 🔊 у ключі нижче.</p>
+ <div class="lab"><div class="stage" id="labStage"></div>
+  <div><div class="words" id="labWords"></div><p class="res" id="labR" style="margin-top:12px"></p>
+   <div class="card"><b>Using two or more adjectives</b>
+    <div class="order"><span style="background:var(--sun);color:#1f1726">length / size</span><span style="background:var(--plum);color:#fff">style</span><span style="background:#1d7a5c;color:#fff">colour</span><span style="background:var(--line)">hair</span></div>
+    <p style="margin:.3em 0"><i>long straight dark hair · short curly grey hair · big brown eyes</i></p>
+    <p class="hint">Порядок: довжина → форма → колір. В аудіо 1.9 можна почути й <i>curly dark hair</i> — у живій мові це гнучкіше.</p></div></div></div>
+ <div class="card"><b>Listen and repeat (1.9).</b> <span class="hint">Зверни увагу: height /haɪt/, weight /weɪt/, beard /bɪəd/, straight /streɪt/.</span>
+  <audio controls preload="none" data-track="1-9"></audio></div>
+ <div class="card"><b>Step up to B2: compound adjectives</b>
+  <p><i>a <b>curly-haired</b> woman · a <b>blue-eyed</b> boy · a <b>well-built</b> man · <b>broad-shouldered</b> · <b>good-looking</b> · <b>middle-aged</b> · <b>in his (early/mid/late) forties</b></i></p>
+  <p class="hint">Прикметник + іменник + -ed: blue eyes → blue-eyed. Перед іменником — з дефісом (a well-dressed man), після дієслова — часто без (He's always well dressed). — English Vocabulary in Use Upper-Int, Unit 74.</p></div>
+ <details class="key"><summary>Ключі й методика</summary><ul id="labKey"></ul></details>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.fc{perspective:900px;height:196px;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:14px;display:flex;flex-direction:column;border:2px solid var(--line);background:var(--panel)}
+.fc .f{justify-content:center;align-items:center;text-align:center;border-left:10px solid var(--plum)}
+.fc .f b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:30px;letter-spacing:.03em}
+.fc .f small{color:var(--soft);font-size:14px}
+.fc .b{transform:rotateY(180deg);font-size:14.5px;gap:4px;border-left:10px solid var(--sun)}
+.fc .b em{color:var(--soft)}.fc .b .up{color:var(--plum);font-weight:700}
+.fc .b .row button{min-height:36px;padding:3px 10px;font-size:13px}
+.added{background:var(--plum2)!important}
+.mini2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:720px){.mini2{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="s-pers" data-t="Personality">
+ <span class="tag">Vocabulary · personality</span>
+ <h2>What's she like?</h2>
+ <p><b>Look at the adjective, say its opposite, then flip the card. Add the ones you want to learn to My List.</b></p>
+ <p class="hint">На лицевому боці — прикметник, на звороті — протилежність, переклад, приклад і крок до B2.</p>
+ <div class="cards" id="cards"></div>
+ <div class="card"><b>Listen and repeat (1.10)</b><audio controls preload="none" data-track="1-10"></audio></div>
+ <div class="card"><h3 style="margin-top:0">Opposites with prefixes · Destination B2 style</h3>
+  <p class="hint">Заперечні префікси: un-, in-, im- (перед m, p), ir- (перед r), il- (перед l), dis-. Розклади прикметники за префіксом.</p>
+  <div class="sorter" id="sortP"></div>
+  <div class="row"><button class="main" onclick="sorters.sortP.check()">Check</button><button onclick="sorters.sortP.reset()">Reset</button><span class="res" id="sortPr"></span></div></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Префікси: un- friendly, reliable, kind, ambitious · in- sensitive, considerate, tolerant · im- patient, polite, mature · ir- responsible · dis- honest, organised, loyal.</li>
+  <li>Пастка: <b>sensible</b> = розсудливий, <b>sensitive</b> = чутливий. <b>Mean</b> у британській англійській = скупий (американською — злий).</li>
+  <li>Кажи м'якше: замість <i>He's lazy</i> — <i>He can be a bit lazy / He isn't very hard-working</i>. Так англійці описують недоліки.</li>
+ </ul></details>
+</section>
+
+<style>
+.lk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 14px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+@media(max-width:640px){.lk{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="s-look" data-t="look / like">
+ <span class="tag">Language focus · four questions</span>
+ <h2>Look, look like, be like, like</h2>
+ <div class="card" style="border:3px solid var(--plum)">
+  <p style="margin-top:0"><b>What does she look like?</b> → appearance: <i>She's tall with curly red hair.</i><br>
+  <b>What's she like?</b> → personality (and sometimes appearance): <i>She's quiet but very funny.</i><br>
+  <b>What does she like?</b> → her likes: <i>Jazz and crime novels.</i><br>
+  <b>How is she?</b> → health / mood now: <i>Much better, thanks.</i><br>
+  <b>She looks</b> + adjective: <i>She looks tired.</i> · <b>She looks like</b> + noun: <i>She looks like her mum.</i></p>
+  <p class="hint">Look + прикметник, look like + іменник. «Він схожий на батька» — He looks like his father (зовні) / He's like his father (характером).</p></div>
+ <p><b>Choose the best answer for each question.</b></p>
+ <div class="card" id="lk"></div>
+ <div class="row"><button class="main" onclick="checkLk()">Check</button><span class="res" id="lkr"></span></div>
+ <details class="key"><summary>Ключі й методика</summary><ul id="lkKey"></ul></details>
+</section>
+
+<style>
+.prof{background:var(--plum2);border-radius:18px;padding:18px 22px;font-size:18px;line-height:1.75;max-width:760px}
+.prof .v{border-radius:5px;cursor:pointer;padding:0 2px}.prof .v.hit{background:var(--sun);color:#1f1726}
+.chart{width:100%;border-collapse:collapse;margin-top:8px}.chart td,.chart th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.chart select{min-height:36px}
+</style>
+<section class="pg" id="s-disc" data-t="Discover">
+ <span class="tag">Grammar · discover</span>
+ <h2>Read, find, notice</h2>
+ <p><b>Read Dani's profile. Tap every present simple verb (there are 12). Then complete the chart.</b></p>
+ <p class="hint">Прочитай → знайди → помітиш правило. Тапни кожне дієслово в present simple (12 штук).</p>
+ <div class="prof" id="prof"></div><p class="res" id="profR"></p>
+ <div class="card"><table class="chart"><tr><th></th><th>I / you / we / they</th><th>he / she / it</th></tr>
+  <tr><td>+</td><td>I have black hair.</td><td>She <select class="mc" data-a="has"><option>…</option><option>have</option><option>has</option><option>haves</option></select> black hair.</td></tr>
+  <tr><td>−</td><td>I don't mind.</td><td>She <select class="mc" data-a="doesn't mind"><option>…</option><option>don't mind</option><option>doesn't mind</option><option>doesn't minds</option></select>.</td></tr>
+  <tr><td>?</td><td><select class="mc" data-a="Do"><option>…</option><option>Do</option><option>Does</option></select> you like crime dramas?</td><td><select class="mc" data-a="Does"><option>…</option><option>Do</option><option>Does</option></select> she like crime dramas?</td></tr>
+  <tr><td>freq.</td><td colspan="2">She <select class="mc" data-a="sometimes plays"><option>…</option><option>plays sometimes</option><option>sometimes plays</option></select> tennis. · She <select class="mc" data-a="is often"><option>…</option><option>is often</option><option>often is</option></select> serious.</td></tr></table>
+  <div class="row" style="margin-top:10px"><button class="main" onclick="checkMini('s-disc')">Check</button><span class="res" id="s-discR"></span></div></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>12 дієслів: calls, live, study, studies, have, like, play, watch, love, don't go, get on, thinks (форми be — I'm, they're — окремо).</li>
+  <li>Правило, яке ти щойно відкрила: he/she/it + -s; заперечення й питання — doesn't / does + дієслово без -s; частотні прислівники — перед основним дієсловом, але після be.</li>
+  <li>Профіль Дані — моя переповідь моделі з SB Writing Bank 1 (p.115); там же завдання написати власний профіль.</li>
+ </ul></details>
+</section>
+
+<style>
+.gx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gx .card{margin:0;border-top:6px solid var(--plum)}.gx .card:nth-child(3n+2){border-top-color:var(--sun)}.gx .card:nth-child(3n){border-top-color:#1d7a5c}
+.gx h3{margin-top:0;font-size:24px}.gx p{margin:.35em 0}
+.mini{background:var(--plum2);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:15.5px}.mini select{min-height:36px;padding:2px 6px}
+.freq{display:flex;height:34px;border-radius:8px;overflow:hidden;font-size:12.5px;font-weight:700;margin:8px 0}
+.freq span{flex:1;display:grid;place-items:center;color:#fff;text-align:center;line-height:1.1}
+.trap{border:3px solid var(--cor);border-radius:16px;padding:14px 18px;margin-top:14px}
+@media(max-width:760px){.gx{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="s-gram" data-t="Grammar+">
+ <span class="tag">Grammar · in depth</span>
+ <h2>Present simple: the full picture</h2>
+ <p><b>Read each box, say the examples aloud, then do the mini-check.</b></p>
+ <p class="hint">Вісім блоків — від бази B1 до вживань рівня B2. Міні-перевірка фарбується одразу, помилки йдуть у журнал.</p>
+ <div class="gx">
+  <div class="card"><h3>1 · Form</h3><p><i>I/you/we/they <b>work</b> · he/she/it <b>works</b><br>She <b>doesn't work</b>. · <b>Does</b> she <b>work</b>? — Yes, she <b>does</b>.</i></p>
+   <p class="hint">Після does / doesn't — дієслово без -s: «-s» уже «з'їло» допоміжне.</p>
+   <div class="mini">My brother <select class="mc" data-a="doesn't like"><option>…</option><option>don't like</option><option>doesn't like</option><option>doesn't likes</option></select> crowds.</div></div>
+  <div class="card"><h3>2 · Spelling of -s</h3><p>+ <b>-es</b> after s, sh, ch, x, o: <i>misses, washes, watches, relaxes, goes, does</i><br>consonant + y → <b>-ies</b>: <i>study → studies</i>; vowel + y → <b>-s</b>: <i>play → plays</i><br>irregular: <i>have → <b>has</b></i></p>
+   <div class="mini">My nephew <select class="mc" data-a="studies"><option>…</option><option>studys</option><option>studies</option><option>studyes</option></select> law in Lviv.</div></div>
+  <div class="card"><h3>3 · When do we use it?</h3><p>habits: <i>She <b>goes</b> to the gym every day.</i> · permanent states: <i>He <b>lives</b> in Kyiv.</i> · facts: <i>Water <b>boils</b> at 100°C.</i> · timetables: <i>The train <b>leaves</b> at 6.15.</i><br><b>B2:</b> stories, jokes, reviews and diaries told "live": <i>I <b>arrive</b> on time. I <b>see</b> Pietro…</i> (listening 1.14!)</p>
+   <p class="hint">Present simple для розповіді робить історію живою — так пишуть рецензії й колонки.</p>
+   <div class="mini">The film festival <select class="mc" data-a="opens"><option>…</option><option>opens</option><option>is opening</option><option>open</option></select> on Friday at 7 p.m. (timetable)</div></div>
+  <div class="card"><h3>4 · How often?</h3>
+   <div class="freq"><span style="background:#4a2350">always</span><span style="background:#6b3f73">usually</span><span style="background:#8a5a92">often</span><span style="background:#a678ad">some­times</span><span style="background:#c19ac6">rarely / hardly ever</span><span style="background:#999">never</span></div>
+   <p><b>before</b> the main verb, <b>after</b> be and modals: <i>I <b>always</b> get up early. She's <b>often</b> late. I can <b>never</b> sleep on planes.</i><br>expressions at the end: <i>once a week, twice a month, three times a year, every other day</i></p>
+   <p class="hint">«Hardly ever», а не «hardly never»: hardly вже заперечне.</p>
+   <div class="mini">Kate <select class="mc" data-a="hardly ever sees"><option>…</option><option>hardly ever sees</option><option>sees hardly ever</option><option>hardly never sees</option></select> her cousins.</div></div>
+  <div class="card"><h3>5 · State verbs (no -ing)</h3><p><i>know, understand, believe, like, love, hate, want, need, prefer, own, belong, seem, mean</i> — usually <b>not</b> continuous: <i>I <b>know</b> him</i> (not <s>I'm knowing</s>). <i>have</i> = possess: <i>She <b>has</b> green eyes</i>; but action: <i>She's <b>having</b> lunch</i>.</p>
+   <p class="hint">Детально — в 1C (present continuous). Destination B2, Unit 1: Present time — stative verbs.</p>
+   <div class="mini">Sorry, I <select class="mc" data-a="don't understand"><option>…</option><option>am not understanding</option><option>don't understand</option><option>doesn't understand</option></select> what you mean.</div></div>
+  <div class="card"><h3>6 · Talking about character</h3><p><i>She <b>tends to</b> be shy with strangers.</i> (зазвичай схильна) · <i>He <b>has a habit of</b> interrupting people.</i> · <i>She <b>comes across as</b> cold, but she's very kind.</i> · <i>He <b>seems</b> / <b>appears to be</b> confident.</i></p>
+   <p class="hint">Ці вирази роблять опис характеру «дорослим» — вони знадобляться в письмі (сторінка «Write»).</p>
+   <div class="mini">My boss <select class="mc" data-a="tends to"><option>…</option><option>tends to</option><option>is tending to</option><option>tends</option></select> work late on Fridays.</div></div>
+  <div class="card"><h3>7 · B2: will & always + -ing for habits</h3><p><i>He'<b>ll sit</b> for hours without saying a word.</i> — typical behaviour (нейтрально).<br><i>She's <b>always borrowing</b> my pens!</i> — annoying habit (роздратування).<br>Compare: <i>She <b>always</b> borrows my pens.</i> — just a fact.</p>
+   <div class="mini">Which sounds annoyed? <select class="mc" data-a="He's always interrupting me!"><option>…</option><option>He always interrupts me.</option><option>He's always interrupting me!</option></select></div></div>
+  <div class="card"><h3>8 · Emphatic do</h3><p><i>I <b>do</b> like her — she's just very quiet.</i> · <i>He <b>does</b> work hard, believe me!</i> — stress <b>do/does</b> to insist or contradict.</p>
+   <p class="hint">Наголошене do/does = «таки / справді». Типово для B2 у розмові.</p>
+   <div class="mini">"You don't like Tom." — "That's not true! I <select class="mc" data-a="do like"><option>…</option><option>do like</option><option>am like</option><option>does like</option></select> him!"</div></div>
+ </div>
+ <div class="trap"><b>Top traps for Ukrainian speakers</b><ol>
+  <li><s>He have two sisters.</s> → He <b>has</b>.</li><li><s>She don't eat meat.</s> → She <b>doesn't</b>.</li><li><s>Does he likes jazz?</s> → Does he <b>like</b>?</li>
+  <li><s>I go always to work by bus.</s> → I <b>always go</b>.</li><li><s>I am agree.</s> → I <b>agree</b>. (agree — дієслово!)</li><li><s>He is look tired.</s> → He <b>looks</b> tired.</li></ol></div>
+ <div class="row" style="margin-top:12px"><button class="main" onclick="checkMini('s-gram')">Check all mini-checks</button><span class="res" id="s-gramR"></span></div>
+ <div class="card"><b>Listen and repeat (1.11, 1.12)</b> <span class="hint">Копіюй ритм: does /dəz/ у питаннях звучить коротко.</span><audio controls preload="none" data-track="1-11"></audio><audio controls preload="none" data-track="1-12"></audio></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Ключ: 1 doesn't like · 2 studies · 3 opens · 4 hardly ever sees · 5 don't understand · 6 tends to · 7 He's always interrupting me! · 8 do like.</li>
+  <li>Grammar Bank 1B (SB p.134–135), вправи a і b — перевір за ключем Teacher's Guide.</li>
+  <li>Destination B2, Unit 1 (Present time) — блоки про present simple / stative verbs: вправи на вибір часу. На етапі Pre-Int — лише перші вправи, як «крок до B2».</li>
+ </ul></details>
+</section>
+
+<style>
+.ins{font-size:clamp(18px,2.6vw,24px);line-height:2.3;margin:14px 0}
+.ins .w{padding:2px 4px}
+.ins .gap{display:inline-block;width:22px;height:34px;vertical-align:middle;border-radius:6px;border:2px dashed var(--line);margin:0 2px;cursor:pointer;padding:0;min-height:0}
+.ins .gap:hover{border-color:var(--plum)}
+.ins .adv{background:var(--sun);color:#1f1726;border-radius:6px;padding:2px 8px;font-weight:700}
+.streak{font-family:"Bebas Neue",sans-serif;font-size:30px}
+</style>
+<section class="pg" id="s-adv" data-t="Adverbs">
+ <span class="tag">Grammar · practice</span>
+ <h2>Where does it go?</h2>
+ <p><b>Tap the gap where the adverb or expression goes.</b></p>
+ <p class="hint">Тапни проміжок, де має стояти прислівник. Якщо можливі два місця, підходить будь-яке з них. Серія правильних відповідей — бонус.</p>
+ <div class="card"><div class="row" style="justify-content:space-between"><span class="res" id="advN">1 / 12</span><span class="streak" id="advS">streak 0</span></div>
+  <div class="ins" id="ins"></div><p class="res" id="advR"></p><div class="row"><button class="main" id="advNext" onclick="adv.next()" style="display:none">Next</button></div></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Правило-рамка: <b>before</b> the main verb · <b>after</b> am/is/are, can/must… · usually / sometimes / often — також на початку речення · once a week, every day — у кінці.</li>
+  <li>Після гри: напиши 8 речень про свій тиждень, у кожному — інший частотний вираз (once a fortnight, every other day…).</li>
+ </ul></details>
+</section>
+
+<section class="pg" id="s-snd" data-t="-s sounds">
+ <span class="tag">Pronunciation · final -s / -es</span>
+ <h2>/s/, /z/ or /ɪz/?</h2>
+ <p><b>Tap a word (you'll hear it), then tap the sound of its ending. Check with 1.13.</b></p>
+ <div class="card" style="border:3px solid var(--plum)"><p style="margin:0">/s/ after unvoiced /k/ /p/ /t/ /f/: <i>cooks, stops, wants, laughs</i> · /z/ after voiced sounds and vowels: <i>lives, goes, plays</i> · <b>/ɪz/</b> after /s/ /z/ /ʃ/ /tʃ/ /dʒ/: <i>misses, uses, washes, teaches, languages</i></p>
+  <p class="hint">Найважливіше — не додавати зайвий склад: lives /lɪvz/, а не «лівіз»; dates /deɪts/, а не «дейтіз». /ɪz/ — тільки після шиплячих і свистячих.</p></div>
+ <div class="sorter" id="sortS"></div>
+ <div class="row"><button class="main" onclick="sorters.sortS.check()">Check</button><button onclick="sorters.sortS.reset()">Reset</button><span class="res" id="sortSr"></span></div>
+ <div class="card"><b>Check and repeat (1.13)</b><audio controls preload="none" data-track="1-13"></audio></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>/s/: cooks, stops, books, shops, laughs, dates, wants, hates · /z/: goes, lives, boys, friends, plays, knows, eyes · /ɪz/: chooses, teaches, classes, languages, watches, misses, relaxes, faces, buses.</li>
+  <li>Тест «долоня на горлі»: на /z/ відчуєш вібрацію, на /s/ — ні.</li>
+ </ul></details>
+</section>
+
+<style>
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tr .ua{font-size:17px}.tr input{width:100%}.tr .m{grid-column:1/-1;font-size:14px;color:var(--soft);display:none}.tr.shown .m{display:block}.tr button{min-height:40px;padding:4px 12px}
+@media(max-width:700px){.tr{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="s-tr" data-t="Translate">
+ <span class="tag">Grammar · from Ukrainian</span>
+ <h2>Say it in English</h2>
+ <p><b>Translate. Say each sentence aloud first, then type it.</b></p>
+ <p class="hint">Пастки: -s у третій особі, does + дієслово без -s, місце прислівника, look / look like / be like.</p>
+ <div class="card" id="tr"></div>
+ <div class="row"><button class="main" onclick="checkTr()">Check all</button><span class="res" id="trr"></span></div>
+ <details class="key"><summary>Ключі й методика</summary><ul><li>Перевірка приймає кілька варіантів (has / has got, she's / she is). Якщо твій варіант правильний, а система не прийняла — порівняй із моделлю й вирішуй сама.</li></ul></details>
+</section>
+
+<style>
+.score2{display:flex;gap:14px;flex-wrap:wrap}.score2 label{display:flex;gap:8px;align-items:center;font-weight:700}
+.score2 input{width:90px}
+</style>
+<section class="pg" id="s-date" data-t="Blind date">
+ <span class="tag">Listening · 1.14 and 1.15</span>
+ <h2>The blind date</h2>
+ <div class="card"><b>Before you listen</b> <span class="hint">(тапни слово — почуєш вимову)</span><div class="wl" id="wlD"></div>
+  <p>Jemma and Pietro meet for the first time on a blind date. <b>Predict:</b> What could go wrong on a first date in a restaurant?</p>
+  <p class="hint">Blind date — побачення наосліп. Прогноз уголос: що може піти не так?</p></div>
+ <div class="card"><h3 style="margin-top:0">1 · First listening: what happens? (1.14)</h3><audio controls preload="none" data-track="1-14"></audio>
+  <ol class="gist"><li>What goes wrong during the dinner? <details><summary>Answer ▸</summary> Jemma's shirt catches fire from the candle on the table.</details></li>
+  <li>Why can't they go anywhere after dinner? <details><summary>Answer ▸</summary> Jemma needs to catch a train home.</details></li>
+  <li>What does Pietro give Jemma at the station? <details><summary>Answer ▸</summary> A cake from the restaurant.</details></li></ol></div>
+ <div class="card"><h3 style="margin-top:0">2 · Second listening: which adjectives do they use?</h3>
+  <p class="hint">Познач прикметники, якими кожен описує іншого.</p>
+  <div class="two"><div class="card"><b>Jemma about Pietro</b><div class="tick" id="tkJ"></div></div><div class="card"><b>Pietro about Jemma</b><div class="tick" id="tkP"></div></div></div>
+  <div class="row" style="margin-top:10px"><button class="main" onclick="checkDate()">Check</button><span class="res" id="tkDr"></span></div></div>
+ <div class="card"><h3 style="margin-top:0">3 · Predict the scores, then listen (1.15)</h3>
+  <div class="score2"><label>Jemma gives <input type="text" id="scJ" placeholder="?/10"></label><label>Pietro gives <input type="text" id="scP" placeholder="?/10"></label></div>
+  <audio controls preload="none" data-track="1-15"></audio><div class="row"><button class="main" onclick="checkScores()">Check</button><span class="res" id="scR"></span></div></div>
+ <div class="card"><b>Notice the grammar.</b> They tell the story of the evening in the <b>present simple</b>: <i>I arrive on time. I see Pietro. We talk about…</i> Why? <details style="display:inline"><summary style="display:inline;cursor:pointer;color:var(--plum);font-weight:700">Answer ▸</summary> It sounds live and vivid, like a diary or a newspaper column — a B2 use of the present simple (box 3 on the grammar page).</details></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Jemma about Pietro: funny, interesting, polite, well-dressed. Pietro about Jemma: adventurous, friendly, polite, talkative. Scores: Jemma 8/10, Pietro 9/10.</li>
+  <li>Матеріал адаптований у підручнику з рубрики «Blind date» газети The Guardian; скрипт — SB p.127. На вихідних можна почитати справжню рубрику — це живе B2 з опитуванням-шаблоном.</li>
+ </ul></details>
+</section>
+
+<style>
+.text{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,34px);font-size:18px;line-height:1.75;max-width:780px}
+.text p{margin:0 0 1em}
+.gist li{margin:.5em 0}.gist details{display:inline}.gist summary{display:inline;cursor:pointer;color:var(--plum);font-weight:700}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tf .bt{display:flex;gap:6px}.tf button{min-height:38px;padding:3px 12px}.tf button.sel{background:var(--ink);color:var(--panel)}
+@media(max-width:640px){.tf{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="s-read" data-t="Reading">
+ <span class="tag">Reading · adapted from A Study in Scarlet (1887), chapter 2</span>
+ <h2>Watson's notebook: my strange flatmate</h2>
+ <p class="hint">Продовження історії з 1A: Ватсон кілька тижнів живе з Голмсом на Бейкер-стріт і записує, який той. Текст — моя переповідь (B1+) у present simple; оригінал у суспільному надбанні — <a href="https://www.gutenberg.org/ebooks/244">Project Gutenberg</a>.</p>
+ <div class="card"><b>Before you read</b> <span class="hint">(тапни слово)</span><div class="wl" id="wlR"></div>
+  <p><b>Predict:</b> Holmes is a genius detective. What do you think he looks like? What are his habits? Say three ideas.</p></div>
+ <div class="text">
+  <p><i>221B Baker Street, March 1881.</i> I now share these rooms with Mr Sherlock Holmes, and I must admit that he is the most curious man I have ever met. So I am going to write down everything I know about him.</p>
+  <p><b>His appearance.</b> Holmes is rather over six feet tall, and he is so thin that he looks even taller. He has sharp, piercing eyes and a thin nose like the beak of a hawk, which gives him an alert, decisive expression. His chin is square and strong — the chin of a man who never gives up. His hands are always covered in ink and stained by chemicals, yet he holds his delicate scientific instruments with great care.</p>
+  <p><b>His habits.</b> He is not difficult to live with. He is quiet, and his habits are regular. He rarely stays up after ten at night, and he usually has breakfast and goes out before I get up. Some days he spends in the hospital laboratory; on others he takes long walks in the poorest parts of the city. For weeks he works with enormous energy — and then, suddenly, he lies on the sofa all day, hardly says a word and hardly moves. He plays the violin beautifully, but he often just scratches a few sad notes, with the violin lying across his knee.</p>
+  <p><b>What he knows — and doesn't.</b> His knowledge of chemistry is profound; his knowledge of literature, philosophy and astronomy is almost nothing. When I mention that the Earth goes round the Sun, he says he will try to forget it as soon as possible: it is no use to him in his work! On the other hand, he knows every terrible crime of the century in detail, and he has a good practical knowledge of British law.</p>
+  <p><b>His visitors.</b> And who are all these people who come to see him? A pale little man with dark eyes, a fashionable young girl, an old man with grey hair, a railway porter in his uniform… Holmes asks me to leave the sitting room when they arrive. What does he do for them? I don't know yet.</p>
+ </div>
+ <div class="card gist"><h3 style="margin-top:0">1 · First reading</h3><ol>
+  <li>Is Holmes easy to live with? <details><summary>Answer ▸</summary> Yes — he's quiet and has regular habits.</details></li>
+  <li>Which detail of his appearance shows his determination? <details><summary>Answer ▸</summary> His square, strong chin.</details></li>
+  <li>What does Watson still not understand? <details><summary>Answer ▸</summary> Why so many different people visit Holmes — what his job is.</details></li></ol></div>
+ <div class="card"><h3 style="margin-top:0">2 · True or false?</h3><div id="tfR"></div><div class="row" style="margin-top:10px"><button class="main" onclick="checkTF()">Check</button><span class="res" id="tfRr"></span></div></div>
+ <div class="card"><h3 style="margin-top:0">3 · Appearance, habits or personality?</h3><p class="hint">Розклади фрази з тексту за категоріями.</p><div class="sorter" id="sortR"></div>
+  <div class="row"><button class="main" onclick="sorters.sortR.check()">Check</button><button onclick="sorters.sortR.reset()">Reset</button><span class="res" id="sortRr"></span></div></div>
+ <div class="card"><h3 style="margin-top:0">4 · Your turn</h3><p>Write Watson-style notes about a colleague or a fictional detective you teach: <b>appearance</b> (3 sentences), <b>habits</b> (3 sentences with always / rarely / hardly ever / tends to), <b>personality</b> (3 adjectives + evidence).</p>
+  <p class="hint">Це розминка перед письмом на сторінці «Write».</p></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>T/F: 1 F (rather over six feet) · 2 T · 3 F (he rarely stays up after ten) · 4 T · 5 F (he wants to forget it) · 6 T.</li>
+  <li>Категорії — appearance: piercing eyes, hawk-like nose, square chin, stained hands · habits: rarely stays up late, goes out early, lies on the sofa all day, plays the violin · personality: quiet, determined, alert.</li>
+  <li>Порівняй з оригіналом (глава 2, Gutenberg): там опис у минулому часі й набагато складніша лексика — «excessively lean», «hawk-like nose», «an air of alertness and decision». Випиши 5 виразів оригіналу у Word Bank (сторінка 11 «My words»).</li>
+ </ul></details>
+</section>
+
+<style>
+.likert{display:grid;gap:8px}
+.lq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.lq .sc{display:flex;gap:4px}.lq .sc button{min-height:38px;min-width:40px;padding:0;border-radius:10px;border-color:var(--line)}.lq .sc button.sel{background:var(--plum);color:#fff;border-color:var(--plum)}
+.big5{display:grid;gap:10px;margin-top:10px}
+.b5{display:grid;grid-template-columns:120px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.b5 .t{height:14px;border-radius:7px;background:var(--line);position:relative}.b5 .t i{position:absolute;top:-5px;width:24px;height:24px;border-radius:50%;background:var(--sun);border:3px solid var(--plum);transform:translateX(-50%)}
+.b5 span:last-child{text-align:right}
+.col{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+@media(max-width:640px){.lq,.col{grid-template-columns:1fr}.b5{grid-template-columns:90px minmax(0,1fr) 90px}}
+</style>
+<section class="pg" id="s-big5" data-t="Big Five">
+ <span class="src">Inspired by Roadmap B2, Unit 1C Personalities (SB pp.10–11)</span>
+ <h2>What kind of person are you?</h2>
+ <p><b>Psychologists often describe personality with five scales — the "Big Five". Rate each statement from 1 (not like me) to 5 (very like me).</b></p>
+ <p class="hint">Міні-тест — не діагноз, а привід для лексики: кожна шкала має два полюси-прикметники. Твердження мої, за моделлю Big Five.</p>
+ <div class="card likert" id="lik"></div>
+ <div class="row"><button class="main" onclick="showBig5()">See my profile</button><span class="res" id="likR"></span></div>
+ <div class="card" id="b5out" style="display:none"></div>
+ <div class="card"><h3 style="margin-top:0">Verb + noun collocations about character</h3>
+  <p class="hint">Колокації, якими описують поведінку. Вибери дієслово.</p><div id="col"></div>
+  <div class="row" style="margin-top:8px"><button class="main" onclick="checkCol()">Check</button><span class="res" id="colR"></span></div></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Колокації: speak your mind · lose your temper · keep a secret · take risks · break the rules · make decisions · remain calm · meet deadlines · voice your opinion · take responsibility.</li>
+  <li>Roadmap B2: SB 1C pp.10–11 (аудіо 1.7 про п'ять шкал — CD1), Vocabulary Bank 1C p.156 (brilliant, content, decent, thoughtful…). Тут — власні завдання за мотивами.</li>
+  <li>Speaking наодинці: запиши голосове «My personality» (2 хв): 3 шкали + приклад-доказ до кожної: <i>I'm quite cautious — I always leave very early for the airport.</i></li>
+ </ul></details>
+</section>
+
+<style>
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:16px;align-items:start}
+.vs{display:flex;gap:18px;font-family:"Bebas Neue",sans-serif;font-size:30px}
+.track{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}.track div{height:100%;width:0;background:var(--cor)}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.ctl label{font-size:14px;font-weight:700;display:grid;gap:4px}
+.wit{background:var(--plum2);border-radius:14px 14px 14px 2px;padding:12px 16px;margin:10px 0;min-height:48px}
+@media(max-width:780px){.game{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="s-game" data-t="Game">
+ <span class="tag">Game · you vs Detective Bot</span>
+ <h2>The sketch artist</h2>
+ <p><b>A witness describes a suspect. Listen, build the face, and choose what the suspect is like — before the timer runs out. Every mistake gives the clue to Detective Bot.</b></p>
+ <p class="hint">Слухай опис (🔊) і збери фоторобот. Текст можна відкрити, але спершу спробуй на слух. 8 раундів.</p>
+ <div class="game">
+  <div class="card" style="margin:0">
+   <div class="row" style="justify-content:space-between"><div class="vs"><span style="color:var(--ok)">You <span id="gy">0</span></span><span style="color:var(--cor)">Bot <span id="gb">0</span></span></div><b id="gr">Round 0 / 8</b></div>
+   <div class="track"><div id="gt"></div></div>
+   <div class="row"><button onclick="game.say()">🔊 Listen again</button><button onclick="game.text()">Show text</button></div>
+   <div class="wit" id="gw">Press Start.</div>
+   <div class="ctl" id="gctl"></div>
+   <div class="row" style="margin-top:12px"><button class="main" id="gbtn" onclick="game.next()">Start</button><span class="res" id="gres"></span></div>
+  </div>
+  <div class="frame"><div class="face" id="gface"></div></div>
+ </div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Після гри зроби навпаки: увімкни «Show text», закрий його рукою й опиши фоторобот уголос сама — повними реченнями.</li>
+  <li>Мовна гра для себе: «Wanted!» — опиши героя детективу, якого викладаєш, як у поліцейському оголошенні (height, build, hair, distinguishing features).</li>
+ </ul></details>
+</section>
+
+<style>
+.wr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:16px;align-items:start}
+.wr textarea{width:100%;min-height:360px;line-height:1.6}
+.chk label{display:flex;gap:8px;align-items:flex-start;padding:5px 0}
+.warn{font-size:14px;color:var(--bad)}
+.bank{columns:2;column-gap:20px;font-size:15px}.bank p{margin:.2em 0;break-inside:avoid}
+.planbox{counter-reset:p}.planbox p{margin:.35em 0}
+@media(max-width:780px){.wr{grid-template-columns:1fr}.bank{columns:1}}
+</style>
+<section class="pg" id="s-write" data-t="Write">
+ <span class="src">Technique from Successful Writing Proficiency, Unit 1 Describing People · Roadmap B2, 5B Develop your writing</span>
+ <h2>Describe a person who has influenced you</h2>
+ <p><b>Write 180–220 words. Follow the plan, use the language bank, then check with the checklist.</b></p>
+ <p class="hint">Модель за книжкою Еванс, спрощена до B2: кожну рису характеру підкріплюй прикладом. Текст зберігається автоматично; Copy — і надсилай мені на перевірку.</p>
+ <div class="card planbox"><h3 style="margin-top:0">Paragraph plan</h3>
+  <p><b>1 · Introduction</b> — who the person is, how you know them. <i>The person who has influenced me most is my first English teacher, …</i></p>
+  <p><b>2 · Appearance</b> — general impression + one striking feature. <i>She is a small, grey-haired woman in her sixties with the brightest blue eyes I have ever seen.</i></p>
+  <p><b>3 · Personality + evidence</b> — 2–3 qualities, each with an example. <i>She is extremely patient: she never raises her voice, even when…</i></p>
+  <p><b>4 · Habits and lifestyle</b> — present simple + frequency. <i>She still swims every morning and tends to read three books at once.</i></p>
+  <p><b>5 · Conclusion</b> — how she influenced you / why you admire her.</p></div>
+ <div class="card"><h3 style="margin-top:0">Language bank</h3><div class="bank">
+  <p><b>First impression:</b> At first sight, she comes across as… · He gives the impression of being… · She strikes people as…</p>
+  <p><b>Appearance:</b> a tall, broad-shouldered man in his forties · curly-haired · blue-eyed · well-dressed · What you notice first is her smile.</p>
+  <p><b>Character + evidence:</b> She is extremely generous: she… · As he is so honest, people trust him. · He has a habit of…</p>
+  <p><b>Linking:</b> not only … but also · as well as · although · however · which (She smiles a lot, which makes everyone relax.)</p>
+  <p><b>Similes (Roadmap 5B):</b> as patient as a saint · as stubborn as a mule · eyes like a hawk · as cool as a cucumber</p>
+  <p><b>Conclusion:</b> Thanks to her, I… · I will always be grateful for… · She taught me that…</p></div></div>
+ <div class="wr">
+  <div><textarea id="wt" placeholder="The person who has influenced me most is …"></textarea><div class="row"><span id="wc">0 words</span><button onclick="copyText('wt')">Copy</button></div><div class="warn" id="ww"></div></div>
+  <div class="card chk" style="margin:0"><b>Checklist</b>
+   <label><input type="checkbox"> 5 paragraphs, each with a topic sentence</label><label><input type="checkbox"> appearance in the right adjective order</label><label><input type="checkbox"> 2–3 qualities, each with evidence</label><label><input type="checkbox"> present simple + 3 frequency expressions</label><label><input type="checkbox"> one compound adjective, one simile</label><label><input type="checkbox"> tends to / has a habit of / comes across as</label><label><input type="checkbox"> 8 words from my cards</label><label><input type="checkbox"> -s in he/she/it checked!</label></div>
+ </div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Підказки під полем — автоматичні й прості (ловлять «he have», «she don't», «does … likes», «I am agree», «hardly never»). Повна перевірка — моя: Copy → «Перевір текст до уроку 1B».</li>
+  <li>Successful Writing Proficiency, Unit 1 (SB): моделі опису людей, банк лексики appearance / personality / lifestyle, «justify each quality with an example». Рівень C2 — бери техніку, не лексику.</li>
+  <li>Roadmap B2, SB p.124 (5B Develop your writing): detailed description of a person, similes — модель і вправи.</li>
+ </ul></details>
+</section>
+
+<section class="pg" id="s-read2" data-t="Extra reading">
+ <span class="tag">Extra reading · weekend · non-fiction</span>
+ <h2>A tenth of a second</h2>
+ <p class="hint">Текст на вихідні (B1+/B2) — моя стаття за дослідженням Willis & Todorov (2006). Джерела — в ключі.</p>
+ <div class="card"><b>Before you read</b> <span class="hint">(тапни слово)</span><div class="wl" id="wlR2"></div></div>
+ <div class="text">
+  <p>"Don't judge a book by its cover," we tell children. But how long does it actually take us to judge a person by their face? In 2006 two psychologists at Princeton University, Janine Willis and Alexander Todorov, decided to find out.</p>
+  <p>They showed students photographs of unfamiliar faces for just 100 milliseconds — a tenth of a second — and then for half a second and a full second. After each face, the students decided whether the person looked attractive, likeable, trustworthy, competent or aggressive, and said how confident they felt about their answer.</p>
+  <p>The results were surprising. The snap judgements made after a tenth of a second were very similar to the judgements of other people who could look at the same faces for as long as they wanted. The strongest match was for trustworthiness: it seems we decide almost instantly whether a face looks honest. When people had more time, their opinions didn't really change — they simply became more confident (and a little more negative).</p>
+  <p>Does this mean our first impressions are right? Not at all. The researchers measured how quickly we form an opinion, not whether that opinion is true. A face that looks "competent" may belong to someone who isn't, and a cold-looking stranger may be the kindest person you'll ever meet. In other words, our brains read covers very fast — but they still need the whole book.</p>
+ </div>
+ <div class="card"><h3 style="margin-top:0">Check your understanding</h3><div id="tfR2"></div><div class="row" style="margin-top:10px"><button class="main" onclick="checkTF2()">Check</button><span class="res" id="tfR2r"></span></div></div>
+ <div class="card"><h3 style="margin-top:0">Talk or write</h3><ol><li>Think of someone you misjudged at first. What did they look like? What were they really like?</li><li>Which three adjectives do you think people use about you at first sight? Are they right?</li><li>Do you think detectives (Holmes!) can really read character from appearance?</li></ol>
+  <p class="hint">Відповіді — 2–3 речення з present simple і лексикою уроку; можна додати в поле «Write».</p></div>
+ <details class="key"><summary>Ключі й джерела</summary><ul>
+  <li>Check: 1 T · 2 F (unfamiliar faces) · 3 T · 4 F (trustworthiness) · 5 F (they only became more confident) · 6 T.</li>
+  <li>Джерела: Willis J., Todorov A. First impressions: Making up your mind after a 100-ms exposure to a face. <i>Psychological Science</i>. 2006. Vol. 17, No. 7. P. 592–598. URL: <a href="https://pubmed.ncbi.nlm.nih.gov/16866745/">pubmed.ncbi.nlm.nih.gov/16866745</a>; Princeton University News. Snap judgments decide a face's character, psychologist finds. 2006. URL: <a href="https://www.princeton.edu/news/2006/08/22/snap-judgments-decide-faces-character-psychologist-finds">princeton.edu</a>.</li>
+ </ul></details>
+</section>
+
+<style>
+.cd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.cd .row button{min-height:38px;padding:4px 10px;font-size:14px}.cd button.sel{background:var(--plum);color:#fff}
+.lst{white-space:pre-wrap;background:var(--plum2);border-radius:12px;padding:12px;min-height:60px;font-size:14.5px}
+@media(max-width:700px){.cd{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="s-close" data-t="Close">
+ <span class="tag">Case closed</span>
+ <h2>What can you do now?</h2>
+ <p class="hint">Чесно відміть кожен пункт. «Ще ні» повертається в повторення наступного тижня.</p>
+ <div class="card" id="cando"></div>
+ <div class="plan">
+  <div class="card"><h3 style="margin-top:0">My List</h3><div class="lst" id="ml"></div><div class="row" style="margin-top:8px"><button onclick="copyText('ml')">Copy for Word Bank</button><a href="../wordbank.html?deck=pre-1B">Open Word Bank →</a></div></div>
+  <div class="card"><h3 style="margin-top:0">Mistakes journal</h3><div class="lst" id="mj"></div><div class="row" style="margin-top:8px"><button onclick="copyText('mj')">Copy</button><button onclick="clearL('mis')">Clear</button></div></div>
+ </div>
+ <div class="card"><h3 style="margin-top:0">Next steps</h3><ul>
+  <li>Workbook 1B — Grammar and Vocabulary (15'). Grammar Bank 1B, SB p.134–135.</li>
+  <li>Every day: 10' in <a href="../wordbank.html?deck=pre-1B">Word Bank</a> (deck 1B).</li>
+  <li>Weekend: English Vocabulary in Use Upper-Int, Units 7–8 (appearance, personality) + the extra reading.</li>
+  <li>Roadmap B2 (optional): SB 1C pp.10–11 and Vocabulary Bank p.156; Develop your writing 5B p.124.</li>
+  <li>Next lesson: 1C Remakes — present continuous; clothes; prepositions of place. <a href="../index.html">Course map</a>.</li></ul></div>
+ <div class="card"><h3 style="margin-top:0">Games you can play alone</h3><ul>
+  <li><b>People-watching notebook.</b> In a café or on the bus: 3 strangers, 3 sentences each (appearance + a guess about their personality and habits).</li>
+  <li><b>Who am I?</b> Ask Claude to think of a famous fictional character; you ask yes/no questions about appearance and personality (Does he have a beard? Is he generous?).</li>
+  <li><b>Identikit from a novel.</b> Take a description of a character from a book you teach and build the face in the sketch-artist game; then describe it back.</li>
+  <li><b>Adjective ladder.</b> Put 8 personality adjectives on a line from most positive to most negative; say why.</li>
+  <li><b>60-second portrait.</b> Describe a colleague for one minute without stopping; record and count your present simple verbs.</li></ul></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Якщо 1B пішов легко (понад 80 % у сторінках 6–10), 1C можна робити в експрес-режимі (за планом).</li>
+ </ul></details>
+</section>
+
+</main>
+<div class="foot"><button id="back" onclick="go(cur-1)">← Back</button><button class="main" id="next">Next →</button></div>
+
+<script src="../assets/platform.js"></script>
+<script>
+{
+/* ---------- core ---------- */
+const KEY="ef5-1B";let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S.my=S.my||[];S.mis=S.mis||[];S.cd=S.cd||{};S.done=S.done||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\bdon't\b/g,"do not").replace(/\bdoesn't\b/g,"does not").replace(/\bwhat's\b/g,"what is").replace(/\bhe's got\b/g,"he has got").replace(/\bshe's\b/g,"she is").replace(/\bhe's\b/g,"he is").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
+let voice=null;function pv(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}try{pv();speechSynthesis.onvoiceschanged=pv}catch(e){}
+function speak(t,r){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";if(voice)u.voice=voice;u.rate=r||.95;speechSynthesis.speak(u)}catch(e){}}
+window.speak=speak;
+function addMis(w,r,y){if(!w||S.mis.some(m=>m.w===w))return;S.mis.push({w,r,y});save();renderLists()}
+const pages=[...document.querySelectorAll(".pg")];let cur=0;
+function score(){const n=S.done.length;try{window.EFP&&EFP.report("pre-1B",n,pages.length,cur)}catch(e){}$("sc").textContent="My List: "+S.my.length+" · Mistakes: "+S.mis.length+" · Pages done: "+n+"/"+pages.length}
+function markDone(){if(cur&&!S.done.includes(cur)){S.done.push(cur);save()}nums();score()}
+function nums(){$("nums").innerHTML=pages.map((p,i)=>`<button class="${i+1===cur?"on":""} ${S.done.includes(i+1)?"done":""}" title="${esc(p.dataset.t)}" onclick="go(${i+1})">${i+1}</button>`).join("")}
+function go(n){n=Math.max(1,Math.min(pages.length,n));if(cur&&n!==cur&&!S.done.includes(cur)){S.done.push(cur);save()}cur=n;pages.forEach((p,i)=>p.classList.toggle("on",i+1===n));
+ $("back").disabled=n===1;$("next").textContent=n===pages.length?"Finish ✓":"Next →";S.page=n;save();nums();score();
+ try{if(location.hash!=="#page-"+n)history.replaceState(null,"","#page-"+n)}catch(e){}window.scrollTo(0,0);if(pages[n-1].id!=="s-game")game.stop();if(n===pages.length)renderLists()}
+window.go=go;addEventListener("hashchange",()=>{const m=location.hash.match(/^#page-(\d+)$/);if(m&&+m[1]!==cur)go(+m[1])});
+$("next").onclick=()=>{if(cur===pages.length){markDone();renderLists()}else go(cur+1)};
+/* mini-checks (shared) */
+document.addEventListener("change",e=>{const t=e.target;if(t.classList&&t.classList.contains("mc")){const g=t.value===t.dataset.a;t.classList.toggle("ok",g);t.classList.toggle("bad",!g);if(!g&&t.value!=="…"){const box=t.closest(".mini")||t.closest("td");addMis((box?box.textContent:"").replace(/\s+/g," ").trim().slice(0,90),t.dataset.a,"grammar check")}}});
+window.checkMini=id=>{const sel=[...document.querySelectorAll("#"+id+" select.mc")];let ok=0;sel.forEach(t=>{const g=t.value===t.dataset.a;t.classList.toggle("ok",g);t.classList.toggle("bad",!g);ok+=g});$(id+"R").textContent=ok+" / "+sel.length;markDone()};
+function wordList(id,arr){$(id).innerHTML=arr.map(w=>`<span onclick="speak('${w[0].replace(/'/g,"")}')"><b>${esc(w[0])}</b><em>${esc(w[1])}</em></span>`).join("")}
+function ticks(id,items){$(id).innerHTML=shuffle(items).map(t=>`<button data-ok="${t[1]}">${esc(t[0])}</button>`).join("");$(id).onclick=e=>{const b=e.target.closest("button");if(b)b.classList.toggle("sel")}}
+function tickCheck(ids){let ok=0,all=0;ids.forEach(id=>$(id).querySelectorAll("button").forEach(b=>{const s=b.classList.contains("sel"),g=b.dataset.ok==="1";all++;if(s===g)ok++;b.classList.remove("ok","bad");if(s||g)b.classList.add(s===g?"ok":"bad")}));return ok+" / "+all}
+
+/* ---------- identikit face ---------- */
+const HC={dark:"#3b2a22",fair:"#e3c27a",red:"#b5532a",grey:"#a9a9a9",brown:"#7a4b2a"},EC={blue:"#3f7fd0",brown:"#6b3e1f",green:"#3f8f55"};
+function face(o,opt){o=Object.assign({sex:"m",hair:"short",hc:"dark",fh:"none",gl:false,eyes:"brown",build:"slim",fr:false,wr:false,brows:"normal"},o);opt=opt||{};
+ const h=HC[o.hc],sk="#f1c7a5",sh=o.build==="well-built"?78:58,shirt=o.sex==="f"?"#8a3b8f":"#2f5fb3";
+ let hairBack="",hairFront="";
+ if(o.hair==="long"){hairBack=`<path d="M58 92 Q56 30 100 28 Q144 30 142 92 L150 190 Q100 205 50 190Z" fill="${h}"/>`;hairFront=`<path d="M62 86 Q70 40 100 38 Q132 40 138 86 Q126 58 100 56 Q78 58 62 86Z" fill="${h}"/>`}
+ else if(o.hair==="curly"){hairBack=[[64,70],[80,46],[100,38],[120,46],[136,70],[60,96],[140,96]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="18" fill="${h}"/>`).join("")+(o.sex==="f"?[[56,124],[144,124],[58,150],[142,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="15" fill="${h}"/>`).join(""):"");hairFront=[[74,60],[92,52],[110,52],[126,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="${h}"/>`).join("")}
+ else if(o.hair==="wavy"){hairBack=`<path d="M60 96 Q54 34 100 30 Q146 34 140 96 Q150 130 138 150 L62 150 Q50 130 60 96Z" fill="${h}"/>`;hairFront=`<path d="M62 84 Q72 42 100 40 Q130 42 138 84 Q130 66 118 70 Q108 58 98 68 Q86 58 76 70 Q68 66 62 84Z" fill="${h}"/>`}
+ else if(o.hair==="short"){hairFront=`<path d="M62 86 Q60 38 100 36 Q140 38 138 86 Q132 62 118 60 Q100 54 82 60 Q68 62 62 86Z" fill="${h}"/>`}
+ else if(o.hair==="bald"){hairFront=`<path d="M62 96 Q64 84 68 80 M138 96 Q136 84 132 80" stroke="${h}" stroke-width="6" fill="none" stroke-linecap="round"/>`}
+ const browW=o.brows==="bushy"?7:4;
+ const eyes=`<g><ellipse cx="84" cy="104" rx="9" ry="6" fill="#fff"/><ellipse cx="116" cy="104" rx="9" ry="6" fill="#fff"/><circle cx="84" cy="104" r="4.2" fill="${EC[o.eyes]}"/><circle cx="116" cy="104" r="4.2" fill="${EC[o.eyes]}"/><circle cx="84" cy="104" r="1.8" fill="#111"/><circle cx="116" cy="104" r="1.8" fill="#111"/></g>`;
+ const brows=`<path d="M73 93 Q84 87 94 92 M106 92 Q116 87 127 93" stroke="${o.hair==="bald"?"#5a4636":h}" stroke-width="${browW}" fill="none" stroke-linecap="round"/>`;
+ const nose=`<path d="M100 108 Q96 124 100 128 Q104 129 106 126" stroke="#c9906d" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+ const mouth=o.sex==="f"?`<path d="M88 140 Q100 150 112 140 Q100 144 88 140Z" fill="#c2415c"/>`:`<path d="M88 140 Q100 148 112 140" stroke="#9e4b3c" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ const beard=(o.fh==="beard"||o.fh==="both")?`<path d="M64 112 Q66 168 100 176 Q134 168 136 112 Q130 150 112 150 Q100 156 88 150 Q70 150 64 112Z" fill="${h}"/>`:"";
+ const mous=(o.fh==="moustache"||o.fh==="both")?`<path d="M84 136 Q100 128 116 136 Q108 140 100 136 Q92 140 84 136Z" fill="${h}"/>`:"";
+ const gl=o.gl?`<g fill="none" stroke="#222" stroke-width="3"><circle cx="84" cy="104" r="13"/><circle cx="116" cy="104" r="13"/><path d="M97 104 L103 104 M71 102 L62 98 M129 102 L138 98"/></g>`:"";
+ const fr=o.fr?[[78,118],[84,121],[90,118],[110,118],[116,121],[122,118],[81,125],[119,125]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#b56b45"/>`).join(""):"";
+ const wr=o.wr?`<path d="M80 76 Q100 72 120 76 M84 82 Q100 79 116 82" stroke="#c9906d" stroke-width="2" fill="none"/><path d="M68 108 l-6 3 M132 108 l6 3" stroke="#c9906d" stroke-width="2"/>`:"";
+ const ear=`<ellipse cx="62" cy="108" rx="7" ry="12" fill="${sk}"/><ellipse cx="138" cy="108" rx="7" ry="12" fill="${sk}"/>`;
+ const body=`<path d="M${100-sh} 240 Q${100-sh} 196 ${100-sh*0.55} 188 L88 180 L112 180 L${100+sh*0.55} 188 Q${100+sh} 196 ${100+sh} 240Z" fill="${shirt}"/><rect x="90" y="160" width="20" height="26" fill="${sk}"/>`;
+ return `<svg viewBox="0 0 200 240" role="img" aria-label="${esc(opt.label||"identikit face")}"><rect width="200" height="240" fill="none"/>${hairBack}${body}${ear}<ellipse cx="100" cy="110" rx="38" ry="48" fill="${sk}"/>${wr}${fr}${beard}${brows}${eyes}${nose}${mous}${mouth}${gl}${hairFront}</svg>`}
+$("heroFace").innerHTML=face({hair:"curly",hc:"red",fh:"both",gl:true,eyes:"green",build:"well-built",brows:"bushy",fr:true},{label:"identikit of a curly-haired man with glasses and a beard"});
+
+/* ---------- 2 warm-up + 1.8 ---------- */
+const WU=[["you / any / have / brothers or sisters / do","Do you have any brothers or sisters?"],["he / look / does / what / like","What does he look like?"],["like / she / what's","What's she like?"],["look like / who / she / does","Who does she look like?"],["often / see / do / how / you / them","How often do you see them?"]];
+$("wu").innerHTML=WU.map((w,i)=>`<div class="tr" id="wu${i}" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)"><span class="ua">${esc(w[0])}</span><input type="text" id="wui${i}" autocomplete="off" aria-label="question ${i+1}"><span class="m" id="wum${i}"></span></div>`).join("");
+window.checkWu=()=>{let ok=0;WU.forEach((w,i)=>{const v=$("wui"+i).value,g=norm(v)===norm(w[1]);$("wui"+i).classList.toggle("ok",g);$("wui"+i).classList.toggle("bad",!g);$("wu"+i).classList.add("shown");$("wum"+i).textContent=(g?"✓ ":"→ ")+w[1];if(!g&&v.trim())addMis(v.trim(),w[1],"question word order (1A)");ok+=g});$("wur").textContent=ok+" / "+WU.length;markDone()};
+ticks("tkA",[["quite tall",1],["well-built",1],["bald",1],["big dark eyes",1],["warm and friendly",1],["always smiling",1],["a beard",0],["short",0],["glasses",0],["shy",0]]);
+ticks("tkM",[["not very tall",1],["slim",1],["very long blonde hair",1],["green eyes",1],["quiet and serious",1],["very funny",1],["brown eyes",0],["short hair",0],["talkative",0],["thin",0]]);
+window.checkTick=()=>{$("tkr").textContent=tickCheck(["tkA","tkM"]);markDone()};
+
+/* ---------- 3 label the identikit ---------- */
+const LAB=[["curly hair",100,40],["bushy eyebrows",116,91],["glasses",80,104],["freckles",88,121],["moustache",112,136],["beard",100,166],["wrinkles",100,76],["broad shoulders",160,215]];
+const labOrder=shuffle(LAB.map((_,i)=>i));let labSel=null,labDone={};
+function drawLab(){$("labStage").innerHTML=`<div class="face">${face({hair:"curly",hc:"red",fh:"both",gl:true,eyes:"green",build:"well-built",brows:"bushy",fr:true,wr:true},{label:"identikit to label"})}</div>`+labOrder.map((i,k)=>`<button class="spot ${labDone[i]?"done":""}" style="left:${LAB[i][1]/2}%;top:${LAB[i][2]/2.4}%" data-i="${i}" aria-label="spot ${k+1}">${labDone[i]?"✓":k+1}</button>`).join("");
+ $("labWords").innerHTML=LAB.map((l,i)=>`<button class="${labSel===i?"sel":""} ${labDone[i]?"used":""}" data-w="${i}">${esc(l[0])}</button>`).join("")}
+$("labWords").onclick=e=>{const b=e.target.closest("button");if(!b)return;labSel=+b.dataset.w;speak(LAB[labSel][0]);drawLab()};
+$("labStage").onclick=e=>{const b=e.target.closest(".spot");if(!b||labSel==null)return;const i=+b.dataset.i;
+ if(i===labSel){labDone[i]=1;labSel=null;$("labR").textContent=Object.keys(labDone).length+" / "+LAB.length+(Object.keys(labDone).length===LAB.length?" — perfect!":"");if(Object.keys(labDone).length===LAB.length)markDone()}
+ else{addMis(LAB[labSel][0]+" (picture)",LAB[labSel][0],"appearance vocabulary");$("labR").textContent="Not there — try another spot."}drawLab()};
+drawLab();
+$("labKey").innerHTML=LAB.map(l=>`<li><button onclick="speak('${l[0]}')" style="min-height:30px;padding:0 10px">🔊</button> ${esc(l[0])}</li>`).join("")+`<li>Повний опис: <i>He's a well-built, broad-shouldered man with short curly red hair, bushy eyebrows, green eyes and freckles. He has a beard and a moustache and he wears glasses.</i></li>`;
+
+/* ---------- 4 personality cards ---------- */
+const CARDS=[["friendly","unfriendly","привітний","She's friendly to everyone.","approachable — до якого легко підійти"],["talkative","quiet","балакучий","He's very talkative — he never stops!","chatty; outgoing — товариський"],["generous","mean","щедрий","She's generous with her time.","mean (UK) = скупий; tight-fisted (informal)"],["warm","cold","теплий, сердечний","He's warm and open.","warm-hearted; distant — відсторонений"],["hard-working","lazy","працьовитий","She's really hard-working.","conscientious — сумлінний"],["funny","serious","смішний, з гумором","He has a great sense of humour.","witty — дотепний"],["extrovert","shy","екстраверт","She's an extrovert — she loves parties.","outgoing / reserved"],["reliable","unreliable","надійний","You can always count on him.","trustworthy; dependable"],["easy-going","bossy","невимогливий, легкий","He's easy-going — nothing upsets him.","laid-back; bossy = командує всіма"],["patient","impatient","терплячий","She never gets annoyed with students.","short-tempered — запальний"],["sensible","silly","розсудливий","It was a sensible decision.","≠ sensitive — чутливий!"],["confident","insecure","впевнений у собі","He's confident but not arrogant.","self-confident; arrogant — пихатий"],["adventurous","cautious","сміливий, авантюрний","She loves trying new things.","open to experience (Big Five)"],["organised","disorganised","організований","His desk is always tidy.","careless — неуважний, недбалий"],["honest","dishonest","чесний","She always tells the truth.","straightforward; two-faced — дворушний"],["stubborn","flexible","упертий","He never changes his mind.","as stubborn as a mule"]];
+$("cards").innerHTML=CARDS.map((c,i)=>`<div class="fc" onclick="this.classList.toggle('flip')"><div class="in"><div class="f"><b>${esc(c[0])}</b><small>opposite?</small></div><div class="b"><b>${esc(c[0])} ↔ ${esc(c[1])}</b><span>${esc(c[2])}</span><em>${esc(c[3])}</em><span class="up">B2 → ${esc(c[4])}</span><div class="row" style="margin-top:auto"><button onclick="event.stopPropagation();speak('${c[0]}, ${c[1]}. ${c[3].replace(/'/g,"")}')">🔊</button><button id="add${i}" class="${S.my.includes(c[0])?"added":""}" onclick="event.stopPropagation();addMy(${i})">${S.my.includes(c[0])?"✓ In My List":"＋ My List"}</button></div></div></div></div>`).join("");
+window.addMy=i=>{const c=CARDS[i];if(!S.my.includes(c[0])){S.my.push(c[0]);save()}const b=$("add"+i);b.classList.add("added");b.textContent="✓ In My List";score();markDone()};
+
+/* ---------- sorters ---------- */
+const sorters={};window.sorters=sorters;
+function makeSorter(id,bins,items,onTap){const root=$(id);let sel=null,place={};
+ const draw=()=>{const pool=items.map((t,i)=>place[i]==null?`<button class="chip ${sel===i?"sel":""}" data-i="${i}">${esc(t[0])}</button>`:"").join("");
+  root.innerHTML=`<div class="pool">${pool||"<span class='hint'>All placed — press Check.</span>"}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(${bins.length>3?150:200}px,1fr))">${bins.map((b,k)=>`<div class="bin" data-b="${k}"><h4>${b}</h4><div class="in">${items.map((t,i)=>place[i]===k?`<button class="chip" data-i="${i}" data-in="1">${esc(t[0])}</button>`:"").join("")}</div></div>`).join("")}</div>`};
+ root.addEventListener("click",e=>{const c=e.target.closest(".chip"),b=e.target.closest(".bin");if(c&&c.dataset.in){delete place[c.dataset.i];draw();return}
+  if(c){sel=+c.dataset.i;if(onTap)onTap(items[sel][0]);draw();return}if(b&&sel!=null){place[sel]=+b.dataset.b;sel=null;draw()}});
+ draw();
+ sorters[id]={reset(){place={};sel=null;draw();$(id+"r").textContent=""},check(){let ok=0;root.querySelectorAll(".bin .chip").forEach(c=>{const r=items[c.dataset.i][1]===place[c.dataset.i];c.classList.add(r?"ok":"bad");if(!r)addMis(items[c.dataset.i][0]+" → "+bins[place[c.dataset.i]],bins[items[c.dataset.i][1]],"sorting");ok+=r});$(id+"r").textContent=ok+" / "+items.length;markDone()}}}
+makeSorter("sortP",["un-","in- / im-","ir-","dis-"],shuffle([["friendly",0],["reliable",0],["kind",0],["ambitious",0],["sensitive",1],["considerate",1],["tolerant",1],["patient",1],["polite",1],["mature",1],["responsible",2],["honest",3],["organised",3],["loyal",3]]));
+makeSorter("sortS",["/s/","/z/","/ɪz/"],shuffle([["cooks",0],["stops",0],["books",0],["shops",0],["laughs",0],["dates",0],["wants",0],["hates",0],["goes",1],["lives",1],["boys",1],["friends",1],["plays",1],["knows",1],["eyes",1],["chooses",2],["teaches",2],["classes",2],["languages",2],["watches",2],["misses",2],["relaxes",2],["faces",2],["buses",2]]),t=>speak(t,.85));
+makeSorter("sortR",["appearance","habits","personality"],shuffle([["sharp, piercing eyes",0],["a nose like a hawk's beak",0],["a square, strong chin",0],["hands stained by chemicals",0],["rarely stays up after ten",1],["goes out before I get up",1],["lies on the sofa all day",1],["plays the violin",1],["quiet",2],["never gives up",2],["alert and decisive",2]]));
+
+/* ---------- 5 look / like ---------- */
+const LK=[["What does your sister look like?",["She's tall with long dark hair.","She's very kind.","She likes jazz."],0],["What's your new boss like?",["He's friendly but very demanding.","He likes golf.","He's fine, thanks."],0],["What does your son like?",["Roblox and drawing.","He looks like me.","He's tall for his age."],0],["How is your mother?",["Much better, thanks — she's out of hospital.","She's generous.","She has grey hair."],0],["You look ___ tired. Are you OK?",["—","like","as"],0],["He looks ___ his father — the same eyes and nose.",["like","—","as"],0],["She ___ her mother — they're both very stubborn!",["is like","looks","likes"],0]];
+const lkOrd=LK.map(q=>shuffle(q[1].map((o,i)=>i)));
+$("lk").innerHTML=LK.map((q,i)=>`<div class="lk"><b>${i+1}. ${esc(q[0])}</b><select id="lk${i}"><option value="">…</option>${lkOrd[i].map(k=>`<option value="${k}">${esc(q[1][k])}</option>`).join("")}</select></div>`).join("");
+$("lkKey").innerHTML=LK.map((q,i)=>`<li>${i+1}. ${esc(q[1][0])}</li>`).join("");
+window.checkLk=()=>{let ok=0;LK.forEach((q,i)=>{const s=$("lk"+i),g=s.value==="0";s.classList.toggle("ok",g);s.classList.toggle("bad",!g);if(!g&&s.value!=="")addMis(q[0]+" → "+q[1][+s.value],q[1][0],"look / be like / like");ok+=g});$("lkr").textContent=ok+" / "+LK.length;markDone()};
+
+/* ---------- 6 discover ---------- */
+const PROF=[["My name is Daniela, but everybody ","",0],["calls","v"],[" me Dani. I'm 21 and I","",0],["live","v"],[" with my parents and my younger sister in Mérida, Mexico. I","",0],["study","v"],[" engineering at university, and my sister","",0],["studies","v"],[" medicine. I","",0],["have","v"],[" long black hair and brown eyes. People say I'm positive and funny, but I can be serious when I need to be. I","",0],["like","v"],[" going hiking, and I sometimes","",0],["play","v"],[" tennis with friends. In the evening I often","",0],["watch","v"],[" TV series — I","",0],["love","v"],[" crime dramas! My sister and I","",0],["don't go","v"],[" out much during the week, but we always","",0],["get on","v"],[" well. My dad","",0],["thinks","v"],[" we're too quiet!","",0]];
+$("prof").innerHTML=PROF.map((p,i)=>p[1]==="v"?`<span class="v" data-i="${i}">${p[0]}</span>`:esc(p[0])).join("");
+/* add distractor tappable words */
+$("prof").querySelectorAll(".v").forEach(v=>v.dataset.ok="1");
+let profHit=0;$("prof").onclick=e=>{const v=e.target.closest(".v");if(!v||v.classList.contains("hit"))return;v.classList.add("hit");profHit++;$("profR").textContent=profHit+" / 12 found"+(profHit===12?" — all of them!":"");if(profHit===12)markDone()};
+
+/* ---------- 8 adverb game ---------- */
+const ADV=[["I go to bed before eleven.","always",[1]],["She is late for work.","often",[2]],["We don't eat meat.","usually",[2,1]],["He has breakfast.","hardly ever",[1]],["They are at home on Sundays.","never",[2]],["Do you cook dinner?","usually",[2]],["I can sleep on planes.","never",[2]],["My brother calls me.","sometimes",[2,0]],["I visit my parents.","once a month",[4]],["She is in a good mood.","rarely",[2]],["My boss checks his email.","every ten minutes",[5]],["Our cat sleeps on my bed.","always",[2]]];
+const adv={i:0,s:0,best:0,ok:0,
+ draw(){const it=ADV[this.i],w=it[0].replace(/\.$|\?$/,"").split(" "),end=it[0].slice(-1);
+  $("advN").textContent=(this.i+1)+" / "+ADV.length;
+  $("ins").innerHTML=`<span class="adv">${esc(it[1])}</span><br>`+w.map((x,k)=>`<button class="gap" data-k="${k}" aria-label="gap ${k}"></button><span class="w">${esc(x)}</span>`).join("")+`<button class="gap" data-k="${w.length}" aria-label="gap end"></button>${end}`;$("advR").textContent="";$("advNext").style.display="none"},
+ tap(k){const it=ADV[this.i];if($("advNext").style.display!=="none")return;const g=it[2].includes(k);
+  const w=it[0].replace(/\.$|\?$/,"").split(" ");const pos=it[2][0];const right=[...w.slice(0,pos),it[1],...w.slice(pos)].join(" ")+it[0].slice(-1);
+  const r=right.charAt(0).toUpperCase()+right.slice(1);
+  if(g){this.s++;this.ok++;this.best=Math.max(this.best,this.s);$("advR").className="res ok";$("advR").textContent="✓ "+r}else{this.s=0;$("advR").className="res bad";$("advR").textContent="✗ "+r;addMis(it[1]+" + "+it[0],r,"adverb position")}
+  speak(r);$("advS").textContent="streak "+this.s;$("advNext").style.display="";$("advNext").textContent=this.i===ADV.length-1?"See score":"Next"},
+ next(){if(this.fin){this.fin=false;this.i=0;this.ok=0;this.s=0;$("advS").textContent="streak 0";this.draw();return}
+  if(this.i===ADV.length-1){this.fin=true;$("ins").innerHTML=`<b>${this.ok} / ${ADV.length}</b> · best streak ${this.best}`;$("advR").textContent="";$("advNext").textContent="Play again";markDone();return}this.i++;this.draw()}};
+window.adv=adv;$("ins").addEventListener("click",e=>{const b=e.target.closest(".gap");if(b)adv.tap(+b.dataset.k)});adv.draw();
+
+/* ---------- 10 translate ---------- */
+const TR=[["Моя сестра працює в лікарні.",["my sister works in a hospital","my sister works at a hospital"]],["Він не їсть м'яса.",["he does not eat meat"]],["Чи часто ти бачишся з батьками?",["do you often see your parents","do you see your parents often"]],["Вона рідко запізнюється.",["she is rarely late","she is hardly ever late","she is seldom late"]],["Як вона виглядає?",["what does she look like"]],["Яка вона (за характером)?",["what is she like"]],["У нього коротке кучеряве темне волосся.",["he has short curly dark hair","he has got short curly dark hair","he has short dark curly hair","he has got short dark curly hair"]],["Мій брат ніколи не дивиться новини.",["my brother never watches the news"]],["Скільки разів на тиждень ти ходиш у спортзал?",["how many times a week do you go to the gym","how many times per week do you go to the gym"]],["Він має звичку перебивати людей.",["he has a habit of interrupting people","he tends to interrupt people"]]];
+$("tr").innerHTML=TR.map((t,i)=>`<div class="tr" id="tr${i}"><span class="ua">${i+1}. ${esc(t[0])}</span><input type="text" id="tri${i}" autocomplete="off" aria-label="translation ${i+1}"><button onclick="speak(TRm(${i}))" aria-label="listen">🔊</button><span class="m" id="trm${i}"></span></div>`).join("");
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1).replace(/\bdoes not\b/,"doesn't").replace(/\bwhat is she\b/i,"What's she")+(/^(do|what|how|is|does)\b/i.test(s)?"?":".");
+window.TRm=i=>cap(TR[i][1][0]);
+window.checkTr=()=>{let ok=0;TR.forEach((t,i)=>{const v=$("tri"+i).value,g=t[1].includes(norm(v));$("tr"+i).classList.add("shown");$("tri"+i).classList.toggle("ok",g);$("tri"+i).classList.toggle("bad",!g);$("trm"+i).textContent=(g?"✓ ":"Model: ")+cap(t[1][0]);if(!g&&v.trim())addMis(v.trim(),cap(t[1][0]),"translation: "+t[0]);ok+=g});$("trr").textContent=ok+" / "+TR.length;markDone()};
+
+/* ---------- 11 blind date ---------- */
+wordList("wlD",[["blind date","побачення наосліп"],["first impressions","перші враження"],["well-dressed","гарно вдягнений"],["polite","ввічливий"],["good manners","гарні манери"],["adventurous","сміливий, допитливий"],["catch fire","загорітися"],["on fire","охоплений вогнем"],["out of ten","з десяти (оцінка)"]]);
+ticks("tkJ",[["funny",1],["interesting",1],["polite",1],["well-dressed",1],["shy",0],["mean",0],["talkative",0]]);
+ticks("tkP",[["adventurous",1],["friendly",1],["polite",1],["talkative",1],["serious",0],["lazy",0],["cold",0]]);
+window.checkDate=()=>{$("tkDr").textContent=tickCheck(["tkJ","tkP"]);markDone()};
+window.checkScores=()=>{const j=parseInt($("scJ").value),p=parseInt($("scP").value);$("scR").textContent=`Jemma: 8/10 ${j===8?"✓":""} · Pietro: 9/10 ${p===9?"✓":""}`;markDone()};
+
+/* ---------- 12 reading ---------- */
+wordList("wlR",[["piercing eyes","пронизливі очі"],["hawk","яструб"],["chin","підборіддя"],["stained","заплямований"],["delicate","тонкий, делікатний"],["regular habits","сталий розпорядок"],["profound","глибокий"],["visitor","відвідувач"],["sitting room","вітальня"]]);
+const TF1=[["Holmes is about five feet tall.",0],["He looks taller because he is very thin.",1],["He often stays up very late.",0],["Sometimes he hardly speaks for a whole day.",1],["He is very interested in astronomy.",0],["Watson doesn't know what Holmes's visitors want.",1]];
+function tfDraw(id,arr){$(id).innerHTML=arr.map((t,i)=>`<div class="tf"><span>${i+1}. ${esc(t[0])}</span><span class="bt"><button data-v="1" onclick="tfPick(this)">True</button><button data-v="0" onclick="tfPick(this)">False</button></span></div>`).join("")}
+window.tfPick=b=>{b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));b.parentNode.dataset.v=b.dataset.v};
+function tfCheck(id,arr){let ok=0;$(id).querySelectorAll(".bt").forEach((bt,i)=>{const g=bt.dataset.v!=null&&+bt.dataset.v===arr[i][1];bt.querySelectorAll("button").forEach(x=>{x.classList.remove("ok","bad");if(x.classList.contains("sel"))x.classList.add(g?"ok":"bad")});ok+=g});$(id+"r").textContent=ok+" / "+arr.length;markDone()}
+tfDraw("tfR",TF1);window.checkTF=()=>tfCheck("tfR",TF1);
+
+/* ---------- 13 Big Five ---------- */
+const B5=[["O","I love trying food I've never eaten before.",1],["O","I prefer familiar places to new ones.",-1],["C","I always finish my work before the deadline.",1],["C","My desk is usually a mess.",-1],["E","I feel full of energy after a party.",1],["E","I need time alone to recharge after meeting people.",-1],["A","I usually trust people until they give me a reason not to.",1],["A","I'm often suspicious of people's motives.",-1],["N","I worry a lot about small things.",1],["N","I stay calm when things go wrong.",-1]];
+const B5N={O:["cautious","adventurous","Openness to experience"],C:["careless","organised","Conscientiousness"],E:["reserved","outgoing","Extroversion"],A:["suspicious","trusting","Agreeableness"],N:["confident, calm","nervous","Neuroticism (emotional stability)"]};
+const lik={};$("lik").innerHTML=B5.map((q,i)=>`<div class="lq"><span>${i+1}. ${esc(q[1])}</span><span class="sc">${[1,2,3,4,5].map(n=>`<button data-q="${i}" data-n="${n}">${n}</button>`).join("")}</span></div>`).join("");
+$("lik").onclick=e=>{const b=e.target.closest("button");if(!b)return;lik[b.dataset.q]=+b.dataset.n;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))};
+window.showBig5=()=>{if(Object.keys(lik).length<B5.length){$("likR").textContent="Rate all 10 statements first.";return}$("likR").textContent="";
+ const sc={};B5.forEach((q,i)=>{sc[q[0]]=(sc[q[0]]||0)+(q[2]>0?lik[i]:6-lik[i])});
+ $("b5out").style.display="";$("b5out").innerHTML=`<h3 style="margin-top:0">My profile</h3><div class="big5">${Object.keys(B5N).map(k=>{const p=(sc[k]-2)/8*100;return `<div><div style="font-size:13px;color:var(--soft);font-weight:700">${B5N[k][2]}</div><div class="b5"><span>${B5N[k][0]}</span><span class="t"><i style="left:${p}%"></i></span><span>${B5N[k][1]}</span></div></div>`}).join("")}</div>
+  <p>Now describe yourself aloud with evidence: <i>I'd say I'm quite ${sc.O>=6?"adventurous":"cautious"} — for example, I… / I tend to be ${sc.E>=6?"outgoing":"reserved"}: I…</i></p><p class="hint">Шкала — середина = «quite / fairly», краї = «very / extremely». Говори з доказами.</p>`;markDone()};
+const COL=[["She always says exactly what she thinks — she ___ her mind.","speaks",["speaks","tells","says"]],["He ___ his temper when the printer stopped working.","lost",["lost","missed","broke"]],["You can tell her anything — she always ___ secrets.","keeps",["keeps","holds","saves"]],["Adventurous people like to ___ risks.","take",["take","make","do"]],["Rebels often ___ the rules.","break",["break","cross","miss"]],["Good leaders can ___ decisions quickly.","make",["make","do","take on"]],["In a crisis, try to ___ calm.","remain",["remain","keep up","stand"]],["A conscientious person always ___ deadlines.","meets",["meets","catches","reaches"]],["At meetings she isn't afraid to ___ her opinion.","voice",["voice","sound","speak"]],["He never ___ responsibility for his mistakes.","takes",["takes","makes","has"]]];
+$("col").innerHTML=COL.map((c,i)=>`<div class="col"><span>${i+1}. ${esc(c[0])}</span><select id="col${i}"><option value="">…</option>${shuffle(c[2]).map(o=>`<option>${o}</option>`).join("")}</select></div>`).join("");
+window.checkCol=()=>{let ok=0;COL.forEach((c,i)=>{const s=$("col"+i),g=s.value===c[1];s.classList.toggle("ok",g);s.classList.toggle("bad",!g);if(!g&&s.value)addMis(c[0].replace("___",s.value),c[0].replace("___",c[1]),"collocation");ok+=g});$("colR").textContent=ok+" / "+COL.length;markDone()};
+
+/* ---------- 14 sketch artist ---------- */
+const OPT={sex:[["m","man"],["f","woman"]],hair:[["short","short straight"],["long","long straight"],["curly","curly"],["wavy","wavy"],["bald","bald"]],hc:[["dark","dark"],["fair","fair / blond(e)"],["red","red"],["grey","grey"]],fh:[["none","no beard"],["beard","a beard"],["moustache","a moustache"],["both","a beard and a moustache"]],gl:[["false","no glasses"],["true","glasses"]],eyes:[["brown","brown"],["blue","blue"],["green","green"]],build:[["slim","slim"],["well-built","well-built"]]};
+const PERS=[["talkative","never stops chatting"],["shy","goes red when people talk to {him}"],["generous","always pays for everyone"],["mean","never pays for anything"],["hard-working","works twelve hours a day"],["lazy","stays in bed till lunchtime"],["easy-going","never gets upset about anything"],["bossy","always tells everyone what to do"]];
+const LBL={sex:"Suspect",hair:"Hair style",hc:"Hair colour",fh:"Face",gl:"Glasses",eyes:"Eyes",build:"Build",pers:"What is he/she like?"};
+const game={r:0,y:0,b:0,cur:null,t:null,live:false,
+ rnd(){const sex=Math.random()<.5?"m":"f";const hair=shuffle(sex==="m"?["short","curly","wavy","bald"]:["long","curly","wavy","short"])[0];
+  const o={sex,hair,hc:shuffle(hair==="bald"?["dark","grey"]:["dark","fair","red","grey"])[0],fh:sex==="m"?shuffle(["none","beard","moustache","both"])[0]:"none",gl:Math.random()<.45,eyes:shuffle(["brown","blue","green"])[0],build:Math.random()<.5?"slim":"well-built"};
+  const p=shuffle(PERS)[0];o.pers=p[0];o.persHint=p[1];return o},
+ desc(o){const he=o.sex==="m"?"He":"She",his=o.sex==="m"?"his":"her";const hc={dark:"dark",fair:o.sex==="m"?"blond":"blonde",red:"red",grey:"grey"}[o.hc];
+  const hair=o.hair==="bald"?`${he}'s bald`:`${he} has ${o.hair==="long"?"long straight":o.hair==="short"?"short straight":o.hair} ${hc} hair`;
+  const fh={none:"",beard:` and ${o.sex==="m"?"he":"she"} has a beard`,moustache:" and he has a moustache",both:" and he has a beard and a moustache"}[o.fh];
+  const hint=o.persHint.replace("{him}",o.sex==="m"?"him":"her");
+  return `${he}'s ${o.build==="slim"?"quite tall and slim":"medium height and well-built"}. ${hair}${fh}. ${he} has ${o.eyes} eyes${o.gl?` and ${o.sex==="m"?"he":"she"} wears glasses`:""}. As a person… well, ${o.sex==="m"?"he":"she"} ${hint}.`},
+ ctl(){$("gctl").innerHTML=Object.keys(OPT).map(k=>`<label>${LBL[k]}<select data-k="${k}">${OPT[k].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select></label>`).join("")+`<label>${LBL.pers}<select data-k="pers"><option value="">…</option>${PERS.map(p=>`<option>${p[0]}</option>`).join("")}</select></label>`;
+  $("gctl").onchange=()=>this.preview();this.preview()},
+ pick(){const o={};$("gctl").querySelectorAll("select").forEach(s=>o[s.dataset.k]=s.value);o.gl=o.gl==="true";return o},
+ preview(){$("gface").innerHTML=face(this.pick(),{label:"your sketch"})},
+ say(){if(this.cur)speak(this.cur.d,.92)},
+ text(){if(this.cur)$("gw").textContent="Witness: "+this.cur.d},
+ next(){if(this.live)return this.check();if(this.r>=8){this.r=0;this.y=0;this.b=0;$("gy").textContent=0;$("gb").textContent=0}
+  this.r++;const o=this.rnd();o.d=this.desc(o);this.cur=o;$("gr").textContent="Round "+this.r+" / 8";$("gw").textContent="🔊 The witness is speaking… (Show text if you need it)";$("gres").textContent="";
+  this.ctl();this.live=true;$("gbtn").textContent="Check my sketch";this.say();const t0=performance.now(),dur=60000;
+  const tick=()=>{if(!this.live)return;const p=Math.min(1,(performance.now()-t0)/dur);$("gt").style.width=p*100+"%";if(p>=1){this.check(true);return}this.t=requestAnimationFrame(tick)};this.t=requestAnimationFrame(tick)},
+ check(timeout){this.live=false;cancelAnimationFrame(this.t);const o=this.cur,p=this.pick();const keys=["sex","hair","hc","fh","gl","eyes","build","pers"];
+  const wrong=keys.filter(k=>k==="hc"&&o.hair==="bald"?false:String(p[k])!==String(o[k]));
+  if(!wrong.length&&!timeout){this.y++;$("gres").className="res ok";$("gres").textContent="✓ Perfect sketch! The suspect is caught."}
+  else{this.b++;$("gres").className="res bad";$("gres").textContent=(timeout?"⏱ Time! ":"✗ ")+"Wrong: "+wrong.map(k=>LBL[k]).join(", ")+". Detective Bot gets this one.";addMis("sketch: "+wrong.map(k=>LBL[k]).join(", "),o.d,"listening: describing people")}
+  $("gface").innerHTML=face(o,{label:"the real suspect"});$("gw").textContent="Witness: "+o.d;$("gy").textContent=this.y;$("gb").textContent=this.b;
+  $("gbtn").textContent=this.r>=8?(this.y>this.b?"You win! Play again":"Bot wins — play again"):"Next suspect";if(this.r>=8)markDone()},
+ stop(){if(this.live){this.live=false;cancelAnimationFrame(this.t);$("gbtn").textContent="Next suspect";this.r=Math.max(0,this.r-1)}}};
+window.game=game;game.ctl();
+
+/* ---------- 15 writing ---------- */
+const wt=$("wt");wt.value=S.draft||"";
+function wcount(){const t=wt.value,w=(t.match(/[A-Za-z'-]+/g)||[]).length;$("wc").textContent=w+" words"+(w>=180&&w<=220?" ✓":"");
+ const rules=[[/\b(he|she|it)\s+(have|don't|do|go|like|work|live|look)\b/i,"he/she/it + -s?"],[/\b(doesn't|does)\s+\w+(?<!s)s\b/i,"does/doesn't + verb without -s"],[/\bI am agree\b/i,"I agree (no am)"],[/\bhardly never\b/i,"hardly ever"],[/\b(is|are)\s+(look|seem|like)\b/i,"is look → looks"],[/\b(go|goes|come|comes)\s+always\b/i,"always before the verb"]];
+ const found=rules.filter(r=>r[0].test(t)).map(r=>r[1]);$("ww").textContent=found.length?"Check: "+found.join(" · "):"";S.draft=t;save()}
+wt.addEventListener("input",wcount);wcount();
+
+/* ---------- 16 extra reading ---------- */
+wordList("wlR2",[["judge","судити, оцінювати"],["unfamiliar","незнайомий"],["trustworthy","вартий довіри"],["competent","компетентний"],["snap judgement","миттєве судження"],["confident","упевнений"],["first impression","перше враження"]]);
+const TF2=[["The study took place at Princeton University.",1],["The students looked at photos of their friends.",0],["Some faces appeared for only a tenth of a second.",1],["The strongest match was for attractiveness.",0],["With more time, people completely changed their opinions.",0],["The study shows how fast we judge, not whether we're right.",1]];
+tfDraw("tfR2",TF2);window.checkTF2=()=>tfCheck("tfR2",TF2);
+
+/* ---------- 17 close ---------- */
+const CD=["I can describe appearance and personality and ask What does she look like? / What's she like?","I can use the present simple with adverbs of frequency in the right place.","I can pronounce final -s / -es correctly.","I can write a structured description of a person."];
+const LV=["without the book","with support","not yet"];
+$("cando").innerHTML=CD.map((c,i)=>`<div class="cd"><span>${c}</span><div class="row">${LV.map((l,k)=>`<button class="${S.cd[i]===k?"sel":""}" onclick="setCd(${i},${k},this)">${l}</button>`).join("")}</div></div>`).join("");
+window.setCd=(i,k,b)=>{S.cd[i]=k;save();b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));markDone()};
+function renderLists(){$("ml").textContent=S.my.length?S.my.map(w=>{const c=CARDS.find(x=>x[0]===w);return c?c[0]+" — "+c[2]+" — "+c[3]:w}).join("\n"):"Empty — add cards on the Personality page.";
+ $("mj").textContent=S.mis.length?S.mis.map(m=>"✗ "+m.w+"\n✓ "+m.r+"\n   why: "+m.y).join("\n\n"):"No mistakes saved yet.";score()}
+window.clearL=k=>{S[k]=[];save();renderLists()};
+window.copyText=id=>{const el=$(id);const t=el.tagName==="TEXTAREA"?el.value:el.textContent;try{navigator.clipboard.writeText(t).then(()=>{el.style.outline="3px solid var(--ok)";setTimeout(()=>el.style.outline="",800)},()=>{})}catch(e){}};
+
+const h=location.hash.match(/^#page-(\d+)$/);go(h?+h[1]:(S.page||1));renderLists();
+}
+</script>
+</body>
+</html>
