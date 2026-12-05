@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1A All about you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Work+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm self-study dossier, precise and a little playful
+   IDEA: a detective's case file — every question is an interview move
+   PICTURE: the case folder with a profile card; later the interrogation board
+   COLOUR and TYPE: cool paper + deep teal, magenta stamp, highlighter yellow; Special Elite + Work Sans
+   LAYOUT: sticky case bar with page numbers, one task per page, Back / Next */
+:root{color-scheme:light dark;--bg:light-dark(#e9efee,#0d1517);--panel:light-dark(#ffffff,#16232a);--ink:light-dark(#17222b,#e6eef0);--soft:light-dark(#5a6a72,#9fb2b8);--line:light-dark(#cfdad9,#2a3b42);--teal:light-dark(#0b6466,#4cc5c4);--teal2:light-dark(#d7ecea,#123a3d);--mag:light-dark(#b3175a,#ff6fa6);--yel:light-dark(#ffd84d,#e6c13a);--vio:light-dark(#4b3fb0,#a99cff);--ok:light-dark(#11804a,#5fd69a);--bad:light-dark(#c62828,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Special Elite","Courier New",monospace;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:21px;margin-top:1em}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--ink);background:var(--panel);border-radius:10px;padding:9px 16px;min-height:44px;font-weight:600}
+button:hover{background:var(--teal2)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+button.main{background:var(--teal);color:#fff;border-color:var(--teal)}button.main:hover{filter:brightness(1.1)}
+select,input[type=text],textarea{border:2px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 10px;font-size:16px;min-height:44px}
+.hint{font-style:italic;color:var(--soft);margin:.1em 0 .8em}
+a{color:var(--teal);font-weight:600}
+.ok{color:var(--ok)!important;border-color:var(--ok)!important}.bad{color:var(--bad)!important;border-color:var(--bad)!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;padding:8px max(4vw,12px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.bar b{font-family:"Special Elite",monospace;font-weight:400;font-size:19px}
+.nums{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+.nums button{min-height:36px;min-width:36px;padding:2px 8px;border:2px solid #ffffff88;background:transparent;color:#fff;border-radius:8px;font-size:14px}
+.nums button.on{background:var(--yel);color:#17222b;border-color:var(--yel)}.nums button.done{border-color:#fff}
+.score{font-size:14px;white-space:nowrap}
+main{max-width:1060px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 110px}
+.pg{display:none}.pg.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:14px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--mag);border:2px solid var(--mag);border-radius:6px;padding:1px 8px;transform:rotate(-2deg);margin-bottom:8px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;padding:10px max(4vw,12px);z-index:5}
+details.key{margin-top:18px;border:2px dashed var(--line);border-radius:12px;padding:6px 14px;background:var(--panel)}
+details.key summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:40px;display:flex;align-items:center}
+details.key li{margin:.25em 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.res{font-weight:700;margin-left:6px}
+audio{width:100%;max-width:520px;margin:6px 0}
+</style>
+<div class="bar"><a href="../index.html" style="color:#fff;font-weight:700;text-decoration:none;white-space:nowrap" title="Усі уроки">← Усі уроки</a><b>Case 1A</b><div class="nums" id="nums"></div><span class="score" id="sc"></span></div>
+<main>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.folder{position:relative;aspect-ratio:5/4;background:linear-gradient(160deg,var(--teal),light-dark(#084a4c,#0b2f31));border-radius:6px 18px 18px 18px;box-shadow:0 18px 30px -18px #0008;padding:9% 8%}
+.folder::before{content:"";position:absolute;top:-22px;left:0;width:42%;height:26px;background:var(--teal);border-radius:12px 12px 0 0}
+.idc{background:var(--panel);border-radius:10px;padding:16px;display:grid;grid-template-columns:86px 1fr;gap:14px;transform:rotate(-2.5deg);box-shadow:0 10px 18px -10px #0007}
+.idc svg{width:86px;height:104px;background:var(--teal2);border-radius:6px}
+.idc p{margin:0;font-size:14px;border-bottom:1px dashed var(--line);padding:4px 0}
+.idc p b{color:var(--teal)}
+.stamp{position:absolute;right:7%;bottom:9%;font-family:"Special Elite",monospace;color:var(--mag);border:3px solid var(--mag);padding:4px 12px;font-size:22px;transform:rotate(-9deg);background:#ffffffd9;border-radius:6px}
+.cando li{margin:.3em 0}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.skills span{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:30px;padding:3px 12px 3px 4px;font-size:14px;font-weight:600}
+.skills i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.plan ol{margin:.3em 0;padding-left:1.3em}.plan li{margin:.15em 0}
+.fact{border-left:6px solid var(--yel);padding-left:14px}
+@media(max-width:700px){.hero,.plan{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="p1" data-t="Brief">
+ <div class="hero">
+  <div>
+   <span class="tag">English File 5e Pre-Int · File 1 · Lesson A</span>
+   <h1>All about you</h1>
+   <p>Word order in questions · common verb phrases · the alphabet. Your first case: learn to ask perfect questions — and catch the mistakes before anyone else does.</p>
+   <p class="hint">Перший урок плану: швидке повторення бази B1 + крок до B2 (питання до підмета, прийменник у кінці питання).</p>
+   <div class="skills">
+    <span><i style="background:var(--mag)">G</i>Grammar</span><span><i style="background:var(--teal)">V</i>Vocabulary</span><span><i style="background:var(--vio)">P</i>Pronunciation</span><span><i style="background:#c77700">L</i>Listening</span><span><i style="background:#2f7d32">W</i>Writing</span>
+   </div>
+  </div>
+  <div class="folder" aria-hidden="true">
+   <div class="idc">
+    <svg viewBox="0 0 86 104"><circle cx="43" cy="38" r="18" fill="currentColor" opacity=".35"/><path d="M12 104c2-26 16-38 31-38s29 12 31 38z" fill="currentColor" opacity=".35"/><text x="43" y="46" text-anchor="middle" font-size="26" font-family="Special Elite" fill="currentColor">?</text></svg>
+    <div><p><b>Name:</b> ……</p><p><b>From:</b> ……</p><p><b>Languages:</b> ……</p><p><b>Gets up:</b> ……</p><p><b>Last weekend:</b> ……</p></div>
+   </div>
+   <div class="stamp">ASK FIRST</div>
+  </div>
+ </div>
+ <div class="card cando"><h3 style="margin-top:0">Can-do</h3>
+  <ol><li>I can ask questions with the correct word order — with do/does/did, be and can.</li>
+  <li>I can ask subject questions (<i>Who teaches you?</i>) and end a question with a preposition (<i>What are you talking about?</i>).</li>
+  <li>I can spell names, emails and addresses and understand them when people spell them.</li></ol>
+  <p class="hint">Наприкінці уроку (остання сторінка) відміть кожен пункт: «без підручника / з опорою / ще ні».</p></div>
+ <div class="plan">
+  <div class="card"><h3 style="margin-top:0">Session 1 · ≈75 min</h3><ol start="2"><li>Verb phrases questionnaire — 10'</li><li>Collocation cards — 10'</li><li>Spot the mistake — 8'</li><li>The QuASI rule + shadowing — 10'</li><li>Questions: the full picture — 15'</li><li>Sort the questions — 8'</li><li>Race the computer — 10'</li><li>Translate into English — 15'</li></ol></div>
+  <div class="card"><h3 style="margin-top:0">Session 2 · ≈75 min</h3><ol start="10"><li>The alphabet: sounds — 10'</li><li>Listening: names & numbers — 15'</li><li>Reading: Holmes meets Watson — 25'</li><li>Game: interview the witness — 15'</li><li>Your text / recording — 30'</li><li>Extra reading (weekend): 36 questions — 20'</li><li>Case closed: self-check — 5'</li></ol><p class="hint">Окремо: Workbook 1A (15'), щодня 10' у <a href="../wordbank.html?deck=pre-1A">Word Bank 1A</a>, у вихідні — Vocabulary in Use, Unit 1.</p></div>
+ </div>
+ <div class="card fact"><b>Fun fact.</b> In Shakespeare's time you could still ask <i>What say you?</i> — a question with no <i>do</i>. Questions with <i>do</i> became the norm only in the 17th–18th centuries. Today the auxiliary is not optional, so today's lesson is all about it.</div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Урок іде за твоїм алгоритмом із 8 кроків: повторення → відкриття граматики → контрольована практика → лексика → робочий зошит; друга сесія — вимова, аудіювання, власне мовлення.</li>
+  <li>Усе, що ти додаєш у «My List» і журнал помилок, зберігається в цьому браузері. На сторінці 13 «My List» копіюється й вставляється у <a href="../wordbank.html?deck=pre-1A">Word Bank 1A</a> — там ці слова отримають ⭐.</li>
+  <li>Аудіо з підручника не лежить на сайті: на сторінках з аудіо натисни «Підключити папку з аудіо підручника» і вибери папку з mp3 (файли на кшталт english_file_fifth_edition_pre_intermediate_student_book_1-2.mp3). У Chrome/Edge папка запам'ятовується — наступного разу один клік.</li>
+  <li>Компанія — комп'ютер: гонка «Race the computer» і гра-допит «Interview the witness». Складність таймера можна міняти.</li>
+ </ul></details>
+</section>
+
+<style>
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;counter-reset:q}
+.qs div{padding:6px 0;border-bottom:1px dashed var(--line)}
+.qs select{min-height:38px;padding:4px 6px;margin:0 3px}
+@media(max-width:700px){.qs{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="p2" data-t="Verbs">
+ <span class="tag">Vocabulary · common verb phrases</span>
+ <h2>Getting to know you</h2>
+ <p><b>Complete the questionnaire with the right verb.</b></p>
+ <p class="hint">Вибери дієслово для кожного питання. Потім прочитай усі питання вголос і дай на кожне розгорнуту відповідь (2 речення).</p>
+ <div class="card"><div class="qs" id="qs"></div>
+  <div class="row" style="margin-top:14px"><button class="main" onclick="checkQs()">Check</button><button onclick="speakQs()">🔊 Listen to all</button><span class="res" id="qsr"></span></div></div>
+ <div class="card"><b>Returning a question.</b> In real conversation, answer and then return the question: <i>I live in Kyiv. <b>What about you?</b> / <b>And you?</b></i> If the honest answer is "it changes", say <i><b>It depends.</b></i>
+ <p class="hint">Оскільки партнера немає — відповідай уголос, а потім став те саме питання уявному співрозмовнику: «What about you?»</p></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Ключ: 1 are · 2 were · 3 speak · 4 live · 5 have · 6 have · 7 do · 8 get · 9 have · 10 do · 11 go · 12 learn · 13 listen · 14 watch · 15 do · 16 read · 17 go · 18 do.</li>
+  <li>Зверни увагу на два значення <i>have</i>: «мати» (have brothers and sisters) і дія (have lunch) — у другому значенні present continuous можливий: <i>I'm having lunch</i>.</li>
+  <li>Порада B2: відповідай не «Yes, I do», а з деталлю: <i>Yes, a younger brother — he's a programmer.</i></li>
+  <li>Анкета побудована за SB 1A ex.1a (переказ, а не копія; слова в підручнику можуть трохи відрізнятися).</li>
+ </ul></details>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.fc{perspective:900px;height:200px;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:center;border:2px solid var(--line);background:var(--panel)}
+.fc .f{font-family:"Special Elite",monospace;font-size:23px;text-align:center;align-items:center;border-top:8px solid var(--teal)}
+.fc .b{transform:rotateY(180deg);font-size:14.5px;gap:4px;justify-content:flex-start;border-top:8px solid var(--mag)}
+.fc .b em{color:var(--soft)}.fc .b .up{color:var(--vio);font-weight:600}
+.fc .b .row button{min-height:36px;padding:3px 10px;font-size:13px}
+.added{background:var(--teal2)!important}
+</style>
+<section class="pg" id="p3" data-t="Cards">
+ <span class="tag">Vocabulary · collocations</span>
+ <h2>Verb phrase cards</h2>
+ <p><b>Say the phrase, guess the meaning, then flip the card. Add the useful ones to My List.</b></p>
+ <p class="hint">Спершу скажи, як це українською, і склади своє речення — лише потім перевертай. На звороті — «крок до B2»: схожий вираз вищого рівня. Щоденне повторення — у <a href="../wordbank.html?deck=pre-1A">Word Bank 1A</a>.</p>
+ <div class="cards" id="cards"></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Учи колокацію цілком (<i>do research</i>, не <i>research</i>). Усі ці картки вже є у <a href="../wordbank.html?deck=pre-1A">Word Bank 1A</a>: повторення за днями (1 → 3 → 7 → 14 → 30) і 8 вправ.</li>
+  <li>Пари для уваги: <i>do sport</i> (але <i>play tennis</i>, <i>go swimming</i>), <i>make friends</i> vs <i>do the housework</i> — до make/do ти повернешся в 4A.</li>
+  <li>Інтервал повторення: 1 → 3 → 7 → 14 → 30 днів.</li>
+ </ul></details>
+</section>
+
+<style>
+.sp{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr);gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.sp .t{font-size:17px}.sp .bt{display:flex;gap:6px}
+.sp .bt button{min-height:38px;padding:4px 10px}
+.sp .bt button.sel{background:var(--ink);color:var(--panel)}
+.sp input{width:100%;display:none}.sp.wr input{display:block}
+.sp .a{grid-column:1/-1;font-size:14px;display:none}.sp.shown .a{display:block}
+@media(max-width:640px){.sp{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="p4" data-t="Spot">
+ <span class="tag">Grammar · guided discovery</span>
+ <h2>Spot the mistake</h2>
+ <p><b>Is the question right or wrong? If it's wrong, type the correct question.</b></p>
+ <p class="hint">Ще без правила: спробуй відчути, що «зламалося». Помилки автоматично потраплять у журнал помилок.</p>
+ <div class="card" id="spot"></div>
+ <div class="row"><button class="main" onclick="checkSpot()">Check</button><span class="res" id="spr"></span></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Правильні: 2, 4, 6, 10. Решта: 1 Where do you live? · 3 Where does your sister work? · 5 Who teaches you English? · 7 Where did you go last summer? · 8 Is your brother a doctor? · 9 Why didn't she come?</li>
+  <li>Подумай над кожною помилкою: чого бракує (допоміжного), що стоїть не на місці (підмет), а що зайве (do в питанні до підмета)?</li>
+ </ul></details>
+</section>
+
+<style>
+.qasi{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.qasi span{border-radius:8px;padding:8px 12px;font-weight:700;font-size:18px;line-height:1.2}
+.qasi small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.Q{background:var(--yel);color:#17222b}.A{background:var(--mag);color:#fff}.S{background:var(--teal);color:#fff}.I{background:var(--vio);color:#fff}.R{background:var(--line)}
+.rule{border:3px solid var(--teal);border-radius:14px;padding:18px;background:var(--panel)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.three .card{margin:0}.three h3{margin-top:0;font-size:18px}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="p5" data-t="Rule">
+ <span class="tag">Grammar · word order in questions</span>
+ <h2>The QuASI rule</h2>
+ <div class="rule">
+  <p style="margin-top:0"><b>Question word – Auxiliary – Subject – Infinitive.</b> Most questions follow this order.</p>
+  <div class="qasi"><span class="Q"><small>Q</small>Where</span><span class="A"><small>A</small>does</span><span class="S"><small>S</small>your sister</span><span class="I"><small>I</small>work</span><span class="R"><small>&nbsp;</small>?</span></div>
+  <div class="qasi"><span class="Q"><small>Q</small>—</span><span class="A"><small>A</small>Did</span><span class="S"><small>S</small>you</span><span class="I"><small>I</small>answer</span><span class="R"><small>&nbsp;</small>my email?</span></div>
+  <p class="hint">Українською питання можна поставити інтонацією («Ти живеш у Києві?»), англійською — ні: потрібне допоміжне дієслово перед підметом.</p>
+  <p>✂️ <b>does / did</b> already show the tense and the person, so the main verb stays bare: <i>Where does she <b>work</b>?</i> (not <s>works</s>), <i>Did you <b>go</b>?</i> (not <s>went</s>).</p>
+ </div>
+ <div class="three" style="margin-top:14px">
+  <div class="card"><h3>be · can · have been: just swap</h3><p><i>You <b>are</b> tired.</i> → <i><b>Are</b> you tired?</i><br><i>Where <b>can</b> we park?</i><br><i>Where <b>were</b> you born?</i></p><p class="hint">Тут do не потрібне — допоміжне вже є.</p></div>
+  <div class="card"><h3>Subject questions: no auxiliary</h3><p><i><b>Who</b> teaches you?</i> (somebody teaches you)<br><i><b>What</b> happened?</i><br>but <i>Who <b>do</b> you teach?</i> (you teach somebody)</p><p class="hint">Якщо who/what — це підмет, порядок як у ствердженні.</p></div>
+  <div class="card"><h3>Preposition at the end</h3><p><i>What are you talking <b>about</b>?</i><br><i>Who did you go <b>with</b>?</i><br><i>What kind of music do you listen <b>to</b>?</i></p><p class="hint">Прийменник «чіпляється» до дієслова й іде в кінець.</p></div>
+ </div>
+ <div class="card"><h3 style="margin-top:0">Listen and shadow · SB 1.2 & 1.3</h3>
+  <p><b>Play the example questions. Repeat each one at the same time as the speaker, 3–4 times. Copy the rhythm.</b></p>
+  <p class="hint">Shadowing: говори синхронно з диктором. Наголос падає на смислові слова, а do/does/did звучать коротко: /dəjə/ у «Do you…?»</p>
+  <audio controls preload="none" data-track="1-2"></audio><audio controls preload="none" data-track="1-3"></audio>
+ </div>
+ <div class="card"><b>Video (optional, 5–10').</b> <a href="https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/question-forms">British Council — Question forms</a> (explanation + 2 tests) · <a href="https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/questions-negatives">British Council — Questions and negatives (B1+ reference)</a> · <a href="https://www.youtube.com/results?search_query=BBC+Learning+English+word+order+in+questions">BBC Learning English on YouTube — search «word order in questions»</a>
+ <p class="hint">Відео відкриються в новій вкладці (у самому уроці вони не вбудовуються). Після перегляду запиши правило своїми словами в граматичний щоденник + 3 приклади про себе.</p></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Grammar Bank 1A (SB p.134–135): зроби вправи a і b, перевір за ключем Teacher's Guide.</li>
+  <li>Пастка для українськомовних №1: питання без допоміжного (<s>You live here?</s>). №2: допоміжне + друга форма (<s>Did you went?</s>). №3: do у питанні до підмета (<s>Who does know?</s>).</li>
+  <li>Погляд уперед (B2): у непрямих питаннях порядок прямий — <i>Can you tell me where <b>she works</b>?</i> До цього повернешся в Intermediate 1A та Upper-Int 1A.</li>
+ </ul></details>
+</section>
+
+<style>
+.gx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gx .card{margin:0;border-top:6px solid var(--teal)}
+.gx .card:nth-child(3n+2){border-top-color:var(--mag)}.gx .card:nth-child(3n){border-top-color:var(--vio)}
+.gx h3{margin-top:0;font-size:19px}
+.gx p{margin:.35em 0}
+.mini{background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:15.5px}
+.mini select{min-height:36px;padding:2px 6px}
+.aux{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0}
+.aux td,.aux th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+.trap{border:3px solid var(--mag);border-radius:14px;padding:14px 18px;background:var(--panel);margin-top:14px}
+.trap li{margin:.3em 0}
+@media(max-width:760px){.gx{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="pg-gram" data-t="Grammar+">
+ <span class="tag">Grammar · in depth</span>
+ <h2>Questions: the full picture</h2>
+ <p><b>Read each box, say the examples aloud, then do the mini-check under it.</b></p>
+ <p class="hint">Тут уся граматика питань, яка знадобиться до рівня B2. Кожен блок — правило, приклади, рядок українською і одна перевірка. Міні-перевірка фарбується одразу.</p>
+ <div class="gx">
+  <div class="card"><h3>1 · Yes/No and Wh- questions</h3>
+   <p><b>Yes/No:</b> the auxiliary goes first — <i><b>Do</b> you live here?</i> <b>Wh-:</b> the question word goes before it — <i><b>Where</b> do you live?</i></p>
+   <p>Answer Yes/No questions with a <b>short answer</b>: <i>Yes, I <b>do</b>. / No, she <b>hasn't</b>. / Yes, they <b>can</b>.</i></p>
+   <p class="hint">Коротка відповідь повторює допоміжне: не «Yes, I live», а «Yes, I do».</p>
+   <div class="mini">Have you finished? — Yes, I <select class="mc" data-a="have"><option>…</option><option>did</option><option>have</option><option>finished</option></select>.</div></div>
+  <div class="card"><h3>2 · Which auxiliary?</h3>
+   <table class="aux"><tr><th>Tense / verb</th><th>Auxiliary</th><th>Example</th></tr>
+   <tr><td>present simple</td><td>do / does</td><td>What <b>does</b> she teach?</td></tr>
+   <tr><td>past simple</td><td>did</td><td>When <b>did</b> you arrive?</td></tr>
+   <tr><td>be (+ continuous)</td><td>am / is / are / was / were</td><td><b>Are</b> you working today?</td></tr>
+   <tr><td>present perfect</td><td>have / has</td><td><b>Have</b> you ever been to Rome?</td></tr>
+   <tr><td>future</td><td>will / be going to</td><td>What <b>are</b> you going to do?</td></tr>
+   <tr><td>modals</td><td>can, could, should, would…</td><td><b>Would</b> you like to be famous?</td></tr></table>
+   <p class="hint">Допоміжне дієслово «бере на себе» час і особу: does / did + голе дієслово.</p>
+   <div class="mini"><select class="mc" data-a="Have"><option>…</option><option>Did</option><option>Have</option><option>Were</option></select> you ever met a famous writer?</div></div>
+  <div class="card"><h3>3 · Question word + noun / adverb</h3>
+   <p><i><b>What kind of</b> books…? <b>What time</b>…? <b>How many</b> languages…? <b>How much</b> time…? <b>How often</b>…? <b>How long</b>…? <b>Which</b> one…? <b>Whose</b> bag…?</i></p>
+   <p><i>How long <b>does it take</b> to get there?</i> (тривалість дії) vs <i>How long <b>have you lived</b> here?</i> (з якого часу досі).</p>
+   <p class="hint">Which — вибір з обмеженого набору (Which one, the red or the blue?); What — вибір з будь-чого.</p>
+   <div class="mini"><select class="mc" data-a="How often"><option>…</option><option>How long</option><option>How often</option><option>How many</option></select> do you go to the theatre? — About twice a month.</div></div>
+  <div class="card"><h3>4 · Subject or object question?</h3>
+   <p><i><b>Who called</b> you?</i> — who = підмет (somebody called you): <b>no</b> do/does/did.<br><i><b>Who did you call</b>?</i> — who = додаток (you called somebody): QuASI.</p>
+   <p><i>What <b>happened</b>? Who <b>wrote</b> this novel? Which bus <b>goes</b> to the centre?</i></p>
+   <p class="hint">Підстав «хтось»: якщо «хтось» робить дію — допоміжного немає.</p>
+   <div class="mini">Who <select class="mc" data-a="broke"><option>…</option><option>broke</option><option>did break</option><option>did broke</option></select> the window? — Tom did.</div></div>
+  <div class="card"><h3>5 · Preposition at the end (and whom)</h3>
+   <p><i>Who did you go <b>with</b>? What are you looking <b>at</b>? Where are you <b>from</b>? What is the book <b>about</b>?</i></p>
+   <p>Very formal / written: <i><b>With whom</b> did you go?</i> In speech nobody says this — but you'll meet <b>whom</b> in academic texts and questionnaires.</p>
+   <p class="hint">В українській прийменник стоїть на початку («З ким…?»), в англійській — у кінці.</p>
+   <div class="mini">What are you talking <select class="mc" data-a="about"><option>…</option><option>about</option><option>—</option><option>for</option></select>?</div></div>
+  <div class="card"><h3>6 · What … like? (B2 favourite)</h3>
+   <p><i><b>What's</b> your new boss <b>like</b>?</i> — опиши (характер, зовнішність): <i>She's friendly and very organised.</i><br><i>What <b>does</b> your boss <b>like</b>?</i> — що він любить: <i>Jazz and long meetings.</i><br><i><b>How</b> is your boss?</i> — як він почувається.</p>
+   <p class="hint">Цей вираз знадобиться в наступному уроці 1B (зовнішність і характер).</p>
+   <div class="mini">— What's Kyiv like? — <select class="mc" data-a="It's big and green."><option>…</option><option>It's big and green.</option><option>I like it very much.</option><option>It's fine, thanks.</option></select></div></div>
+  <div class="card"><h3>7 · Negative questions</h3>
+   <p><i>Why <b>didn't</b> you come? <b>Don't</b> you like coffee? <b>Isn't</b> it beautiful?</i></p>
+   <p>They show surprise or ask for agreement. Word order is the same; just add <b>n't</b> to the auxiliary. Full form is formal: <i>Why did you <b>not</b> come?</i></p>
+   <p class="hint">Пастка: «Why you didn't…?» — заперечне допоміжне все одно стоїть перед підметом.</p>
+   <div class="mini">Why <select class="mc" data-a="didn't she answer"><option>…</option><option>she didn't answer</option><option>didn't she answer</option><option>didn't she answered</option></select> my email?</div></div>
+  <div class="card"><h3>8 · Polite (indirect) questions</h3>
+   <p><i>Where <b>is</b> the station?</i> → <i>Could you tell me where the station <b>is</b>?</i><br><i>What time <b>does</b> it start?</i> → <i>Do you know what time it <b>starts</b>?</i></p>
+   <p>After <i>Could you tell me… / Do you know… / I wonder…</i> the word order is <b>like a statement</b>, no do/does/did. Yes/No questions use <b>if</b>: <i>Do you know <b>if</b> she's coming?</i></p>
+   <p class="hint">Попередній огляд: детально — в Intermediate 1A та Upper-Int 1A.</p>
+   <div class="mini">Do you know where <select class="mc" data-a="she lives"><option>…</option><option>does she live</option><option>she lives</option><option>she does live</option></select>?</div></div>
+ </div>
+ <div class="card"><h3 style="margin-top:0">Intonation</h3><p>Yes/No questions usually go <b>up ↗</b> at the end: <i>Do you like it?↗</i> Wh- questions usually go <b>down ↘</b>: <i>Where do you live?↘</i> To sound interested, start higher and stress the key word: <i>What do you <b>DO</b>?</i></p>
+  <div class="row"><button onclick="speak('Do you like it?')">🔊 Do you like it?</button><button onclick="speak('Where do you live?')">🔊 Where do you live?</button><button onclick="speak('What do you do?')">🔊 What do you do?</button></div>
+  <p class="hint">Синтезований голос інтонацію передає приблизно. Еталон — аудіо 1.2 і 1.3 зі сторінки 5.</p></div>
+ <div class="trap"><b>Top 6 traps for Ukrainian speakers</b><ol>
+  <li><s>You live in Kyiv?</s> → <b>Do</b> you live in Kyiv? (в українській питання — лише інтонація)</li>
+  <li><s>Where you were born?</s> → Where <b>were you</b> born?</li>
+  <li><s>Did you went?</s> → Did you <b>go</b>?</li>
+  <li><s>Who does teach you?</s> → Who <b>teaches</b> you?</li>
+  <li><s>About what are you talking?</s> → What are you talking <b>about</b>?</li>
+  <li><s>Can you tell me where is the station?</s> → …where <b>the station is</b>?</li></ol></div>
+ <div class="row" style="margin-top:12px"><button class="main" onclick="checkMini('pg-gram')">Check all mini-checks</button><span class="res" id="pg-gramR"></span></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Ключ: 1 have · 2 Have · 3 How often · 4 broke · 5 about · 6 It's big and green. · 7 didn't she answer · 8 she lives.</li>
+  <li>Граматичний щоденник: для кожного з 8 блоків — своє речення про себе, роботу чи літературу (наприклад, <i>Who wrote the first detective story?</i> — питання до підмета).</li>
+  <li>Непрямі питання (блок 8) детально — Destination B2, Unit 19 (етап 2 плану).</li>
+ </ul></details>
+</section>
+
+<style>
+.sorter .pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:10px;border:2px dashed var(--line);border-radius:12px;margin-bottom:14px}
+.chip{border:2px solid var(--line);background:var(--panel);border-radius:9px;padding:6px 11px;min-height:40px;font-weight:500;font-size:15.5px}
+.chip.sel{border-color:var(--mag);box-shadow:0 0 0 3px var(--mag) inset}
+.bins{display:grid;gap:10px}
+.bin{border:2px solid var(--line);border-radius:12px;padding:10px;min-height:96px;background:var(--panel);cursor:pointer}
+.bin h4{margin:0 0 8px;font-size:15px}.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+.bin.tgt{border-color:var(--mag)}
+.side{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.side{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="p6" data-t="Sort">
+ <span class="tag">Grammar · controlled practice</span>
+ <h2>Sort the questions</h2>
+ <p><b>Tap a question, then tap the right box. Tap a question in a box to send it back.</b></p>
+ <p class="hint">Розклади питання за типом: де додаємо do/does/did, де просто міняємо місцями, а де допоміжного немає взагалі.</p>
+ <div class="side">
+  <div class="rule"><b>Ask yourself:</b><br>1. Is there an auxiliary already (be, can, have)? → swap.<br>2. Is who/what the subject? → no auxiliary.<br>3. Everything else → do / does / did + infinitive.</div>
+  <div class="sorter" id="sortQ"></div>
+ </div>
+ <div class="row"><button class="main" onclick="sorters.sortQ.check()">Check</button><button onclick="sorters.sortQ.reset()">Reset</button><span class="res" id="sortQr"></span></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>do/does/did: Where do you work? · What did you have for breakfast? · How often does she go to the gym? · Did you answer my email? · What does this word mean?</li>
+  <li>swap: Where were you born? · Can you drive? · Are you married? · Where can we park? · Have you ever been to Rome?</li>
+  <li>subject: Who teaches you? · What happened? · Who wrote this book? · Who lives next door? · What makes you happy?</li>
+ </ul></details>
+</section>
+
+<style>
+.race{display:grid;gap:10px}
+.lane{display:grid;grid-template-columns:90px 1fr 40px;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.track{height:18px;border-radius:9px;background:var(--line);overflow:hidden}
+.track div{height:100%;width:0;background:var(--mag);border-radius:9px}
+.track.me div{background:var(--teal)}
+.ans{min-height:58px;border-bottom:3px solid var(--ink);display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;font-size:18px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tile{border:2px solid var(--ink);border-radius:8px;padding:6px 12px;min-height:42px;background:var(--panel);font-size:17px;font-weight:600}
+.tile.used{visibility:hidden}
+.ans .tile{background:var(--teal2)}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+<section class="pg" id="p7" data-t="Race">
+ <span class="tag">Grammar · game vs computer</span>
+ <h2>Race the computer</h2>
+ <p><b>Put the words in order to make a question before the computer's bar reaches the end.</b></p>
+ <p class="hint">Тапай слова в правильному порядку. Тапни слово у відповіді — воно повернеться назад. Встигла раніше за комп'ютер — бал тобі.</p>
+ <div class="card">
+  <div class="row" style="justify-content:space-between"><div class="row"><label for="lvl">Computer speed:</label><select id="lvl"><option value="35">relaxed · 35 s</option><option value="25" selected>normal · 25 s</option><option value="15">fast · 15 s</option></select></div><b id="rcount">Question 1 / 10</b></div>
+  <div class="race" style="margin:14px 0"><div class="lane"><span>You</span><div class="track me"><div id="meBar"></div></div><span id="meS">0</span></div><div class="lane"><span>Computer</span><div class="track"><div id="botBar"></div></div><span id="botS">0</span></div></div>
+  <div class="ans" id="ans"></div><div class="tiles" id="tiles"></div>
+  <div class="row"><button class="main" id="rgo" onclick="race.start()">Start</button><button onclick="race.clear()">Clear</button><span class="res" id="rmsg"></span></div>
+ </div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Відповіді з'являються після кожного раунду. Програла раунд — вимов правильне питання вголос двічі.</li>
+  <li>Ускладнення: після гри закрий екран і за 60 секунд скажи всі 10 питань по пам'яті, а потім дай на них відповіді.</li>
+ </ul></details>
+</section>
+
+<style>
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tr .ua{font-size:17px}.tr input{width:100%}.tr .m{grid-column:1/-1;font-size:14px;color:var(--soft);display:none}.tr.shown .m{display:block}
+.tr button{min-height:40px;padding:4px 12px}
+@media(max-width:700px){.tr{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="p8" data-t="Translate">
+ <span class="tag">Grammar · from Ukrainian</span>
+ <h2>Say it in English</h2>
+ <p><b>Translate the questions. Say each one aloud first, then type it.</b></p>
+ <p class="hint">В українських питаннях допоміжного дієслова немає — тут і сидить пастка. Неправильні відповіді підуть у журнал помилок.</p>
+ <div class="card" id="tr"></div>
+ <div class="row"><button class="main" onclick="checkTr()">Check all</button><span class="res" id="trr"></span></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Перевірка приймає кілька варіантів (<i>don't = do not</i>, <i>How many languages do/can you speak</i>). Якщо твій варіант правильний, а система не прийняла — порівняй із моделлю й вирішуй сама.</li>
+  <li>Запиши 10 питань голосом (диктофон), прослухай: чи чути коротке /dʒə/ у «Did you…»?</li>
+ </ul></details>
+</section>
+
+<section class="pg" id="p9" data-t="Alphabet">
+ <span class="tag">Pronunciation · the alphabet</span>
+ <h2>Letters and their sounds</h2>
+ <p><b>Listen to the alphabet (1.4). Then put each letter under the sound it has. Check with 1.5.</b></p>
+ <p class="hint">Тапни літеру (вона прозвучить), потім — колонку зі звуком. Найчастіше плутають a / e / i, g / j, k / q.</p>
+ <audio controls preload="none" data-track="1-4"></audio>
+ <div class="sorter" id="sortA"></div>
+ <div class="row"><button class="main" onclick="sorters.sortA.check()">Check</button><button onclick="sorters.sortA.reset()">Reset</button><span class="res" id="sortAr"></span></div>
+ <p><b>Check and repeat (1.5):</b></p><audio controls preload="none" data-track="1-5"></audio>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>train /eɪ/: A H J K · tree /iː/: B C D E G P T V · egg /e/: F L M N S X Z · bike /aɪ/: I Y · phone /əʊ/: O · boot /uː/: Q U W · car /ɑː/: R.</li>
+  <li>Американською Z — /ziː/ (zee). Подвійні літери: «double S», «double L»; @ — at, . — dot.</li>
+  <li>Вправа на щодень: продиктуй уголос свою e-mail-адресу, прізвище й адресу кафедри.</li>
+ </ul></details>
+</section>
+
+<style>
+.wl{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0}
+.wl span{display:flex;flex-direction:column;align-items:center;cursor:pointer;border-bottom:2px dotted var(--teal);padding:2px 4px}
+.wl em{font-size:13px;color:var(--soft)}
+.ls{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 12px;align-items:center;padding:6px 0}
+@media(max-width:600px){.ls{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="p10" data-t="Listening">
+ <span class="tag">Listening · names, places and numbers</span>
+ <h2>Can you spell that?</h2>
+ <div class="card"><b>Before you listen</b> <span class="hint">(тапни слово — почуєш вимову)</span>
+  <div class="wl" id="wl"></div></div>
+ <div class="card"><h3 style="margin-top:0">1 · Write the information (1.6)</h3>
+  <p class="hint">Запиши літери й цифри так, як чуєш. Слухай стільки разів, скільки треба.</p>
+  <audio controls preload="none" data-track="1-6"></audio>
+  <div id="l6"></div><div class="row" style="margin-top:8px"><button class="main" onclick="checkL6()">Check</button><span class="res" id="l6r"></span></div></div>
+ <div class="card"><h3 style="margin-top:0">2 · Where are they? (1.7)</h3>
+  <p class="hint">Повні розмови: для кожної вибери ситуацію.</p>
+  <audio controls preload="none" data-track="1-7"></audio>
+  <div id="l7"></div><div class="row" style="margin-top:8px"><button class="main" onclick="checkL7()">Check</button><span class="res" id="l7r"></span></div></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>1.6: 1 Wayne · 2 SE21 8GP · 3 07700 900782 · 4 jvine64.kings.zyx@oup.com · 5 Rathbone · 6 16 Russell Street.</li>
+  <li>1.7: 1 hotel reception · 2 furniture shop · 3 phone helpline · 4 a teacher in class · 5 a restaurant · 6 a language school. Скрипт — SB p.127.</li>
+  <li>Друге прослуховування — зі скриптом: випиши 5 корисних фраз (<i>How do you spell…?</i>, <i>Can you repeat that, please?</i>, <i>I have a reservation for…</i>).</li>
+ </ul></details>
+</section>
+
+<style>
+.text{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,34px);font-size:17.5px;line-height:1.75;max-width:760px}
+.text p{margin:0 0 1em}
+.text .q{background:linear-gradient(transparent 60%,var(--yel) 60%);transition:background .2s}
+.text.noq .q{background:none}
+.gist li{margin:.5em 0}.gist details{display:inline}.gist summary{display:inline;cursor:pointer;color:var(--teal);font-weight:700}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tf .bt{display:flex;gap:6px}.tf button{min-height:38px;padding:3px 12px}.tf button.sel{background:var(--ink);color:var(--panel)}
+.nq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+@media(max-width:640px){.tf,.nq{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="pg-read" data-t="Reading">
+ <span class="tag">Reading · adapted from A Study in Scarlet (1887)</span>
+ <h2>"You have been in Afghanistan, I perceive"</h2>
+ <p class="hint">Перша зустріч Шерлока Голмса і доктора Ватсона — найвідоміше «знайомство» в детективній літературі. Текст — моя спрощена переповідь (рівень B1+) роману Артура Конан Дойла, який перебуває в суспільному надбанні. Оригінал безкоштовно: <a href="https://www.gutenberg.org/ebooks/244">Project Gutenberg</a>.</p>
+ <div class="card"><b>Before you read</b> <span class="hint">(тапни слово — почуєш вимову)</span>
+  <div class="wl" id="wlR"></div>
+  <p><b>Predict:</b> Holmes meets Watson for the first time and immediately knows where Watson has been. How could he know? Say two ideas aloud.</p>
+  <p class="hint">Прогноз: як Голмс міг здогадатися, звідки повернувся Ватсон? Дві ідеї вголос — потім читай.</p></div>
+ <div class="row" style="margin:6px 0"><label class="row" style="gap:6px"><input type="checkbox" id="hlq" onchange="document.getElementById('rtext').classList.toggle('noq',!this.checked)"> Highlight the questions (after task 3)</label></div>
+ <div class="text noq" id="rtext">
+  <p>London, 1881. Dr John Watson has just come back from the war in Afghanistan. He was wounded there, he is often ill, and he has very little money. He needs a cheap place to live.</p>
+  <p>One day, in a bar near Piccadilly Circus, somebody touches his shoulder. It is Stamford, a young man who worked with him at a London hospital years ago. <span class="q">"What have you been doing with yourself, Watson?"</span> Stamford asks. Watson tells him his story and explains that he is looking for a flat.</p>
+  <p>"That's funny," says Stamford. "You're the second person today who has told me that. There's a man at the hospital who has found some nice rooms, but he can't pay for them alone. He wants somebody to share the flat with him."</p>
+  <p><span class="q">"What is he like?"</span> Watson asks.</p>
+  <p>Stamford is not sure. The man's name is Sherlock Holmes. He works in the hospital laboratory, but he isn't a doctor. He studies chemistry, anatomy and many other strange subjects, and nobody knows why. <span class="q">"Does he ever talk about himself?"</span> asks Watson. "Not much," says Stamford, "but he is a pleasant person — just a little unusual."</p>
+  <p>They go to the laboratory. A tall, thin man is working there alone. When he sees them, he runs towards them with a test tube in his hand. "I've found it! I've found it!" he shouts. He has discovered a new chemical test that shows tiny stains of blood — something very useful for the police.</p>
+  <p>Then Holmes shakes Watson's hand and says: "You have been in Afghanistan, I perceive."</p>
+  <p><span class="q">"How on earth did you know that?"</span> Watson asks in surprise.</p>
+  <p>Holmes only smiles. A few days later the two men move into the rooms at 221B Baker Street, and only then does Holmes explain. Watson looks like a military doctor. His face is dark from the sun, but his wrists are pale, so his skin is not naturally dark: he has been in a hot country. His face is thin and tired, so he has been ill. He holds his left arm in a stiff, unnatural way, so he was wounded. <span class="q">"Where in the tropics could an English army doctor have such a hard time and get wounded in the arm?"</span> Holmes asks. Only one answer is possible: Afghanistan.</p>
+  <p>Watson, for his part, starts his own investigation. <span class="q">Who is this man?</span> He makes a list of everything his new friend knows. Chemistry: a lot. Literature, philosophy, astronomy: nothing at all — Holmes doesn't even know that the Earth goes round the Sun! But he knows every terrible crime of the century, he can box, and he plays the violin beautifully. In the end Watson throws the list into the fire. <span class="q">What does this man actually do?</span></p>
+  <p>Soon he gets the answer. Holmes is a "consulting detective" — the only one in the world. When the police cannot solve a case, they come to him.</p>
+ </div>
+ <div class="card gist"><h3 style="margin-top:0">1 · First reading: the main idea</h3>
+  <p class="hint">Прочитай один раз, не зупиняючись на незнайомих словах. Дай відповідь уголос, потім відкрий ключ.</p>
+  <ol><li>Why does Watson need a flat-mate? <details><summary>Answer ▸</summary> He has very little money and can't pay for a flat alone.</details></li>
+  <li>How does Holmes know about Afghanistan? <details><summary>Answer ▸</summary> He observes small details — skin, face, arm — and makes a logical conclusion (deduction).</details></li>
+  <li>What is Holmes's job? <details><summary>Answer ▸</summary> He is a consulting detective who helps the police.</details></li></ol></div>
+ <div class="card"><h3 style="margin-top:0">2 · Second reading: true or false?</h3><p class="hint">Друге читання — уважно, з деталями. Познач True або False, потім Check.</p><div id="tfR"></div>
+  <div class="row" style="margin-top:10px"><button class="main" onclick="checkTF()">Check</button><span class="res" id="tfRr"></span></div></div>
+ <div class="card"><h3 style="margin-top:0">3 · Grammar in the text: what kind of question?</h3>
+  <p class="hint">Прочитай — знайди — помітити: які допоміжні дієслова стоять у питаннях з тексту? Потім увімкни підсвічування питань над текстом.</p><div id="nqR"></div>
+  <div class="row" style="margin-top:10px"><button class="main" onclick="checkNQ()">Check</button><span class="res" id="nqRr"></span></div></div>
+ <div class="card"><h3 style="margin-top:0">4 · Talk or write</h3>
+  <p>Play Holmes. Look at a person you saw today (a colleague, a student, someone on the bus). Write or say 5 deductions and 5 questions you would like to ask them: <i>She has been on a long trip, I think — her suitcase is new. <b>Where has she been?</b></i></p>
+  <p class="hint">«Дедукція + питання»: 5 спостережень і 5 питань у різних часах — це і граматика уроку, і твоя улюблена детективна оптика.</p></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>T/F: 1 F (he is often ill and has little money) · 2 T · 3 F (he isn't a doctor) · 4 T · 5 F (his wrists are pale) · 6 T.</li>
+  <li>Питання з тексту: 1 present perfect continuous (have) · 2 What … like? · 3 present simple (does) · 4 past simple (did) · 5 modal (could) · 6 present simple (does).</li>
+  <li><i>How on earth…?</i> — підсилення здивування («Як, скажи на милість…?»). Так само <i>What on earth…? Why on earth…?</i></li>
+  <li><i>Only then does Holmes explain</i> — інверсія після <i>only then</i>, як у питанні. Це вже рівень B2–C1 (Upper-Int, Unit «Inversion»).</li>
+  <li>Нові вирази з обох текстів уже додані у <a href="../wordbank.html?deck=pre-1A">Word Bank 1A</a>, тема «From the reading»: share a flat, look for a flat, shake hands, in surprise, make a list, How on earth…?, take turns, open up, go viral.</li>
+  <li>Для ширшого читання: адаптовані видання оповідань про Голмса (graded readers рівня B1–B2) або оригінал на Gutenberg; безкоштовні аудіокниги — на LibriVox.</li>
+ </ul></details>
+</section>
+
+<style>
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:16px;align-items:start}
+.prof{background:var(--panel);border:2px solid var(--ink);border-radius:12px;padding:14px;transform:rotate(.6deg)}
+.prof h3{margin:0 0 6px}.prof p{margin:0;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.prof p b{display:block;font-size:12px;color:var(--soft)}
+.prof p.you{color:var(--teal)}.prof p.bot{color:var(--mag)}
+.bub{background:var(--teal2);border-radius:14px 14px 14px 2px;padding:12px 16px;margin:10px 0;font-size:17px;min-height:50px}
+.opts{display:grid;gap:8px}.opts button{text-align:left;font-weight:500}
+.vs{display:flex;gap:18px;font-weight:700;font-size:20px;font-family:"Special Elite",monospace}
+@media(max-width:780px){.game{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="p11" data-t="Game">
+ <span class="tag">Game · you vs Detective Bot</span>
+ <h2>Interview the witness</h2>
+ <p><b>Crime writer Vera Holt will only answer perfect questions. Choose (or type) the correct question before the timer runs out. If you miss, Detective Bot gets the clue.</b></p>
+ <p class="hint">Вера Голт — вигадана свідкиня. Раунди 1–8: вибір правильного питання; раунди 9–10 (рівень B2): питання треба надрукувати самій. Коли Вера питає «And you?» — відповідай уголос повним реченням.</p>
+ <div class="game">
+  <div class="card" style="margin:0">
+   <div class="row" style="justify-content:space-between"><div class="vs"><span style="color:var(--teal)">You <span id="gy">0</span></span><span style="color:var(--mag)">Bot <span id="gb">0</span></span></div><b id="gr">Round 0 / 10</b></div>
+   <div class="track" style="margin:10px 0"><div id="gt"></div></div>
+   <p id="gtask" style="font-weight:700;margin:6px 0">Press Start to call the witness.</p>
+   <div class="opts" id="gopts"></div>
+   <div class="bub" id="gbub">…</div>
+   <div class="row"><button class="main" id="gbtn" onclick="game.next()">Start</button><label class="row" style="gap:6px"><input type="checkbox" id="gtts" checked> Vera speaks aloud</label></div>
+  </div>
+  <div class="prof"><h3>Witness profile</h3><div id="gprof"></div></div>
+ </div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Правильні питання показуються після кожного раунду. Програні раунди перепиши в журнал помилок і вимов тричі.</li>
+  <li>Розширення: після гри «допитай» персонажа роману, який зараз викладаєш, — 10 питань у різних часах, записаних на диктофон.</li>
+ </ul></details>
+</section>
+
+<style>
+.wr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:16px;align-items:start}
+.wr textarea{width:100%;min-height:340px;line-height:1.6}
+.chk label{display:flex;gap:8px;align-items:flex-start;padding:5px 0}
+.warn{font-size:14px;color:var(--bad)}
+@media(max-width:780px){.wr{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="p12" data-t="Write">
+ <span class="tag">Writing / speaking · your turn</span>
+ <h2>Interview a writer — and yourself</h2>
+ <p><b>Write 8 questions you would ask a writer you admire. Then answer the same questions about yourself (150–200 words in total). Or record yourself for 2–3 minutes.</b></p>
+ <p class="hint">Умова з плану: щонайменше 3 типи питань з уроку і 8 слів/виразів із карток. Текст зберігається тут автоматично; кнопкою Copy можна скопіювати й надіслати мені на перевірку.</p>
+ <div class="wr">
+  <div><textarea id="wt" placeholder="1. What time do you usually start writing? …"></textarea><div class="row"><span id="wc">0 words · 0 questions</span><button onclick="copyText('wt')">Copy</button></div><div class="warn" id="ww"></div></div>
+  <div class="card chk" style="margin:0"><b>Checklist</b>
+   <label><input type="checkbox"> a do / does / did question</label><label><input type="checkbox"> a be / can question (swap)</label><label><input type="checkbox"> a subject question (Who…? What…?)</label><label><input type="checkbox"> a question ending with a preposition</label><label><input type="checkbox"> 8 phrases from my cards</label><label><input type="checkbox"> I read it aloud and checked QuASI</label></div>
+ </div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Підказка внизу текстового поля — автоматична й проста: вона ловить лише очевидні випадки «Where you…?». Повна перевірка — твоя або моя.</li>
+  <li>Як надіслати на перевірку: Copy → встав у чат «Перевір, будь ласка, текст до уроку 1A: поясни помилки». Помилки — у журнал (неправильне речення / правильне / причина).</li>
+ </ul></details>
+</section>
+
+<section class="pg" id="pg-read2" data-t="Extra reading">
+ <span class="tag">Extra reading · weekend · non-fiction</span>
+ <h2>Can 36 questions make strangers close?</h2>
+ <p class="hint">Додатковий текст на вихідні (15–20'). Його я написала сама за відкритими джерелами (посилання в ключі): психологічне дослідження Артура Арона і стаття, яка зробила його відомим. Рівень B1+/B2.</p>
+ <div class="card"><b>Before you read</b> <span class="hint">(тапни слово — почуєш вимову)</span><div class="wl" id="wlR2"></div></div>
+ <div class="text" id="rtext2">
+  <p>Can you become close to a stranger in less than an hour? In 1997 the American psychologist Arthur Aron and his colleagues decided to test this idea in a laboratory. They put pairs of students who had never met before in a room and gave them a list of 36 questions.</p>
+  <p>The questions were divided into three sets, and each set was more personal than the one before. The first questions were easy: <i>Given the choice of anyone in the world, whom would you want as a dinner guest? Would you like to be famous? In what way?</i> The last ones were much deeper — about family, fears and the most important memories of a person's life. The partners took turns: one asked, the other answered, and then they changed roles.</p>
+  <p>The result was surprising. After about 45 minutes many pairs said they felt much closer to each other than people who had just chatted about everyday things for the same time. The reason, the researchers believed, was that both people slowly opened up — little by little, and at the same speed.</p>
+  <p>For almost twenty years the study was known only to scientists. Then, in 2015, the writer Mandy Len Catron described how she had tried the questions with a man she knew from university. Her essay in <i>The New York Times</i> had a dramatic title — it promised that you could fall in love with anyone — and it went viral. Many people tried the questions on dates, with friends, and even in English classes.</p>
+  <p>But did the questions really make people fall in love? Aron himself later explained that they were designed to create closeness, and that closeness is not the same thing as being in love. In other words, good questions can open a door — but they can't decide what happens when you walk through it.</p>
+ </div>
+ <div class="card"><h3 style="margin-top:0">1 · Check your understanding</h3><div id="tfR2"></div>
+  <div class="row" style="margin-top:10px"><button class="main" onclick="checkTF2()">Check</button><span class="res" id="tfR2r"></span></div></div>
+ <div class="card"><h3 style="margin-top:0">2 · Grammar spot: <i>would</i>, <i>whom</i> and <i>In what way?</i></h3>
+  <p><i><b>Would</b> you like to be famous?</i> — <b>would</b> asks about an imagined situation (уявна ситуація): <i>What <b>would</b> you do with a free year?</i></p>
+  <p><i><b>Whom</b> would you want as a dinner guest?</i> — formal <b>whom</b> = object <i>who</i>. In everyday English: <i><b>Who</b> would you want…?</i></p>
+  <p><i><b>In what way?</b></i> — short follow-up question: «Яким чином? / У якому сенсі?». Similar: <i>Why's that? Like what? For example?</i></p>
+  <p class="hint">Follow-up questions («Why's that?», «In what way?») — найпростіший спосіб підтримати розмову й звучати природно.</p></div>
+ <div class="card"><h3 style="margin-top:0">3 · Your turn: answer like a B2 speaker</h3>
+  <p>Answer these questions (they're in the spirit of Set 1) in writing or aloud. 2–3 sentences each, then add one follow-up question you would ask back.</p>
+  <ol><li>Given the choice of anyone in the world, who would you want as a dinner guest? Why?</li>
+  <li>Would you like to be famous? In what way?</li>
+  <li>What would a perfect day look like for you?</li>
+  <li>If you could learn one new skill overnight, what would it be?</li>
+  <li>What is the best question anyone has ever asked you?</li></ol>
+  <p class="hint">Відповіді можна вставити в поле письма (сторінка «Write») і надіслати мені на перевірку разом із текстом.</p></div>
+ <details class="key"><summary>Ключі й джерела</summary><ul>
+  <li>Check: 1 F (in 1997) · 2 T · 3 F (they got more personal) · 4 T · 5 F (Aron said closeness is not the same as being in love) · 6 T.</li>
+  <li>Джерела: Aron A. et al. The Experimental Generation of Interpersonal Closeness. <i>Personality and Social Psychology Bulletin</i>. 1997. Vol. 23, No. 4. P. 363–377; Scientific American, подкаст «Love and the Brain, Part 1: The 36 Questions, Revisited» — <a href="https://www.scientificamerican.com/podcast/episode/love-and-the-brain-part-1-the-36-questions-revisited/">scientificamerican.com</a>; TED-виступ Mandy Len Catron «Falling in love is the easy part» — <a href="https://www.ted.com/talks/mandy_len_catron_falling_in_love_is_the_easy_part">ted.com</a> (з субтитрами — гарне аудіювання на 15').</li>
+  <li>Подкаст для B2: Luke's English Podcast, епізод 453 «The 36 Questions that Lead to Love» — <a href="https://teacherluke.co.uk/?p=30004">teacherluke.co.uk</a> (з транскриптом).</li>
+ </ul></details>
+</section>
+
+<style>
+.cd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.cd .row button{min-height:38px;padding:4px 10px;font-size:14px}.cd button.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.lst{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px;min-height:60px;font-size:14.5px}
+@media(max-width:700px){.cd{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="p13" data-t="Close">
+ <span class="tag">Case closed</span>
+ <h2>What can you do now?</h2>
+ <p class="hint">Чесно відміть кожен пункт. «Ще ні» повертається в повторення наступного тижня.</p>
+ <div class="card" id="cando"></div>
+ <div class="plan">
+  <div class="card"><h3 style="margin-top:0">My List</h3><div class="lst" id="ml"></div><div class="row" style="margin-top:8px"><button onclick="copyText('ml')">Copy for Word Bank</button><a href="../wordbank.html?deck=pre-1A" style="font-weight:700">Open Word Bank 1A →</a><button onclick="clearL('my')">Clear</button></div></div>
+  <div class="card"><h3 style="margin-top:0">Mistakes journal</h3><div class="lst" id="mj"></div><div class="row" style="margin-top:8px"><button onclick="copyText('mj')">Copy</button><button onclick="clearL('mis')">Clear</button></div></div>
+ </div>
+ <div class="card"><h3 style="margin-top:0">Next steps</h3><ul>
+  <li>Workbook 1A — Grammar and Vocabulary (15').</li>
+  <li>Grammar Bank 1A, SB p.134–135, if you haven't done it yet.</li>
+  <li>Weekend: English Vocabulary in Use (Upper-Int), Unit 1 — how to learn vocabulary.</li>
+  <li>Every day: 10' in <a href="../wordbank.html?deck=pre-1A">Word Bank 1A</a> (today's review + one exercise) and 5 questions from memory to someone (or something) in your day: a colleague, a character, the cat.</li>
+  <li>Next lesson: 1B Looking good — present simple; appearance and personality. All lessons: <a href="../index.html">course map</a>.</li></ul></div>
+ <div class="card"><h3 style="margin-top:0">Games you can play alone</h3><ul>
+  <li><b>Shadow the interviewer.</b> Any interview on YouTube: pause before each question, say it yourself, then check.</li>
+  <li><b>Answer → question.</b> Take a sentence from the book you're reading and make a question for each underlined part (who? where? why?).</li>
+  <li><b>20 questions with Claude.</b> Ask me to think of a writer or a character; you may ask only yes/no questions — each wrong one costs a point.</li>
+  <li><b>60-second sprint.</b> One answer (<i>"In 2019."</i>) — how many correct questions can you make in a minute?</li>
+  <li><b>Interrogation.</b> A character from a detective novel: 10 questions a detective would ask, recorded on your phone.</li></ul></div>
+ <details class="key"><summary>Ключі й методика</summary><ul>
+  <li>Двічі на тиждень перечитуй журнал помилок; раз на місяць рахуй, які типи повторюються (наприклад, «нема допоміжного»).</li>
+  <li>Якщо 1A пішов легко (понад 80 % у вправах 4, 6, 8) — за планом наступний урок можна робити в експрес-режимі.</li>
+ </ul></details>
+</section>
+
+</main>
+<div class="foot"><button id="back" onclick="go(cur-1)">← Back</button><button class="main" id="next" onclick="go(cur+1)">Next →</button></div>
+
+<script src="../assets/platform.js"></script>
+<script>
+{
+/* ---------- storage ---------- */
+const KEY="ef5-1A";let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S.my=S.my||[];S.mis=S.mis||[];S.cd=S.cd||{};S.done=S.done||[];if(!S.v2){S.done=[];S.page=1;S.v2=1}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\bdon't\b/g,"do not").replace(/\bdoesn't\b/g,"does not").replace(/\bdidn't\b/g,"did not").replace(/\bcan't\b/g,"cannot").replace(/\bwhat's\b/g,"what is").replace(/\bwho's\b/g,"who is").replace(/[^a-z0-9@.' ]/g," ").replace(/\.(?=\s|$)/g," ").replace(/\s+/g," ").trim();
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function speak(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";if(voice)u.voice=voice;u.rate=rate||.95;speechSynthesis.speak(u)}catch(e){}}
+window.speak=speak;
+function addMis(wrong,right,why){if(!wrong||S.mis.some(m=>m.w===wrong))return;S.mis.push({w:wrong,r:right,y:why});save();renderLists()}
+function score(){const n=S.done.length;try{window.EFP&&EFP.report("pre-1A",n,pages.length,cur)}catch(e){}$("sc").textContent="My List: "+S.my.length+" · Mistakes: "+S.mis.length+" · Pages done: "+n+"/"+pages.length}
+function markDone(){if(!S.done.includes(cur)){S.done.push(cur);save()}buildNums();score()}
+
+/* ---------- navigation ---------- */
+const pages=[...document.querySelectorAll(".pg")];let cur=1;
+function buildNums(){$("nums").innerHTML=pages.map((p,i)=>`<button class="${i+1===cur?"on":""} ${S.done.includes(i+1)?"done":""}" title="${esc(p.dataset.t)}" onclick="go(${i+1})">${i+1}</button>`).join("")}
+function go(n){n=Math.max(1,Math.min(pages.length,n));if(n!==cur&&cur)markDoneQuiet(cur);cur=n;pages.forEach((p,i)=>p.classList.toggle("on",i+1===n));
+ $("back").disabled=n===1;$("next").textContent=n===pages.length?"Finish ✓":"Next →";S.page=n;save();buildNums();score();
+ try{if(location.hash!=="#page-"+n)history.replaceState(null,"","#page-"+n)}catch(e){}window.scrollTo(0,0);if(pages[n-1].id!=="p7")race.stop();if(n===pages.length)renderLists()}
+function markDoneQuiet(n){if(!S.done.includes(n)){S.done.push(n);save()}}
+window.go=go;
+addEventListener("hashchange",()=>{const m=location.hash.match(/^#page-(\d+)$/);if(m&&+m[1]!==cur)go(+m[1])});
+
+/* ---------- 2 questionnaire ---------- */
+const VERBS=["are","do","get","go","have","learn","listen","live","read","speak","watch","were"];
+const QS=[["Where","you from?","are"],["Where","you born?","were"],["What languages do you","?","speak"],["Where do you","?","live"],["Do you","any brothers and sisters?","have"],["Do you","any pets?","have"],["What do you","? (job)","do"],["What time do you","up during the week?","get"],["Where do you usually","lunch?","have"],["What do you usually","at the weekend?","do"],["What time do you usually","to bed?","go"],["Why do you want to","English?","learn"],["What kind of music do you","to?","listen"],["What TV series do you","?","watch"],["Do you","any sport or exercise?","do"],["What kind of books do you","?","read"],["How often do you","to the cinema?","go"],["What did you","last weekend?","do"]];
+$("qs").innerHTML=QS.map((q,i)=>`<div>${i+1}. ${esc(q[0])} <select id="qs${i}" aria-label="gap ${i+1}"><option value="">…</option>${VERBS.map(v=>`<option>${v}</option>`).join("")}</select> ${esc(q[1])}</div>`).join("");
+window.checkQs=()=>{let ok=0;QS.forEach((q,i)=>{const s=$("qs"+i),r=s.value===q[2];s.classList.toggle("ok",r);s.classList.toggle("bad",!r);ok+=r});$("qsr").textContent=ok+" / "+QS.length+(ok===QS.length?" — perfect!":"");if(ok>14)markDone()};
+window.speakQs=()=>{speak(QS.map(q=>(q[0]+" "+q[2]+" "+q[1]).replace(" ?","?").replace("? (job)","?")).join(" ... "),.9)};
+
+/* ---------- 3 cards ---------- */
+const CARDS=[["get up early","вставати рано","I get up at six on weekdays.","get on (well) with sb — ладнати з кимось"],["have lunch","обідати","We usually have lunch at the faculty café.","have a chat / have a look at sth"],["have brothers and sisters","мати братів і сестер","Do you have any brothers or sisters?","have = possess: no -ing here"],["do sport / exercise","займатися спортом","I do some exercise three times a week.","do research, do a course"],["do the housework","робити хатню роботу","Who does the housework in your family?","share the housework"],["go to bed","лягати спати","I rarely go to bed before midnight.","go out (with friends) — піти розважитися"],["speak a language fluently","вільно говорити мовою","She speaks three languages fluently.","be fluent in, be a native speaker of"],["listen to podcasts","слухати подкасти","I listen to podcasts on the way to work.","listen carefully / listen out for"],["watch a series","дивитися серіал","We're watching a Scandinavian crime series.","binge-watch — дивитися запоєм"],["read the news","читати новини","I read the news online every morning.","keep up with the news"],["learn sth by heart","вивчити напам'ять","I learnt the poem by heart at school.","pick up a language — підхопити мову"],["make friends","заводити друзів","It's easy to make friends at a conference.","make a decision, make progress"],["spend time with","проводити час із","I spend weekends with my family.","spend time doing sth"],["take a break","зробити перерву","Let's take a ten-minute break.","take a day off — взяти вихідний"]];
+$("cards").innerHTML=CARDS.map((c,i)=>`<div class="fc" id="fc${i}" onclick="this.classList.toggle('flip')"><div class="in"><div class="f">${esc(c[0])}</div><div class="b"><b>${esc(c[1])}</b><em>${esc(c[2])}</em><span class="up">B2 → ${esc(c[3])}</span><div class="row" style="margin-top:auto"><button onclick="event.stopPropagation();speak('${esc(c[0].replace(/sth/,"something").replace(/sb/,"somebody").replace(/'/g,""))}. ${esc(c[2].replace(/'/g,""))}')">🔊</button><button id="add${i}" class="${S.my.includes(c[0])?"added":""}" onclick="event.stopPropagation();addMy(${i})">${S.my.includes(c[0])?"✓ In My List":"＋ My List"}</button></div></div></div></div>`).join("");
+window.addMy=i=>{const c=CARDS[i];if(!S.my.includes(c[0])){S.my.push(c[0]);save()}const b=$("add"+i);b.classList.add("added");b.textContent="✓ In My List";score();markDone()};
+
+/* ---------- 4 spot the mistake ---------- */
+const SPOT=[["Where you live?",0,"Where do you live?"],["What time does the lesson start?",1],["Where your sister works?",0,"Where does your sister work?"],["Can you speak Polish?",1],["Who does teach you English?",0,"Who teaches you English?"],["What did you talk about?",1],["Where went you last summer?",0,"Where did you go last summer?"],["Your brother is a doctor?",0,"Is your brother a doctor?"],["Why she didn't come?",0,"Why didn't she come?"],["How long did it take?",1]];
+$("spot").innerHTML=SPOT.map((s,i)=>`<div class="sp" id="sp${i}"><span class="t">${i+1}. ${esc(s[0])}</span><span class="bt"><button onclick="pick(${i},1)">✓ Right</button><button onclick="pick(${i},0)">✗ Wrong</button></span><input type="text" id="spi${i}" placeholder="Correct question…" aria-label="correction ${i+1}"><span class="a" id="spa${i}"></span></div>`).join("");
+const spotPick={};
+window.pick=(i,v)=>{spotPick[i]=v;const row=$("sp"+i);row.classList.toggle("wr",v===0);row.querySelectorAll(".bt button").forEach((b,k)=>b.classList.toggle("sel",(k===0)===(v===1)))};
+window.checkSpot=()=>{let ok=0;SPOT.forEach((s,i)=>{const row=$("sp"+i),a=$("spa"+i),p=spotPick[i];let good;
+ if(s[1])good=p===1;else good=p===0&&norm($("spi"+i).value)===norm(s[2]);
+ row.classList.add("shown");a.className="a "+(good?"ok":"bad");
+ a.textContent=s[1]?(good?"✓ Correct.":"✗ This one is correct."):(good?"✓ "+s[2]:"→ "+s[2]);
+ if(!good&&!s[1])addMis(s[0],s[2],"word order / auxiliary");ok+=good});
+ $("spr").textContent=ok+" / "+SPOT.length;markDone()};
+
+/* ---------- sorters ---------- */
+const sorters={};window.sorters=sorters;
+function makeSorter(id,bins,items,onTap){const root=$(id);let sel=null,place={};
+ const draw=()=>{const pool=items.map((t,i)=>place[i]==null?`<button class="chip" data-i="${i}">${esc(t[0])}</button>`:"").join("");
+  root.innerHTML=`<div class="pool">${pool||"<span class='hint'>All placed — press Check.</span>"}</div><div class="bins" style="grid-template-columns:repeat(auto-fit,minmax(${bins.length>4?130:200}px,1fr))">${bins.map((b,k)=>`<div class="bin" data-b="${k}"><h4>${b}</h4><div class="in">${items.map((t,i)=>place[i]===k?`<button class="chip" data-i="${i}" data-in="1">${esc(t[0])}</button>`:"").join("")}</div></div>`).join("")}</div>`;
+  if(sel!=null){const c=root.querySelector(`.pool .chip[data-i="${sel}"]`);if(c)c.classList.add("sel");root.querySelectorAll(".bin").forEach(b=>b.classList.add("tgt"))}};
+ root.addEventListener("click",e=>{const c=e.target.closest(".chip"),b=e.target.closest(".bin");
+  if(c&&c.dataset.in){delete place[c.dataset.i];sel=null;draw();return}
+  if(c){sel=+c.dataset.i;if(onTap)onTap(items[sel][0]);draw();return}
+  if(b&&sel!=null){place[sel]=+b.dataset.b;sel=null;draw()}});
+ draw();
+ sorters[id]={reset(){place={};sel=null;draw();$(id+"r").textContent=""},check(){let ok=0;root.querySelectorAll(".bin .chip").forEach(c=>{const r=items[c.dataset.i][1]===place[c.dataset.i];c.classList.add(r?"ok":"bad");ok+=r});$(id+"r").textContent=ok+" / "+items.length+(Object.keys(place).length<items.length?" (some still in the pool)":"");markDone()}}}
+makeSorter("sortQ",["do / does / did + infinitive","Auxiliary already there → swap","Who / What = subject → no auxiliary"],shuffle([["Where do you work?",0],["What did you have for breakfast?",0],["How often does she go to the gym?",0],["Did you answer my email?",0],["What does this word mean?",0],["Where were you born?",1],["Can you drive?",1],["Are you married?",1],["Where can we park?",1],["Have you ever been to Rome?",1],["Who teaches you?",2],["What happened?",2],["Who wrote this book?",2],["Who lives next door?",2],["What makes you happy?",2]]));
+const AL={A:0,H:0,J:0,K:0,B:1,C:1,D:1,E:1,G:1,P:1,T:1,V:1,F:2,L:2,M:2,N:2,S:2,X:2,Z:2,I:3,Y:3,O:4,Q:5,U:5,W:5,R:6};
+makeSorter("sortA",["train /eɪ/","tree /iː/","egg /e/","bike /aɪ/","phone /əʊ/","boot /uː/","car /ɑː/"],shuffle(Object.entries(AL)),t=>speak(t,.8));
+
+/* ---------- 7 race ---------- */
+const RQ=["Where were you born?","What do you do?","How many languages do you speak?","When does your class start?","What did you do last weekend?","What kind of music do you listen to?","How often do you go to the cinema?","What does this word mean?","Who teaches you English?","Where can we park?"];
+const race={i:0,me:0,bot:0,t:null,t0:0,run:false,picked:[],tiles:[],
+ split(q){const w=q.replace("?","").split(" ");const out=[];for(let k=0;k<w.length;k++){if((w[k]==="How"&&(w[k+1]==="many"||w[k+1]==="often"))||(w[k]==="kind"&&w[k+1]==="of")){out.push(w[k]+" "+w[k+1]);k++}else out.push(w[k])}out[0]=out[0].toLowerCase();return out},
+ show(){const q=RQ[this.i];this.tiles=shuffle(this.split(q));let tries=0;while(this.tiles.join(" ")===this.split(q).join(" ")&&tries++<5)this.tiles=shuffle(this.tiles);this.picked=[];this.draw();$("rcount").textContent="Question "+(this.i+1)+" / "+RQ.length},
+ draw(){$("tiles").innerHTML=this.tiles.map((t,k)=>`<button class="tile ${this.picked.includes(k)?"used":""}" onclick="race.tap(${k})">${esc(t)}</button>`).join("");
+  $("ans").innerHTML=this.picked.map((k,j)=>`<button class="tile" onclick="race.untap(${j})">${esc(this.tiles[k])}</button>`).join("")+(this.picked.length?" ?":"")},
+ tap(k){if(!this.run)return;this.picked.push(k);this.draw();if(this.picked.length===this.tiles.length)this.test()},
+ untap(j){if(!this.run)return;this.picked.splice(j,1);this.draw()},
+ clear(){if(!this.run)return;this.picked=[];this.draw()},
+ test(){const a=this.picked.map(k=>this.tiles[k]).join(" ");const target=this.split(RQ[this.i]).join(" ");
+  if(a===target){this.end(true)}else{$("ans").classList.add("shake");setTimeout(()=>$("ans").classList.remove("shake"),400);$("rmsg").textContent="Not yet — fix the order.";$("rmsg").className="res bad"}},
+ start(){if(this.run)return;if(this.i>=RQ.length){this.i=0;this.me=0;this.bot=0;$("meS").textContent=0;$("botS").textContent=0}
+  this.show();this.run=true;$("rgo").textContent="…";$("rmsg").textContent="";const dur=+$("lvl").value*1000;this.t0=performance.now();
+  const tick=()=>{if(!this.run)return;const p=Math.min(1,(performance.now()-this.t0)/dur);$("botBar").style.width=p*100+"%";$("meBar").style.width=(this.picked.length/this.tiles.length*100)+"%";if(p>=1){this.end(false);return}this.t=requestAnimationFrame(tick)};this.t=requestAnimationFrame(tick)},
+ end(won){this.run=false;cancelAnimationFrame(this.t);if(won){this.me++;$("meBar").style.width="100%"}else this.bot++;
+  $("meS").textContent=this.me;$("botS").textContent=this.bot;$("rmsg").className="res "+(won?"ok":"bad");
+  $("rmsg").textContent=(won?"You win this round! ":"Computer wins: ")+RQ[this.i];if(!won)addMis("(word order) "+RQ[this.i].replace("?",""),RQ[this.i],"race: too slow / wrong order");
+  this.i++;if(this.i>=RQ.length){$("rgo").textContent="Play again";$("rmsg").textContent+=` · Final: you ${this.me} – ${this.bot} computer`;markDone()}else $("rgo").textContent="Next question"},
+ stop(){if(this.run){this.run=false;cancelAnimationFrame(this.t);$("rgo").textContent="Continue";this.i=Math.max(0,this.i)}}};
+window.race=race;$("tiles").innerHTML="<span class='hint'>Press Start.</span>";
+
+/* ---------- 8 translate ---------- */
+const TR=[["Ти живеш у Києві?",["do you live in kyiv"]],["Де працює твоя сестра?",["where does your sister work"]],["Що ти робила минулих вихідних?",["what did you do last weekend","what did you do at the weekend","what did you do on the weekend"]],["Скількома мовами ти розмовляєш?",["how many languages do you speak","how many languages can you speak"]],["Хто вчить тебе англійської?",["who teaches you english"]],["Про що ви говорили?",["what did you talk about","what were you talking about","what were you talking about"]],["О котрій ти зазвичай встаєш?",["what time do you usually get up","when do you usually get up"]],["Твій брат теж викладач?",["is your brother a teacher too","is your brother also a teacher","is your brother a lecturer too","is your brother also a lecturer"]],["Де ми можемо припаркуватися біля університету?",["where can we park near the university"]],["Що сталося на конференції?",["what happened at the conference"]],["Як часто ти ходиш у кіно?",["how often do you go to the cinema","how often do you go to the movies"]],["Яку музику ти слухаєш?",["what kind of music do you listen to","what music do you listen to","what sort of music do you listen to"]]];
+$("tr").innerHTML=TR.map((t,i)=>`<div class="tr" id="tr${i}"><span class="ua">${i+1}. ${esc(t[0])}</span><input type="text" id="tri${i}" aria-label="translation ${i+1}" autocomplete="off"><button onclick="speak(TRm(${i}))" aria-label="listen">🔊</button><span class="m" id="trm${i}"></span></div>`).join("");
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1).replace(/\bkyiv\b/,"Kyiv").replace(/\benglish\b/,"English")+"?";
+window.TRm=i=>cap(TR[i][1][0]);
+window.checkTr=()=>{let ok=0;TR.forEach((t,i)=>{const v=$("tri"+i).value,good=t[1].includes(norm(v));const r=$("tr"+i);r.classList.add("shown");$("tri"+i).classList.toggle("ok",good);$("tri"+i).classList.toggle("bad",!good);
+ $("trm"+i).textContent=(good?"✓ ":"Model: ")+cap(t[1][0]);if(!good&&v.trim())addMis(v.trim(),cap(t[1][0]),"translation: "+t[0]);ok+=good});$("trr").textContent=ok+" / "+TR.length;markDone()};
+
+/* ---------- 10 listening ---------- */
+const WL=[["postcode","поштовий індекс"],["surname","прізвище"],["double S","дві літери S"],["dot","крапка (.)"],["at","@"],["reservation","бронювання"],["delivery","доставка"],["helpline","гаряча лінія"]];
+$("wl").innerHTML=WL.map(w=>`<span onclick="speak('${w[0]}')"><b>${w[0]}</b><em>${w[1]}</em></span>`).join("");
+const L6=[["1 · first name","wayne"],["2 · postcode","se21 8gp"],["3 · mobile number","07700 900782"],["4 · email","jvine64.kings.zyx@oup.com"],["5 · surname","rathbone"],["6 · address","16 russell street"]];
+$("l6").innerHTML=L6.map((l,i)=>`<div class="ls"><label for="l6i${i}">${l[0]}</label><input type="text" id="l6i${i}" autocomplete="off" ${i===0?'value="Wayne"':""}></div>`).join("");
+const n6=s=>s.toLowerCase().replace(/\s+/g,"").replace(/road|street/,m=>m);
+window.checkL6=()=>{let ok=0;L6.forEach((l,i)=>{const g=n6($("l6i"+i).value)===n6(l[1]);$("l6i"+i).classList.toggle("ok",g);$("l6i"+i).classList.toggle("bad",!g);ok+=g});$("l6r").textContent=ok+" / 6";markDone()};
+const SIT=["at a hotel reception","in a furniture shop","on a phone helpline","a teacher in class","at a restaurant","at a language school"];
+$("l7").innerHTML=SIT.map((s,i)=>`<div class="ls"><label for="l7s${i}">Conversation ${i+1}</label><select id="l7s${i}"><option value="">…</option>${SIT.slice().sort().map(o=>`<option>${o}</option>`).join("")}</select></div>`).join("");
+window.checkL7=()=>{let ok=0;SIT.forEach((s,i)=>{const g=$("l7s"+i).value===s;$("l7s"+i).classList.toggle("ok",g);$("l7s"+i).classList.toggle("bad",!g);ok+=g});$("l7r").textContent=ok+" / 6";markDone()};
+
+/* ---------- 11 game ---------- */
+const GR=[["Hometown","Find out where she's from.",["Where are you from?","Where you are from?","Where do you are from?"],"I'm from Edinburgh, but I live in Bath now.","Edinburgh → Bath",1],
+["Born","Find out when she was born.",["When were you born?","When did you born?","When you were born?"],"I was born in 1979, in a very cold January.","1979"],
+["Job","Find out her job.",["What do you do?","What you do?","What are you do?"],"I write detective novels — fourteen so far.","detective novelist",1],
+["Languages","Find out how many languages she speaks.",["How many languages do you speak?","How many languages you speak?","How many languages does you speak?"],"Three: English, French and a little Ukrainian.","3: EN, FR, a little UA"],
+["Routine","Find out when she starts writing.",["What time do you usually start writing?","What time you usually start writing?","What time do you start usually writing?"],"At six. I always write before breakfast.","6 a.m., before breakfast",1],
+["First reader","Find out who reads her books first.",["Who reads your books first?","Who does read your books first?","Who do read your books first?"],"My editor, Sam. Then my sister.","editor Sam, then sister"],
+["Last book","Find out what her last book was about.",["What was your last book about?","What your last book was about?","What did your last book was about?"],"A murder in a university library.","murder in a university library"],
+["Last weekend","Find out what she did last weekend.",["What did you do last weekend?","What you did last weekend?","What did you last weekend?"],"I went to a crime fiction festival in Harrogate.","crime fiction festival",1],
+["Pets","B2: type a question — does she have any pets?",null,"Yes, a black cat called Poirot.","black cat Poirot",0,["do you have any pets","have you got any pets","do you have a pet","have you got a pet","have you got pets","do you have pets"]],
+["Ideas","B2: type a question — where does she get her ideas?",null,"From old newspapers and long train journeys.","old newspapers, trains",1,["where do you get your ideas from","where do you get your ideas","where do your ideas come from","where do you find your ideas"]]];
+const game={r:-1,y:0,b:0,t:null,t0:0,live:false,
+ prof(){$("gprof").innerHTML=GR.map((g,i)=>`<p id="gp${i}"><b>${g[0]}</b><span>……</span></p>`).join("")},
+ say(t){$("gbub").textContent="Vera: "+t;if($("gtts").checked)speak(t,.95)},
+ next(){if(this.live)return;this.r++;if(this.r>=GR.length){this.finish();return}
+  const g=GR[this.r];$("gr").textContent="Round "+(this.r+1)+" / "+GR.length;$("gtask").textContent=g[1];$("gbub").textContent="…";$("gbtn").textContent="…";
+  if(g[2]){$("gopts").innerHTML=shuffle(g[2]).map(o=>`<button onclick="game.ans(this,this.textContent)">${esc(o)}</button>`).join("")}
+  else{$("gopts").innerHTML=`<div class="row"><input type="text" id="gin" style="flex:1" placeholder="Type your question…" autocomplete="off"><button class="main" onclick="game.ans(null,document.getElementById('gin').value)">Ask</button></div>`;setTimeout(()=>{const x=$("gin");if(x){x.focus();x.addEventListener("keydown",e=>{if(e.key==="Enter")game.ans(null,x.value)})}},50)}
+  this.live=true;const dur=g[2]?15000:30000;this.t0=performance.now();
+  const tick=()=>{if(!this.live)return;const p=Math.min(1,(performance.now()-this.t0)/dur);$("gt").style.width=p*100+"%";if(p>=1){this.ans(null,"",true);return}this.t=requestAnimationFrame(tick)};this.t=requestAnimationFrame(tick)},
+ ans(btn,val,timeout){if(!this.live)return;const g=GR[this.r];const correct=g[2]?val===g[2][0]:g[7].includes(norm(val));
+  this.live=false;cancelAnimationFrame(this.t);
+  if(g[2])$("gopts").querySelectorAll("button").forEach(b=>{b.disabled=true;if(b.textContent===g[2][0])b.classList.add("ok");else if(b===btn)b.classList.add("bad")});
+  const p=$("gp"+this.r);p.querySelector("span").textContent=g[4];
+  if(correct){this.y++;p.className="you";this.say(g[3]+(g[5]?" And you?":""));$("gtask").textContent=g[5]?"✓ Clue is yours! Now answer “And you?” aloud in a full sentence.":"✓ Clue is yours!"}
+  else{this.b++;p.className="bot";const model=g[2]?g[2][0]:cap(g[7][0]);$("gtask").textContent=(timeout?"⏱ Too slow! ":"✗ Vera won't answer that. ")+"Detective Bot asks: “"+model+"”";
+   this.say("Sorry? … Oh, I see. "+g[3]);if(val&&val.trim())addMis(val.trim(),model,"witness game")}
+  $("gy").textContent=this.y;$("gb").textContent=this.b;$("gbtn").textContent=this.r===GR.length-1?"See the result":"Next round"},
+ finish(){const w=this.y>this.b;$("gtask").textContent=(w?"Case solved! ":"Detective Bot solved it first. ")+"You "+this.y+" – "+this.b+" Bot.";
+  $("gopts").innerHTML="";$("gbub").textContent=w?"Vera: You ask excellent questions, detective.":"Vera: Come back tomorrow — and bring your auxiliaries.";
+  $("gbtn").textContent="Play again";this.r=-1;this.y=0;this.b=0;markDone();setTimeout(()=>this.prof(),50)}};
+window.game=game;game.prof();
+
+/* ---------- 12 writing ---------- */
+const wt=$("wt");wt.value=S.draft||"";
+function wcount(){const t=wt.value,w=(t.match(/[A-Za-z']+/g)||[]).length,q=(t.match(/\?/g)||[]).length;$("wc").textContent=w+" words · "+q+" questions"+(w>=150&&w<=200?" ✓":"");
+ const bad=t.split(/[\n.!]/).map(s=>s.trim()).filter(s=>/\?$/.test(s)&&/^(\d+\.\s*)?(where|what|when|why|how|who|which)\s+(you|he|she|they|we|your|his|her|my|our|their)\b/i.test(s));
+ $("ww").textContent=bad.length?"Check the auxiliary: "+bad.slice(0,3).join(" · "):"";S.draft=t;save()}
+wt.addEventListener("input",wcount);wcount();
+
+/* ---------- 13 close ---------- */
+const CD=["I can ask questions with the correct word order (do/does/did, be, can).","I can ask subject questions and end a question with a preposition.","I can spell names, emails and addresses and understand them."];
+const LV=["without the book","with support","not yet"];
+$("cando").innerHTML=CD.map((c,i)=>`<div class="cd"><span>${c}</span><div class="row">${LV.map((l,k)=>`<button class="${S.cd[i]===k?"sel":""}" onclick="setCd(${i},${k},this)">${l}</button>`).join("")}</div></div>`).join("");
+window.setCd=(i,k,b)=>{S.cd[i]=k;save();b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));markDone()};
+function renderLists(){$("ml").textContent=S.my.length?S.my.map(w=>{const c=CARDS.find(x=>x[0]===w);return c?c[0]+" — "+c[1]+" — "+c[2]:w}).join("\n"):"Empty — add cards on page 3.";
+ $("mj").textContent=S.mis.length?S.mis.map(m=>"✗ "+m.w+"\n✓ "+m.r+"\n   why: "+m.y).join("\n\n"):"No mistakes saved yet.";score()}
+window.clearL=k=>{S[k]=[];save();renderLists();score()};
+window.copyText=id=>{const el=$(id);const t=el.value!=null&&el.tagName==="TEXTAREA"?el.value:el.textContent;try{navigator.clipboard.writeText(t).then(()=>flash(id),()=>sel(el))}catch(e){sel(el)}};
+function sel(el){try{if(el.select){el.select()}else{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}}catch(e){}}
+function flash(id){const el=$(id);el.style.outline="3px solid var(--ok)";setTimeout(()=>el.style.outline="",800)}
+$("next").onclick=()=>{if(cur===pages.length){markDone();renderLists()}else go(cur+1)};
+
+
+/* ---------- grammar mini-checks ---------- */
+document.addEventListener("change",e=>{const t=e.target;if(t.classList&&t.classList.contains("mc")){const g=t.value===t.dataset.a;t.classList.toggle("ok",g);t.classList.toggle("bad",!g);if(!g&&t.value!=="…")addMis(t.closest(".mini").textContent.replace(/\s+/g," ").trim().slice(0,90),t.dataset.a,"grammar mini-check")}});
+window.checkMini=id=>{const sel=[...document.querySelectorAll("#"+id+" select.mc")];let ok=0;sel.forEach(t=>{const g=t.value===t.dataset.a;t.classList.toggle("ok",g);t.classList.toggle("bad",!g);ok+=g});$(id+"R").textContent=ok+" / "+sel.length;markDone()};
+/* ---------- reading ---------- */
+const WLR=[["share a flat","знімати квартиру разом"],["wounded","поранений"],["laboratory","лабораторія"],["test tube","пробірка"],["stain","пляма"],["perceive","помічати, бачити (книжн.)"],["pale","блідий"],["stiff","скований, негнучкий"],["investigation","розслідування"],["consulting detective","детектив-консультант"]];
+$("wlR").innerHTML=WLR.map(w=>`<span onclick="speak('${w[0]}')"><b>${w[0]}</b><em>${w[1]}</em></span>`).join("");
+const TF1=[["Watson comes back from the war healthy and rich.",0],["Stamford and Watson worked together before.",1],["Holmes is a doctor at the hospital.",0],["Holmes has found a new test for blood stains.",1],["Watson's wrists are as dark as his face.",0],["Holmes knows a lot about crime but nothing about astronomy.",1]];
+function tfDraw(id,arr){$(id).innerHTML=arr.map((t,i)=>`<div class="tf"><span>${i+1}. ${esc(t[0])}</span><span class="bt"><button data-v="1" onclick="tfPick(this)">True</button><button data-v="0" onclick="tfPick(this)">False</button></span></div>`).join("")}
+window.tfPick=b=>{b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));b.parentNode.dataset.v=b.dataset.v};
+function tfCheck(id,arr){let ok=0;$(id).querySelectorAll(".bt").forEach((bt,i)=>{const g=bt.dataset.v!=null&&+bt.dataset.v===arr[i][1];bt.querySelectorAll("button").forEach(x=>{x.classList.remove("ok","bad");if(x.classList.contains("sel"))x.classList.add(g?"ok":"bad")});ok+=g});$(id+"r").textContent=ok+" / "+arr.length;markDone()}
+tfDraw("tfR",TF1);window.checkTF=()=>tfCheck("tfR",TF1);
+const NQT=["present simple (do/does)","past simple (did)","present perfect (continuous) (have)","What … like?","modal (could)"];
+const NQ=[["What have you been doing with yourself, Watson?",2],["What is he like?",3],["Does he ever talk about himself?",0],["How on earth did you know that?",1],["Where … could an English army doctor have such a hard time…?",4],["What does this man actually do?",0]];
+$("nqR").innerHTML=NQ.map((q,i)=>`<div class="nq"><i>${esc(q[0])}</i><select id="nq${i}" aria-label="type ${i+1}"><option value="">…</option>${NQT.map((t,k)=>`<option value="${k}">${t}</option>`).join("")}</select></div>`).join("");
+window.checkNQ=()=>{let ok=0;NQ.forEach((q,i)=>{const s=$("nq"+i),g=s.value!==""&&+s.value===q[1];s.classList.toggle("ok",g);s.classList.toggle("bad",!g);ok+=g});$("nqRr").textContent=ok+" / "+NQ.length;markDone()};
+const WLR2=[["stranger","незнайомець"],["colleague","колега"],["take turns","робити щось по черзі"],["open up","відкритися (про почуття)"],["go viral","стати вірусним"],["closeness","близькість"],["essay","есе"]];
+$("wlR2").innerHTML=WLR2.map(w=>`<span onclick="speak('${w[0]}')"><b>${w[0]}</b><em>${w[1]}</em></span>`).join("");
+const TF2=[["Aron's experiment took place in 2015.",0],["The students in each pair didn't know each other.",1],["The questions got easier and easier.",0],["The partners asked and answered in turns.",1],["Aron said the questions always make people fall in love.",0],["A newspaper essay made the study famous.",1]];
+tfDraw("tfR2",TF2);window.checkTF2=()=>tfCheck("tfR2",TF2);
+const h=location.hash.match(/^#page-(\d+)$/);cur=0;go(h?+h[1]:(S.page||1));renderLists();
+}
+</script>
+</body>
+</html>

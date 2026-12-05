@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Bank · English B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, steady daily habit — a librarian's card index
+   IDEA: an index-card drawer: boxes 1–5 that cards travel through day by day
+   PICTURE: the drawer with five boxes and today's card on top
+   COLOUR and TYPE: forest green ground band, mustard tabs, coral for "not yet"; DM Serif Display + Nunito Sans
+   LAYOUT: sticky band with page numbers, one exercise per page, Back / Next */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#111814);--panel:light-dark(#ffffff,#1a241f);--ink:light-dark(#1d2b25,#e8efe9);--soft:light-dark(#5d6d64,#a3b3a9);--line:light-dark(#d6dfd8,#2c3a33);--g:light-dark(#2f6b4f,#6cc69a);--g2:light-dark(#e2efe7,#183427);--mus:light-dark(#e3a92b,#f0c25a);--cor:light-dark(#d9512c,#ff8a66);--ok:light-dark(#1d7d46,#6bd69c);--bad:light-dark(#c4361b,#ff8a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .35em}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:22px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 16px;min-height:44px;font-weight:700}
+button:hover{border-color:var(--g)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+button.main{background:var(--g);border-color:var(--g);color:#fff}
+input[type=text],select,textarea{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;font-size:16px;min-height:44px}
+.hint{font-style:italic;color:var(--soft);margin:.1em 0 .9em}
+.ok{color:var(--ok)!important;border-color:var(--ok)!important}.bad{color:var(--bad)!important;border-color:var(--bad)!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,26px);margin:14px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;padding:8px max(4vw,12px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.band b{font-family:"DM Serif Display",serif;font-weight:400;font-size:21px}
+.nums{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+.nums button{min-height:36px;min-width:36px;padding:2px 8px;border:2px solid #ffffff80;background:transparent;color:#fff;border-radius:9px;font-size:14px}
+.nums button.on{background:var(--mus);border-color:var(--mus);color:#1d2b25}
+.stat{font-size:14px;white-space:nowrap}
+main{max-width:1000px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 110px}
+.pg{display:none}.pg.on{display:block;animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;padding:10px max(4vw,12px);z-index:5}
+.tab{display:inline-block;background:var(--mus);color:#1d2b25;font-weight:800;font-size:13px;border-radius:8px 8px 0 0;padding:3px 12px}
+.res{font-weight:800}
+details.key{margin-top:18px;border:2px dashed var(--line);border-radius:12px;padding:6px 14px}
+details.key summary{cursor:pointer;font-weight:800;color:var(--g);min-height:40px;display:flex;align-items:center}
+</style>
+<div class="band"><a href="index.html" style="color:#fff;font-weight:800;text-decoration:none;white-space:nowrap">← Усі уроки</a><b>Word Bank</b><select id="deckSel" aria-label="Deck" style="min-height:36px;padding:2px 8px;border-radius:9px;border:2px solid #ffffff80;background:transparent;color:#fff"></select><div class="nums" id="nums"></div><span class="stat" id="stat"></span></div>
+<main>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;align-items:center}
+.drawer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;background:light-dark(#d9c08a,#3a3222);padding:16px 14px 14px;border-radius:14px;box-shadow:inset 0 -10px 0 #0002}
+.box{background:var(--panel);border-radius:8px 8px 4px 4px;text-align:center;padding:8px 4px;border-top:6px solid var(--mus)}
+.box b{display:block;font-family:"DM Serif Display",serif;font-size:28px;font-weight:400}.box small{font-size:12px;color:var(--soft)}
+.today{position:relative;background:var(--panel);border:2px solid var(--ink);border-radius:14px;padding:22px;min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:8px;box-shadow:8px 8px 0 var(--mus)}
+.today .ua{font-size:15px;color:var(--soft)}.today .ex{font-size:20px}.today .en{font-family:"DM Serif Display",serif;font-size:30px;color:var(--g)}
+.today .back{display:none}.today.show .back{display:block}
+@media(max-width:720px){.hero{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="s1" data-t="Today">
+ <div class="hero">
+  <div>
+   <span class="tab" id="deckTab"></span>
+   <h1>Today's review</h1>
+   <p id="todayTxt"></p>
+   <p class="hint">Як це працює: картки ходять коробками 1 → 3 → 7 → 14 → 30 днів. «Знаю» — картка переходить у наступну коробку; «Ще ні» — повертається на перший інтервал і завтра прийде знову. 10 хвилин щодня.</p>
+   <div class="drawer" id="drawer"></div>
+  </div>
+  <div>
+   <div class="today" id="today"></div>
+   <div class="row" style="margin-top:14px" id="todayBtns"></div>
+  </div>
+ </div>
+ <details class="key"><summary>Методика</summary><ul>
+  <li>Спершу подивись на український переклад і речення з пропуском, скажи вираз уголос — лише потім відкривай картку. Так тренуєш вживання, а не впізнавання.</li>
+  <li>Картки з помилками у вправах автоматично отримують ⭐ — їх можна тренувати окремо (перемикач «Only ⭐» над вправами).</li>
+  <li>Прогрес зберігається в цьому браузері. Відкривай Word Bank завжди з того самого пристрою.</li>
+ </ul></details>
+</section>
+
+<style>
+.wl{display:grid;gap:0}
+.wi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.wi .e{font-weight:800}.wi .e small{display:block;font-weight:400;font-style:italic;color:var(--soft)}
+.wi .t{transition:filter .2s}.hideT .wi .t{filter:blur(6px)}.hideT .wi .t:hover{filter:none}
+.wi .b{display:flex;gap:6px}.wi .b button{min-height:38px;min-width:42px;padding:3px 8px}
+.wi .lv{font-size:12px;color:var(--soft)}
+.star.on{background:var(--mus);border-color:var(--mus);color:#1d2b25}
+.cat{margin:18px 0 0;font-family:"DM Serif Display",serif;font-size:21px;color:var(--g)}
+@media(max-width:640px){.wi{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="s2" data-t="Words">
+ <h2>All the words</h2>
+ <p class="hint">Тапни 🔊, щоб почути вираз і приклад. «Сховати переклад» — перевір себе, навівши або тапнувши на розмитий рядок. ⭐ — мої складні слова.</p>
+ <div class="row"><label class="row" style="gap:6px"><input type="checkbox" id="hideT"> Hide translations</label><label class="row" style="gap:6px"><input type="checkbox" id="onlyStar"> Only ⭐</label></div>
+ <div class="wl" id="wl"></div>
+</section>
+
+<style>
+.mode{display:flex;gap:10px;align-items:center;margin-bottom:6px;font-size:14px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs .col{display:grid;gap:8px}
+.pb{text-align:left;font-weight:600}.pb.sel{border-color:var(--mus);box-shadow:0 0 0 3px var(--mus) inset}.pb.done{visibility:hidden}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+<section class="pg" id="s3" data-t="Pairs">
+ <h2>1 · Pairs</h2>
+ <p><b>Match the English phrase with its translation.</b></p><p class="hint">Тапни вираз, потім його переклад. Помилка — картка отримує ⭐.</p>
+ <div class="mode"><label class="row" style="gap:6px"><input type="checkbox" class="onlyS"> Only ⭐</label></div>
+ <div class="card"><div class="pairs" id="pairs"></div><div class="row" style="margin-top:12px"><button class="main" onclick="ex.pairs()">New round</button><span class="res" id="pairsR"></span></div></div>
+</section>
+
+<style>
+.q{font-size:20px;margin:6px 0 14px}.q u{text-decoration:none;border-bottom:3px solid var(--mus);padding:0 22px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opts button{text-align:left;font-weight:600}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.prog{font-size:14px;color:var(--soft);font-weight:700}
+</style>
+<section class="pg" id="s4" data-t="Gaps">
+ <h2>2 · Gaps</h2>
+ <p><b>Complete the sentence with the right phrase.</b></p><p class="hint">Під реченням — український переклад виразу як підказка.</p>
+ <div class="mode"><label class="row" style="gap:6px"><input type="checkbox" class="onlyS"> Only ⭐</label></div>
+ <div class="card" id="gaps"></div>
+</section>
+
+<section class="pg" id="s5" data-t="Quiz">
+ <h2>3 · Quiz</h2>
+ <p><b>Choose the English for the Ukrainian phrase.</b></p><p class="hint">Перш ніж обрати, скажи відповідь уголос.</p>
+ <div class="mode"><label class="row" style="gap:6px"><input type="checkbox" class="onlyS"> Only ⭐</label></div>
+ <div class="card" id="quiz"></div>
+</section>
+
+<style>
+.dict input{width:100%;font-size:19px}
+</style>
+<section class="pg" id="s6" data-t="Dictation">
+ <h2>4 · Dictation</h2>
+ <p><b>Listen and write the phrase.</b></p><p class="hint">🔊 — звичайна швидкість, 🐢 — повільно. Регістр і крапки не важливі.</p>
+ <div class="mode"><label class="row" style="gap:6px"><input type="checkbox" class="onlyS"> Only ⭐</label></div>
+ <div class="card dict" id="dict"></div>
+</section>
+
+<style>
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.fork button{font-size:22px;min-height:76px}
+.timer{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.timer div{height:100%;width:100%;background:var(--cor);transition:width .1s linear}
+.big{font-family:"DM Serif Display",serif;font-size:clamp(26px,4vw,36px);text-align:center;margin:18px 0 4px}
+</style>
+<section class="pg" id="s7" data-t="Forks">
+ <h2>5 · Forks</h2>
+ <p><b>Which verb goes with it? 45 seconds — how many can you get?</b></p><p class="hint">Виделка: з двох дієслів вибери те, що «дружить» із виразом. Стріл­ки ← → на клавіатурі теж працюють. Рекорд зберігається.</p>
+ <div class="card"><div class="row" style="justify-content:space-between"><span class="res" id="fkS">Score 0</span><span class="prog" id="fkB"></span></div><div class="timer" style="margin-top:10px"><div id="fkT"></div></div><div class="big" id="fkQ">Ready?</div><div class="fork" id="fkO"></div><div class="row" style="margin-top:14px"><button class="main" id="fkGo" onclick="ex.forkStart()">Start</button><span class="res" id="fkR"></span></div></div>
+</section>
+
+<style>
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:10px;border:2px dashed var(--line);border-radius:12px;margin-bottom:12px}
+.chip{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 11px;min-height:40px;font-weight:600}
+.chip.sel{border-color:var(--mus);box-shadow:0 0 0 3px var(--mus) inset}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.bin{border:2px solid var(--line);border-radius:12px;padding:10px;min-height:110px;cursor:pointer;background:var(--panel)}
+.bin h4{margin:0 0 8px;color:var(--g)}.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<section class="pg" id="s8" data-t="Categories">
+ <h2>6 · Categories</h2>
+ <p><b>Sort the phrases into topics.</b></p><p class="hint">Тапни вираз, потім категорію. Тапни вираз у категорії — він повернеться.</p>
+ <div class="card"><div id="cats"></div><div class="row" style="margin-top:12px"><button class="main" onclick="ex.catCheck()">Check</button><button onclick="ex.cats()">New round</button><span class="res" id="catR"></span></div></div>
+</section>
+
+<section class="pg" id="s9" data-t="Mistakes">
+ <h2>7 · Mistakes</h2>
+ <p><b>Right or wrong? Questions from lesson 1A + the new phrases.</b></p><p class="hint">Тут і граматика уроку (QuASI, питання до підмета, прийменник у кінці), і колокації. Після відповіді побачиш правильний варіант.</p>
+ <div class="card" id="mist"></div>
+</section>
+
+<section class="pg" id="s10" data-t="Situations">
+ <h2>8 · Situations</h2>
+ <p><b>What do you say? Choose the best phrase for the situation.</b></p><p class="hint">Ситуації з твого робочого дня: кафедра, конференція, готель.</p>
+ <div class="card" id="sit"></div>
+</section>
+
+<style>
+.add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.add input,.add select{width:100%}
+.add .full{grid-column:1/-1}
+textarea{width:100%;min-height:150px;font-size:15px}
+@media(max-width:600px){.add{grid-template-columns:1fr}}
+</style>
+<section class="pg" id="s11" data-t="My words">
+ <h2>Add my own words</h2>
+ <p class="hint">Сюди — 5 колокацій із тексту чи аудіо уроку (крок 7 плану) або що завгодно своє. Нові слова одразу йдуть у повторення і в усі вправи.</p>
+ <div class="card add">
+  <input type="text" id="aE" placeholder="English: make a decision" aria-label="English">
+  <input type="text" id="aU" placeholder="Українською: ухвалити рішення" aria-label="Ukrainian">
+  <input class="full" type="text" id="aX" placeholder="Example: We made a decision quickly." aria-label="Example">
+  <select id="aC" aria-label="Category"></select>
+  <button class="main" onclick="addOwn()">Add to the deck</button>
+ </div>
+ <div class="card"><h3>Paste a list</h3>
+  <p class="hint">Формат — по рядку на слово: <b>word | переклад | example</b>. Можна вставити й список «My List» з уроку (рядки «вираз — переклад — приклад»): слова, що вже є в колоді, отримають ⭐.</p>
+  <textarea id="imp" placeholder="pick up a language | підхопити мову | Kids pick up a language fast."></textarea>
+  <div class="row" style="margin-top:8px"><button class="main" onclick="importList()">Import</button><span class="res" id="impR"></span></div></div>
+ <div class="card"><h3>Copy the whole deck</h3><div class="row"><button onclick="copyDeck()">Copy as text</button><span class="res" id="cpR"></span></div><textarea id="deckTxt" readonly style="margin-top:8px;min-height:110px"></textarea></div>
+ <details class="key"><summary>Методика</summary><ul>
+  <li>Записуй колокацію, а не окреме слово: <i>make a decision</i>, а не <i>decision</i>; приклад — про себе, роботу чи літературу.</li>
+  <li>Свої слова можна видалити кнопкою ✕ на сторінці 2.</li>
+ </ul></details>
+</section>
+
+</main>
+<div class="foot"><button id="back" onclick="go(cur-1)">← Back</button><button class="main" id="next" onclick="go(cur+1)">Next →</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\bsth\b/g,"something").replace(/\bsb\b/g,"somebody").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let voice=null;function pv(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}try{pv();speechSynthesis.onvoiceschanged=pv}catch(e){}
+function speak(t,r){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";if(voice)u.voice=voice;u.rate=r||.95;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- the deck: en | ua | example | category ---------- */
+const BASE=`# Daily routine
+get up early | вставати рано | On weekdays I get up early.
+have lunch | обідати | Where do you usually have lunch?
+go to bed | лягати спати | What time do you go to bed?
+do the housework | робити хатню роботу | Who helps you do the housework?
+take a break | зробити перерву | Let's take a break and have some coffee.
+# Free time
+do sport | займатися спортом | Do you do sport at the weekend?
+listen to podcasts | слухати подкасти | I listen to podcasts on the way to work.
+watch a series | дивитися серіал | Do you want to watch a series tonight?
+read the news | читати новини | I read the news online every morning.
+spend time with | проводити час із | I spend time with my family at weekends.
+go out | піти розважитися (кудись) | We go out with friends on Fridays.
+make friends | заводити друзів | It's easy to make friends at a conference.
+# Study & people
+speak fluent English | вільно говорити англійською | I want to speak fluent English by next year.
+pick up a language | підхопити мову (без занять) | Children pick up a language very quickly.
+mother tongue | рідна мова | Ukrainian is my mother tongue.
+get on with | ладнати з | I get on with my colleagues.
+have a chat | побалакати | Let's have a chat after the meeting.
+do research | проводити дослідження | I do research on detective fiction.
+It depends. | Залежить (від обставин). | Do you work at weekends? — It depends.
+What about you? | А ти? / А у вас? | I live in Kyiv. What about you?
+# Spelling & contact details
+surname | прізвище | Can you spell your surname, please?
+postcode | поштовий індекс | What's your postcode?
+reservation | бронювання | I have a reservation for five nights.
+delivery | доставка | Is delivery free?
+helpline | гаряча лінія | Call the helpline if you have a problem.
+Can you repeat that, please? | Можете повторити, будь ласка? | Sorry, can you repeat that, please?
+How do you spell it? | Як це пишеться? | Rathbone? How do you spell it?
+# From the reading
+share a flat | знімати квартиру разом | I'd like to share a flat with a friend.
+look for a flat | шукати квартиру | I'm going to look for a flat near the university.
+shake hands | потиснути руки | Holmes and Watson shake hands in the laboratory.
+in surprise | здивовано | Watson looked at him in surprise.
+make a list | скласти список | Watson decided to make a list of everything Holmes knew.
+How on earth | Як, скажи на милість… (здивування) | How on earth did you know that?
+take turns | робити щось по черзі | The partners take turns to ask and answer.
+open up | відкритися (про почуття) | It takes time to open up to a stranger.
+go viral | стати вірусним | Videos about cats often go viral.`;
+function parse(txt,d){let c="Words";const out=[];txt.split("\n").forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith("#")){c=l.slice(1).trim();return}const p=l.split("|").map(s=>s.trim());if(p.length>=2)out.push({en:p[0],ua:p[1],ex:p[2]||"",cat:c,d,k:d+"|"+p[0]})});return out}
+
+/* ---------- storage ---------- */
+/* ---------- decks: add a new lesson = add one object here ---------- */
+const DECKS=[{id:"pre-1A",title:"Pre-Int 1A · All about you",text:BASE}];
+const KEY="wb-b2";let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S.st=S.st||{};S.own=S.own||[];S.star=S.star||[];S.best=S.best||0;S.page=S.page||1;S.deck=S.deck||"all";
+try{const q=new URLSearchParams(location.search).get("deck");if(q&&DECKS.some(d=>d.id===q))S.deck=q}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let ALL=[],DECK=[];function build(){ALL=DECKS.flatMap(d=>parse(d.text,d.id)).concat(S.own.map(o=>({...o,d:o.d||DECKS[0].id,k:(o.d||DECKS[0].id)+"|"+o.en,own:1})));ALL.forEach(w=>{if(!S.st[w.k])S.st[w.k]={box:0,due:today()}});DECK=S.deck==="all"?ALL:ALL.filter(w=>w.d===S.deck);if(!DECK.length)DECK=ALL;
+ const dt=S.deck==="all"?"All decks":(DECKS.find(d=>d.id===S.deck)||{}).title;try{$("deckTab").textContent="Deck: "+dt}catch(e){}}
+const CATSf=()=>[...new Set(DECK.filter(w=>!w.own).map(w=>w.cat))];
+build();
+const INT=[0,1,3,7,14,30];
+const isStar=w=>S.star.includes(w.k);
+function star(en,on){const i=S.star.indexOf(en);if(on&&i<0)S.star.push(en);if(!on&&i>=0)S.star.splice(i,1);save();stat()}
+const pool=sel=>{const only=sel&&document.querySelector(`${sel} .onlyS`)?.checked;const st=DECK.filter(isStar);return only&&st.length>=4?st:DECK};
+const gapOK=w=>w.ex&&w.ex.toLowerCase().includes(w.en.toLowerCase().replace(/[.?]$/,""));
+function stat(){const due=DECK.filter(w=>S.st[w.k].due<=today()).length;$("stat").textContent="Due today: "+due+" · ⭐ "+DECK.filter(isStar).length+" · Words: "+DECK.length}
+
+/* ---------- navigation ---------- */
+const pages=[...document.querySelectorAll(".pg")];let cur=0;
+function nums(){$("nums").innerHTML=pages.map((p,i)=>`<button class="${i+1===cur?"on":""}" title="${esc(p.dataset.t)}" onclick="go(${i+1})">${i+1}</button>`).join("")}
+function go(n){n=Math.max(1,Math.min(pages.length,n));cur=n;pages.forEach((p,i)=>p.classList.toggle("on",i+1===n));$("back").disabled=n===1;$("next").disabled=n===pages.length;S.page=n;save();nums();stat();
+ try{if(location.hash!=="#page-"+n)history.replaceState(null,"","#page-"+n)}catch(e){}window.scrollTo(0,0);if(n!==7)ex.forkStop();
+ const init={1:drawToday,2:drawList,3:ex.pairs,4:ex.gaps,5:ex.quiz,6:ex.dict,8:ex.cats,9:ex.mist,10:ex.sit,11:drawDeckTxt}[n];if(init)init()}
+window.go=go;addEventListener("hashchange",()=>{const m=location.hash.match(/^#page-(\d+)$/);if(m&&+m[1]!==cur)go(+m[1])});
+document.addEventListener("change",e=>{if(e.target.classList.contains("onlyS")){({3:ex.pairs,4:ex.gaps,5:ex.quiz,6:ex.dict})[cur]?.()}});
+
+/* ---------- 1 today ---------- */
+let queue=[];
+function drawToday(){queue=shuffle(DECK.filter(w=>S.st[w.k].due<=today()));
+ const c=[0,0,0,0,0,0];DECK.forEach(w=>c[S.st[w.k].box]++);
+ $("drawer").innerHTML=[["new",0],["1 day",1],["3 days",2],["7 days",3],["14+",4]].map(([l,k])=>`<div class="box"><b>${k===4?c[4]+c[5]:c[k]}</b><small>${l}</small></div>`).join("");
+ $("todayTxt").textContent=queue.length?queue.length+" cards are waiting for you today.":"All done for today. Come back tomorrow — or practise with the exercises.";
+ showCard()}
+function showCard(){const w=queue[0];
+ if(!w){$("today").innerHTML=`<div class="en">Well done!</div><div class="ua">Сьогоднішнє повторення завершене.</div>`;$("todayBtns").innerHTML=`<button class="main" onclick="go(3)">Practise: Pairs →</button>`;return}
+ const gap=gapOK(w)?esc(w.ex).replace(new RegExp(esc(w.en.replace(/[.?]$/,"")).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i"),"<u style='text-decoration:none;border-bottom:3px solid var(--mus)'>&nbsp;…&nbsp;&nbsp;&nbsp;&nbsp;</u>"):"";
+ $("today").className="today";$("today").innerHTML=`<div class="ua">${esc(w.ua)}</div>${gap?`<div class="ex">${gap}</div>`:""}<div class="back"><div class="en">${esc(w.en)}</div><div class="ex" style="font-size:17px">${esc(w.ex)}</div></div>`;
+ $("todayBtns").innerHTML=`<button class="main" onclick="reveal()">Show the card</button><span class="res">${queue.length} left</span>`}
+window.reveal=()=>{const w=queue[0];$("today").classList.add("show");speak(w.en+". "+w.ex);
+ $("todayBtns").innerHTML=`<button onclick="grade(0)" style="border-color:var(--cor)">Ще ні</button><button class="main" onclick="grade(1)">Знаю</button><button onclick="speak(queue[0].en+'. '+queue[0].ex)" aria-label="listen">🔊</button>`};
+window.grade=k=>{const w=queue.shift();const s=S.st[w.k];if(k){s.box=Math.min(5,s.box+1);s.due=addDays(INT[s.box])}else{s.box=1;s.due=addDays(1);queue.push(w);star(w.k,true)}save();stat();showCard()};
+
+/* ---------- 2 list ---------- */
+$("hideT").onchange=e=>$("wl").classList.toggle("hideT",e.target.checked);$("onlyStar").onchange=drawList;
+function drawList(){const only=$("onlyStar").checked;let h="",last="";
+ DECK.filter(w=>!only||isStar(w)).forEach(w=>{if(w.cat!==last){h+=`<div class="cat">${esc(w.cat)}</div>`;last=w.cat}const i=DECK.indexOf(w);
+  h+=`<div class="wi"><span class="e">${esc(w.en)}<small>${esc(w.ex)}</small></span><span class="t">${esc(w.ua)}<br><span class="lv">box ${S.st[w.k].box} · next ${S.st[w.k].due}</span></span><span class="b"><button onclick="speak(DK(${i}).en+'. '+DK(${i}).ex)" aria-label="listen">🔊</button><button class="star ${isStar(w)?"on":""}" onclick="toggleStar(${i},this)" aria-label="difficult">⭐</button>${w.own?`<button onclick="delOwn(${i})" aria-label="delete">✕</button>`:""}</span></div>`});
+ $("wl").innerHTML=h||"<p class='hint'>Поки немає ⭐ слів.</p>"}
+window.DK=i=>DECK[i];
+window.toggleStar=(i,b)=>{const on=!isStar(DECK[i]);star(DECK[i].k,on);b.classList.toggle("on",on)};
+window.delOwn=i=>{const w=DECK[i];S.own=S.own.filter(o=>!(o.en===w.en&&(o.d||DECKS[0].id)===w.d));delete S.st[w.k];star(w.k,false);save();build();drawList();stat()};
+
+/* ---------- exercises ---------- */
+const ex={};window.ex=ex;
+function wrong(w){star(w.k,true)}
+/* 1 pairs */
+let pSel=null,pLeft=0,pErr=0;
+ex.pairs=()=>{const set=shuffle(pool("#s3")).slice(0,6);pLeft=6;pErr=0;pSel=null;
+ const L=shuffle(set),R=shuffle(set);$("pairsR").textContent="";
+ $("pairs").innerHTML=`<div class="col">${L.map(w=>`<button class="pb" data-k="${esc(w.en)}" data-s="L">${esc(w.en)}</button>`).join("")}</div><div class="col">${R.map(w=>`<button class="pb" data-k="${esc(w.en)}" data-s="R">${esc(w.ua)}</button>`).join("")}</div>`};
+$("pairs").addEventListener("click",e=>{const b=e.target.closest(".pb");if(!b||b.classList.contains("done"))return;
+ if(!pSel||pSel.dataset.s===b.dataset.s){if(pSel)pSel.classList.remove("sel");pSel=b;b.classList.add("sel");if(b.dataset.s==="L")speak(b.dataset.k);return}
+ if(pSel.dataset.k===b.dataset.k){pSel.classList.add("done");b.classList.add("done");pSel=null;pLeft--;if(!pLeft)$("pairsR").textContent=pErr?`Done — ${pErr} mistake(s). New round?`:"Perfect round!"}
+ else{pErr++;const w=DECK.find(x=>x.en===pSel.dataset.k);if(w)wrong(w);b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400)}});
+/* generic multiple-choice runner */
+function runMC(root,items,render,n){let i=0,score=0;const box=$(root);
+ const step=()=>{if(i>=items.length){box.innerHTML=`<div class="big">${score} / ${items.length}</div><p class="hint" style="text-align:center">Помилки отримали ⭐.</p><div class="row" style="justify-content:center"><button class="main" onclick="ex.${n}()">Again</button></div>`;return}
+  const it=items[i];const r=render(it);box.innerHTML=`<div class="prog">${i+1} / ${items.length}</div>${r.q}<div class="opts">${r.o.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join("")}</div><p class="hint" id="${root}F" style="margin-top:12px"></p>`;
+  box.querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b||box.dataset.lock==="1")return;box.dataset.lock="1";
+   const good=r.o[+b.dataset.k]===r.a;box.querySelectorAll(".opts button").forEach(x=>{if(r.o[+x.dataset.k]===r.a)x.classList.add("ok");else if(x===b)x.classList.add("bad")});
+   if(good)score++;else if(it.w)wrong(it.w);$(root+"F").textContent=(r.fb||"");if(r.say)speak(r.say);
+   setTimeout(()=>{box.dataset.lock="";i++;step()},good?900:2200)}};
+ box.dataset.lock="";step()}
+const others=(w,f,k)=>shuffle(DECK.filter(x=>x!==w&&f(x)!==f(w))).slice(0,k).map(f);
+/* 2 gaps */
+ex.gaps=()=>{const items=shuffle(pool("#s4").filter(gapOK)).slice(0,8).map(w=>({w}));
+ runMC("gaps",items,({w})=>{const key=w.en.replace(/[.?]$/,"");const q=esc(w.ex).replace(new RegExp(esc(key).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i"),"<u>&nbsp;</u>");
+  return{q:`<div class="q">${q}</div><p class="hint">${esc(w.ua)}</p>`,o:shuffle([key].concat(others(w,x=>x.en.replace(/[.?]$/,""),3))),a:key,say:w.ex}},"gaps")};
+/* 3 quiz */
+ex.quiz=()=>{const items=shuffle(pool("#s5")).slice(0,10).map(w=>({w}));
+ runMC("quiz",items,({w})=>({q:`<div class="q">${esc(w.ua)}</div>`,o:shuffle([w.en].concat(others(w,x=>x.en,3))),a:w.en,say:w.en,fb:w.ex}),"quiz")};
+/* 4 dictation */
+let dItems=[],dI=0,dScore=0;
+ex.dict=()=>{dItems=shuffle(pool("#s6")).slice(0,8);dI=0;dScore=0;dStep()};
+function dStep(){const box=$("dict");if(dI>=dItems.length){box.innerHTML=`<div class="big">${dScore} / ${dItems.length}</div><div class="row" style="justify-content:center"><button class="main" onclick="ex.dict()">Again</button></div>`;return}
+ const w=dItems[dI];box.innerHTML=`<div class="prog">${dI+1} / ${dItems.length}</div><div class="row" style="margin:12px 0"><button onclick="speak(dItems0().en)" aria-label="play">🔊 Play</button><button onclick="speak(dItems0().en,.6)" aria-label="slow">🐢 Slow</button></div><input type="text" id="dIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type what you hear…"><div class="row" style="margin-top:10px"><button class="main" id="dBtn" onclick="dCheck()">Check</button><span class="res" id="dR"></span></div>`;
+ setTimeout(()=>{speak(w.en);const i=$("dIn");i.focus();i.onkeydown=e=>{if(e.key==="Enter")dCheck()}},300)}
+window.dItems0=()=>dItems[dI];
+window.dCheck=()=>{const w=dItems[dI],inp=$("dIn");if($("dBtn").textContent==="Next"){dI++;dStep();return}
+ const good=norm(inp.value)===norm(w.en);inp.classList.add(good?"ok":"bad");if(good)dScore++;else wrong(w);
+ $("dR").textContent=(good?"✓ ":"✗ ")+w.en+" — "+w.ua;$("dBtn").textContent="Next";$("dBtn").focus()};
+/* 5 forks */
+const FORKS=[["___ sport","do","make"],["___ friends","make","do"],["___ the housework","do","make"],["___ a break","take","do"],["___ research","do","make"],["___ a chat","have","make"],["___ to podcasts","listen","hear"],["___ on with colleagues","get","go"],["___ time with family","spend","pass"],["___ fluent English","speak","talk"],["my mother ___","tongue","language"],["Can you ___ that, please?","repeat","return"],["___ up a language","pick","take"],["___ lunch at one","have","make"],["___ out on Fridays","go","get"],["___ the news online","read","see"]];
+let fk={t:null,end:0,s:0,cur:null,run:false,order:[]};
+ex.forkStart=()=>{fk.s=0;fk.run=true;const F=X("forks");fk.order=shuffle(F.concat(F));fk.end=performance.now()+45000;$("fkGo").textContent="…";$("fkR").textContent="";$("fkB").textContent="Best: "+S.best;fkNext();
+ const tick=()=>{if(!fk.run)return;const left=fk.end-performance.now();$("fkT").style.width=Math.max(0,left/450)+"%";if(left<=0){fkEnd();return}fk.t=requestAnimationFrame(tick)};fk.t=requestAnimationFrame(tick)};
+function fkNext(){const f=fk.order.shift()||shuffle(X("forks"))[0];fk.cur=f;const o=Math.random()<.5?[f[1],f[2]]:[f[2],f[1]];$("fkQ").textContent=f[0];
+ $("fkO").innerHTML=o.map(x=>`<button onclick="fkPick('${x}',this)">${x}</button>`).join("")}
+window.fkPick=(x,b)=>{if(!fk.run)return;const good=x===fk.cur[1];b.classList.add(good?"ok":"bad");if(good)fk.s++;else{fk.end-=3000;$("fkR").textContent="−3 s · "+fk.cur[0].replace("___",fk.cur[1])}
+ $("fkS").textContent="Score "+fk.s;setTimeout(()=>{if(fk.run)fkNext()},good?200:700)};
+function fkEnd(){fk.run=false;cancelAnimationFrame(fk.t);$("fkQ").textContent="Time! Score: "+fk.s;$("fkO").innerHTML="";const rec=fk.s>S.best;if(rec){S.best=fk.s;save()}$("fkR").textContent=rec?"New record!":"Best: "+S.best;$("fkGo").textContent="Play again"}
+ex.forkStop=()=>{if(fk.run){fk.run=false;cancelAnimationFrame(fk.t);$("fkGo").textContent="Start";$("fkQ").textContent="Ready?";$("fkO").innerHTML=""}};
+document.addEventListener("keydown",e=>{if(cur!==7||!fk.run)return;const bs=$("fkO").querySelectorAll("button");if(e.key==="ArrowLeft"&&bs[0])bs[0].click();if(e.key==="ArrowRight"&&bs[1])bs[1].click()});
+/* 6 categories */
+let cItems=[],cPlace={},cSel=null,CC=[];
+ex.cats=()=>{CC=shuffle(CATSf().filter(c=>DECK.filter(w=>w.cat===c&&!w.own).length>=2)).slice(0,4);cItems=[];CC.forEach(c=>cItems.push(...shuffle(DECK.filter(w=>w.cat===c)).slice(0,3)));cItems=shuffle(cItems);cPlace={};cSel=null;$("catR").textContent="";cDraw()};
+function cDraw(){$("cats").innerHTML=`<div class="pool">${cItems.map((w,i)=>cPlace[i]==null?`<button class="chip ${cSel===i?"sel":""}" data-i="${i}">${esc(w.en)}</button>`:"").join("")||"<span class='hint'>Усе розкладено — натисни Check.</span>"}</div><div class="bins">${CC.map((c,k)=>`<div class="bin" data-b="${k}"><h4>${esc(c)}</h4><div class="in">${cItems.map((w,i)=>cPlace[i]===k?`<button class="chip" data-i="${i}" data-in="1">${esc(w.en)}</button>`:"").join("")}</div></div>`).join("")}</div>`}
+$("cats").addEventListener("click",e=>{const c=e.target.closest(".chip"),b=e.target.closest(".bin");if(c&&c.dataset.in){delete cPlace[c.dataset.i];cDraw();return}
+ if(c){cSel=+c.dataset.i;speak(cItems[cSel].en);cDraw();return}if(b&&cSel!=null){cPlace[cSel]=+b.dataset.b;cSel=null;cDraw()}});
+ex.catCheck=()=>{let ok=0;$("cats").querySelectorAll(".bin .chip").forEach(c=>{const w=cItems[c.dataset.i],g=CC[cPlace[c.dataset.i]]===w.cat;c.classList.add(g?"ok":"bad");if(g)ok++;else wrong(w)});$("catR").textContent=ok+" / "+cItems.length};
+/* 7 mistakes (lesson grammar + collocations) */
+const MIST=[["What time you get up?","What time do you get up?"],["Do you make sport?","Do you do sport?"],["Where do you usually have lunch?",""],["How often you go out with friends?","How often do you go out with friends?"],["Who does the housework in your family?",""],["Who does make friends easily?","Who makes friends easily?"],["Do you listen podcasts?","Do you listen to podcasts?"],["What do you listen to on the way to work?",""],["How you spell it?","How do you spell it?"],["Do you get on with your colleagues?",""],["Who you spend time with at weekends?","Who do you spend time with at weekends?"],["Can you to repeat that, please?","Can you repeat that, please?"],["Did you took a break?","Did you take a break?"],["What is your mother language?","What is your mother tongue?"],["Who teaches you English?",""],["What does your research about?","What is your research about?"]];
+ex.mist=()=>{const items=shuffle(X("mist")).slice(0,10);runMC("mist",items,it=>({q:`<div class="q">${esc(it[0])}</div>`,o:["✓ Right","✗ Wrong"],a:it[1]?"✗ Wrong":"✓ Right",fb:it[1]?"Correct: "+it[1]:"Yes, this one is correct.",say:it[1]||it[0]}),"mist")};
+/* 8 situations */
+const SIT=[["Колега назвав прізвище, а ти не розчула.",["Sorry, can you repeat that, please?","Sorry, can you say again?","Repeat, please you?"]],["Хочеш дізнатися, як пишеться ім'я нового студента.",["How do you spell your name?","How your name is spelled you?","How do you write letters your name?"]],["Тебе питають, чи працюєш ти у вихідні, а відповідь — по-різному.",["It depends.","It's depending.","Depends of."]],["Ти розповіла про своє хобі й хочеш повернути питання.",["What about you?","And about you?","What you?"]],["Пропонуєш колегам перепочити після довгого засідання.",["Let's take a break.","Let's do a break.","Let's make a break."]],["Дзвониш у готель перед конференцією: у тебе вже є бронь.",["I have a reservation for two nights.","I have a reservation on two nights.","I am reserved for two nights."]],["Питаєш студента, чи ладнає він із групою.",["Do you get on with your group?","Are you get on with your group?","Do you get with your group on?"]],["Знайомий на конференції говорить трьома мовами; питаєш, яка в нього рідна.",["What's your mother tongue?","What your mother tongue is?","What does your mother tongue?"]],["Хочеш дізнатися, де колега читає новини.",["Where do you read the news?","Where you read the news?","Where do you read news the?"]],["Пояснюєш іноземному колезі, чим займаєшся як науковиця.",["I do research on detective fiction.","I make research on detective fiction.","I do a research about detective fiction."]]];
+ex.sit=()=>{runMC("sit",shuffle(X("sit")).slice(0,8),it=>({q:`<div class="q">${esc(it[0])}</div>`,o:shuffle(it[1]),a:it[1][0],say:it[1][0]}),"sit")};
+
+const XDATA={"pre-1A":{forks:FORKS,mist:MIST,sit:SIT}};
+function X(n){const ids=S.deck==="all"?DECKS.map(d=>d.id):[S.deck];let a=ids.flatMap(i=>(XDATA[i]||{})[n]||[]);if(!a.length)a=Object.values(XDATA).flatMap(x=>x[n]||[]);return a}
+/* ---------- 11 own words ---------- */
+function drawCats(){$("aC").innerHTML=CATSf().concat(["My words"]).map(c=>`<option ${c==="My words"?"selected":""}>${esc(c)}</option>`).join("")}drawCats();
+window.addOwn=()=>{const en=$("aE").value.trim(),ua=$("aU").value.trim();if(!en||!ua){$("aE").classList.toggle("bad",!en);$("aU").classList.toggle("bad",!ua);return}
+ if(ALL.some(w=>norm(w.en)===norm(en)))return;S.own.push({en,ua,ex:$("aX").value.trim(),cat:$("aC").value,d:S.deck==="all"?DECKS[DECKS.length-1].id:S.deck});save();build();stat();["aE","aU","aX"].forEach(i=>{$(i).value="";$(i).classList.remove("bad")});drawDeckTxt()};
+window.importList=()=>{let add=0,st=0;$("imp").value.split("\n").forEach(l=>{l=l.trim();if(!l||l.startsWith("#"))return;const p=(l.includes("|")?l.split("|"):l.split(" — ")).map(s=>s.trim());if(p.length<2)return;
+  const ex0=ALL.find(w=>norm(w.en)===norm(p[0])||norm(w.en).startsWith(norm(p[0])));if(ex0){if(!isStar(ex0)){star(ex0.k,true);st++}return}
+  S.own.push({en:p[0],ua:p[1],ex:p[2]||"",cat:"My words",d:S.deck==="all"?DECKS[DECKS.length-1].id:S.deck});add++});save();build();stat();drawDeckTxt();$("impR").textContent=`Added ${add} · starred ${st}`;$("imp").value=""};
+function deckText(){let t="",last="";DECK.forEach(w=>{if(w.cat!==last){t+=(t?"\n":"")+"# "+w.cat+"\n";last=w.cat}t+=w.en+" | "+w.ua+" | "+w.ex+"\n"});return t}
+function drawDeckTxt(){$("deckTxt").value=deckText()}
+window.copyDeck=()=>{const t=deckText();try{navigator.clipboard.writeText(t).then(()=>$("cpR").textContent="Copied ✓",()=>{$("deckTxt").select();$("cpR").textContent="Selected — press Ctrl+C"})}catch(e){$("deckTxt").select()}};
+window.speak=speak;
+
+$("deckSel").innerHTML=`<option value="all">All decks</option>`+DECKS.map(d=>`<option value="${d.id}">${esc(d.title)}</option>`).join("");$("deckSel").value=S.deck;
+$("deckSel").onchange=e=>{S.deck=e.target.value;save();build();drawCats();go(cur)};
+build();const h=location.hash.match(/^#page-(\d+)$/);go(h?+h[1]:(S.page||1));
+}
+</script>
+</body>
+</html>

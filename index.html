@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My road to B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear, a little proud — a personal route map
+   IDEA: a metro map: three lines (Pre-Int, Intermediate, Upper-Int), every lesson a station
+   PICTURE: the lines themselves, with done / current / open / coming-soon stations
+   COLOUR and TYPE: white ground, cobalt band, tangerine for "you are here"; Space Grotesk + Inter
+   LAYOUT: band with title + continue card; today strip; the three lines; small footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101218);--panel:light-dark(#ffffff,#181b24);--ink:light-dark(#151821,#e9ecf3);--soft:light-dark(#5b6274,#9aa3b8);--line:light-dark(#e2e5ec,#2a2f3d);--co:light-dark(#2346d8,#7d95ff);--tan:light-dark(#ff7a1a,#ff9a4d);--l1:light-dark(#2346d8,#7d95ff);--l2:light-dark(#0f8f6a,#4fd1a5);--l3:light-dark(#c2185b,#ff6fa6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--co);color:#fff;padding:clamp(26px,4vw,52px) 0 clamp(22px,3vw,40px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+.top h1{font-size:clamp(36px,5.5vw,56px)}
+.top p{margin:.6em 0 0;max-width:56ch;opacity:.92}
+.meter{margin-top:18px;display:flex;gap:12px;align-items:center;font-weight:700}
+.meter .b{flex:1;max-width:340px;height:12px;border-radius:6px;background:#ffffff40;overflow:hidden}.meter .b i{display:block;height:100%;width:0;background:var(--tan)}
+.cont{background:#fff;color:#151821;border-radius:18px;padding:20px;box-shadow:0 14px 30px -18px #000a}
+.cont small{color:#5b6274;font-weight:600}.cont h3{font-size:24px;margin:4px 0 6px}
+.cont .go{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--tan);color:#151821;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 18px;min-height:44px}
+@media(max-width:760px){.top .wrap{grid-template-columns:1fr}}
+</style>
+<header class="top"><div class="wrap">
+ <div>
+  <h1>My road to B2</h1>
+  <p>Самостійний курс Ані: English File Pre-Intermediate → Intermediate → Upper-Intermediate. Граматика й лексика до рівня B2, 4–5 годин на тиждень.</p>
+  <div class="meter"><span id="pct">0%</span><span class="b"><i id="pbar"></i></span><span id="pcount"></span></div>
+ </div>
+ <div class="cont" id="cont"></div>
+</div></header>
+
+<style>
+.today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px auto}
+.tile{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--panel);text-decoration:none;display:block}
+a.tile:hover{border-color:var(--co)}
+.tile b{font-family:"Space Grotesk",sans-serif;font-size:30px;display:block}
+.tile span{color:var(--soft);font-size:14px}
+@media(max-width:760px){.today{grid-template-columns:1fr}}
+</style>
+<div class="wrap today">
+ <a class="tile" href="wordbank.html"><b id="due">—</b><span>Word Bank: картки на сьогодні · 10 хв щодня</span></a>
+ <div class="tile"><b>3 сесії</b><span>на тиждень: дві по 75–90 хв і одна у вихідні (Vocabulary in Use, тексти)</span></div>
+ <a class="tile" href="https://claude.ai/artifact/C1JigQgrfUKZSdYXdCtVxy"><b>План</b><span>Від B1 до B2: алгоритм уроку, контрольні точки (відкривається в Claude)</span></a>
+</div>
+
+<style>
+.line{margin:30px auto 10px}
+.line h2{font-size:clamp(24px,3vw,32px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.line h2 i{width:18px;height:18px;border-radius:50%;background:var(--c);display:inline-block}
+.line h2 small{font:600 14px Inter,sans-serif;color:var(--soft)}
+.stations{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:18px 10px;margin-top:16px;padding-top:4px}
+.st{position:relative;padding-top:30px;text-decoration:none;display:block}
+.st::before{content:"";position:absolute;left:-10px;right:0;top:12px;height:6px;background:var(--c);opacity:.35;border-radius:3px}
+.st .dot{position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;background:var(--panel);border:5px solid var(--c);z-index:1}
+.st.done .dot{background:var(--c)}
+.st.cur .dot{border-color:var(--tan);background:var(--tan);box-shadow:0 0 0 6px color-mix(in srgb,var(--tan) 30%,transparent);animation:p 1.8s infinite}
+@keyframes p{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--tan) 10%,transparent)}}
+.st .code{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px}
+.st .t{display:block;font-size:13.5px;line-height:1.3}
+.st .g{display:block;font-size:12px;color:var(--soft);margin-top:2px;line-height:1.3}
+.st .s{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.st.soon{opacity:.5}.st.soon .s{background:var(--line);color:var(--soft)}
+a.st:hover .t{text-decoration:underline}
+.st.rc .dot{border-radius:5px}
+</style>
+<main class="wrap" id="map"></main>
+
+<style>
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--soft);font-size:14px}
+footer p{margin:.3em 0}
+</style>
+<footer class="wrap">
+ <p><b>Як це працює.</b> Прогрес уроків і Word Bank зберігаються в цьому браузері на цьому пристрої. Аудіо з підручника на сайт не викладається: на сторінках з аудіо натисни «Підключити папку з аудіо підручника» й вибери папку з mp3 на своєму комп'ютері.</p>
+ <p>Тексти для читання — власні адаптації творів у суспільному надбанні та відкритих джерел; посилання на оригінали — у ключах кожного уроку.</p>
+</footer>
+
+<script>
+{
+/* Lessons that already exist: course id -> file. Add one line per new lesson. */
+const READY={"pre-1A":"lessons/pre-1A-all-about-you.html"};
+const COURSE=[{"id": "pre", "name": "Pre-Intermediate", "sub": "English File 5e · тижні 2–11", "items": [{"code": "1A", "title": "All about you", "topic": "word order in questions · common verb phrases"}, {"code": "1B", "title": "Looking good", "topic": "present simple · appearance and personality"}, {"code": "1C", "title": "Remakes", "topic": "present continuous · clothes, prepositions of place"}, {"code": "", "title": "Practical English 1", "topic": "calling reception · social English"}, {"code": "2A", "title": "Lost… and found?", "topic": "past simple · holidays, -ed endings"}, {"code": "2B", "title": "On top of the world", "topic": "past continuous · at, in, on"}, {"code": "2C", "title": "One dark October evening", "topic": "time sequencers and connectors · verb phrases"}, {"code": "", "title": "Revise and Check 1&2", "topic": "контроль"}, {"code": "3A", "title": "The waiting game", "topic": "be going to: plans and predictions · airports"}, {"code": "3B", "title": "Can we meet?", "topic": "present continuous for arrangements · verbs + prepositions"}, {"code": "3C", "title": "Word games", "topic": "defining relative clauses · paraphrasing"}, {"code": "", "title": "Practical English 2", "topic": "problems at a restaurant"}, {"code": "4A", "title": "Have you finished yet?", "topic": "present perfect + yet, just, already · housework, make or do"}, {"code": "4B", "title": "How we shop", "topic": "present perfect or past simple? (1) · shopping"}, {"code": "4C", "title": "Weekend envy", "topic": "something, anything, nothing · -ed / -ing adjectives"}, {"code": "", "title": "Revise and Check 3&4", "topic": "контроль"}, {"code": "5A", "title": "Fast forward", "topic": "comparatives, as…as · types of numbers"}, {"code": "5B", "title": "Superlative cities?", "topic": "superlatives + ever + present perfect · describing a town"}, {"code": "5C", "title": "Too much or not enough?", "topic": "quantifiers, too, (not) enough · health and the body"}, {"code": "", "title": "Practical English 3", "topic": "taking something back"}, {"code": "6A", "title": "Optimist or pessimist?", "topic": "will / won't: predictions · opposite verbs"}, {"code": "6B", "title": "Love will find a way", "topic": "will / won't / shall: other uses · verb + back"}, {"code": "6C", "title": "Sweet dreams?", "topic": "review of verb forms · modifiers"}, {"code": "", "title": "Revise and Check 5&6", "topic": "контроль"}, {"code": "7A", "title": "I will survive", "topic": "uses of the infinitive with to · verbs + infinitive"}, {"code": "7B", "title": "Happy days", "topic": "uses of the gerund · verbs + gerund"}, {"code": "7C", "title": "Could you pass the test?", "topic": "have to, don't have to, must, mustn't · adjectives + prepositions"}, {"code": "", "title": "Practical English 4", "topic": "at the pharmacy"}, {"code": "8A", "title": "Should I or shouldn't I?", "topic": "should · get"}, {"code": "8B", "title": "Absolutely typical!", "topic": "first conditional · confusing verbs"}, {"code": "8C", "title": "Who is Vivienne?", "topic": "possessive pronouns · adverbs of manner"}, {"code": "", "title": "Revise and Check 7&8", "topic": "контроль"}, {"code": "9A", "title": "Watch out!", "topic": "second conditional · animals and insects"}, {"code": "9B", "title": "Don't panic!", "topic": "present perfect + for and since · words related to fear"}, {"code": "9C", "title": "Born to be stars", "topic": "present perfect or past simple? (2) · biographies"}, {"code": "", "title": "Practical English 5", "topic": "following directions"}, {"code": "10A", "title": "Winners and losers", "topic": "expressing movement · sports"}, {"code": "10B", "title": "Larks and owls", "topic": "word order of phrasal verbs"}, {"code": "10C", "title": "Inventions that changed the world", "topic": "the passive · people from different countries"}, {"code": "", "title": "Revise and Check 9&10", "topic": "контроль"}, {"code": "11A", "title": "Live and learn", "topic": "used to · school subjects"}, {"code": "11B", "title": "Make up your mind!", "topic": "might · word building: noun formation"}, {"code": "11C", "title": "Find your 'twin'", "topic": "so, neither + auxiliaries · similarities and differences"}, {"code": "", "title": "Practical English 6", "topic": "phoning and leaving a message"}, {"code": "12A", "title": "Strange but true!", "topic": "past perfect · time expressions"}, {"code": "12B", "title": "Don't tell anybody!", "topic": "reported speech · say or tell?"}, {"code": "12C", "title": "The English File quiz", "topic": "questions without auxiliaries · question words"}, {"code": "", "title": "Revise and Check 11&12", "topic": "контроль"}]}, {"id": "int", "name": "Intermediate", "sub": "English File 5e · тижні 13–28", "items": [{"code": "1A", "title": "How we eat", "topic": "present simple and continuous, action and non-action verbs · food and cooking"}, {"code": "1B", "title": "Happy families?", "topic": "future forms: present continuous, be going to, will · family, personality adjectives"}, {"code": "", "title": "Practical English 1", "topic": "reacting to what people say"}, {"code": "2A", "title": "Spend or save?", "topic": "present perfect and past simple · money"}, {"code": "2B", "title": "Life-changing", "topic": "present perfect + for / since, present perfect continuous · strong adjectives"}, {"code": "", "title": "Revise and Check 1&2", "topic": "контроль"}, {"code": "3A", "title": "Who got there first?", "topic": "choosing between comparatives and superlatives · transport"}, {"code": "3B", "title": "Challenging stereotypes", "topic": "articles: a / an, the, no article · verbs / adjectives + prepositions"}, {"code": "", "title": "Practical English 2", "topic": "giving opinions"}, {"code": "4A", "title": "Modern manners", "topic": "obligation and prohibition: have to, must, should · phone language"}, {"code": "4B", "title": "Yes, we can!", "topic": "ability and possibility: can, could, be able to · -ed / -ing adjectives"}, {"code": "", "title": "Revise and Check 3&4", "topic": "контроль"}, {"code": "5A", "title": "Good sports", "topic": "past tenses: simple, continuous, perfect · sport"}, {"code": "5B", "title": "Best Friends Forever", "topic": "past and present habits and states · relationships"}, {"code": "", "title": "Practical English 3", "topic": "permissions and requests"}, {"code": "6A", "title": "Extra information", "topic": "passive (all tenses) · cinema"}, {"code": "6B", "title": "In the picture", "topic": "modals of deduction: might, can't, must · the body"}, {"code": "", "title": "Revise and Check 5&6", "topic": "контроль"}, {"code": "7A", "title": "Term time", "topic": "first conditional and future time clauses + when, until, etc. · education"}, {"code": "7B", "title": "House or home?", "topic": "second conditional, choosing between conditionals · houses"}, {"code": "", "title": "Practical English 4", "topic": "making suggestions"}, {"code": "8A", "title": "The right job for you", "topic": "choosing between gerunds and infinitives · work"}, {"code": "8B", "title": "Service with a smile?", "topic": "reported speech: sentences and questions · making nouns from verbs"}, {"code": "", "title": "Revise and Check 7&8", "topic": "контроль"}, {"code": "9A", "title": "I was so lucky!", "topic": "third conditional · making adjectives and adverbs"}, {"code": "9B", "title": "Power cut", "topic": "quantifiers · electronic devices"}, {"code": "", "title": "Practical English 5", "topic": "asking indirect questions"}, {"code": "10A", "title": "Idols and icons", "topic": "relative clauses: defining and non-defining · compound nouns"}, {"code": "10B", "title": "And the murderer is…", "topic": "question tags · crime"}, {"code": "", "title": "Revise and Check 9&10", "topic": "контроль"}]}, {"id": "up", "name": "Upper-Intermediate", "sub": "English File 4th ed. · тижні 30–50", "items": [{"code": "1A", "title": "Questions and answers", "topic": "question formation · working out meaning from context"}, {"code": "1B", "title": "It's a mystery", "topic": "auxiliary verbs, the…, the… + comparatives · compound adjectives, modifiers"}, {"code": "", "title": "Colloquial English 1: getting a job", "topic": "інтерв'ю + опитування"}, {"code": "2A", "title": "Doctor, doctor!", "topic": "present perfect simple and continuous · illnesses and injuries"}, {"code": "2B", "title": "Act your age", "topic": "using adjectives as nouns, adjective order · clothes and fashion"}, {"code": "", "title": "Revise and Check 1&2", "topic": "контроль"}, {"code": "3A", "title": "Fasten your seat belts", "topic": "narrative tenses, past perfect continuous, so / such… that · air travel"}, {"code": "3B", "title": "A really good ending?", "topic": "the position of adverbs and adverbial phrases"}, {"code": "", "title": "Colloquial English 2: books", "topic": "інтерв'ю + опитування"}, {"code": "4A", "title": "Stormy weather", "topic": "future perfect and future continuous · the environment, weather"}, {"code": "4B", "title": "A risky business", "topic": "zero and first conditionals, future time clauses · expressions with take"}, {"code": "", "title": "Revise and Check 3&4", "topic": "контроль"}, {"code": "5A", "title": "I'm a survivor", "topic": "unreal conditionals · feelings"}, {"code": "5B", "title": "Wish you were here", "topic": "wish for present / future, wish for past regrets · feelings with verbs or -ed / -ing adjectives"}, {"code": "", "title": "Colloquial English 3: waste", "topic": "інтерв'ю + опитування"}, {"code": "6A", "title": "Night night", "topic": "used to, be used to, get used to · sleep"}, {"code": "6B", "title": "Music to my ears", "topic": "gerunds and infinitives · music, words from other languages"}, {"code": "", "title": "Revise and Check 5&6", "topic": "контроль"}, {"code": "7A", "title": "Let's not argue", "topic": "past modals: must have, etc.; would rather · verbs often confused"}, {"code": "7B", "title": "It's all an act", "topic": "verbs of the senses · the body"}, {"code": "", "title": "Colloquial English 4: performances", "topic": "інтерв'ю + опитування"}, {"code": "8A", "title": "Cutting crime", "topic": "the passive (all forms); have something done; it is said that… · crime and punishment"}, {"code": "8B", "title": "Fake news", "topic": "reporting verbs · the media"}, {"code": "", "title": "Revise and Check 7&8", "topic": "контроль"}, {"code": "9A", "title": "Good business?", "topic": "clauses of contrast and purpose · advertising, business"}, {"code": "9B", "title": "Super cities", "topic": "uncountable and plural nouns · word building: prefixes and suffixes"}, {"code": "", "title": "Colloquial English 5: advertising", "topic": "інтерв'ю + опитування"}, {"code": "10A", "title": "Science fact, science fiction", "topic": "quantifiers: all, every, both, etc. · science"}, {"code": "10B", "title": "Free speech", "topic": "articles · collocation: word pairs"}, {"code": "", "title": "Revise and Check 9&10", "topic": "контроль"}]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let P={};try{P=JSON.parse(localStorage.getItem("efb2-progress"))||{}}catch(e){}
+const colors={pre:"var(--l1)",int:"var(--l2)",up:"var(--l3)"};
+const idOf=(stage,it,i)=>stage+"-"+(it.code||("x"+i));
+let total=0,done=0;
+document.getElementById("map").innerHTML=COURSE.map(st=>{
+ const items=st.items.map((it,i)=>{const id=idOf(st.id,it,i),f=READY[id],p=P[id];total++;
+  const fin=p&&p.total&&p.done>=p.total;if(fin)done++;
+  const cls=["st",fin?"done":"",P._last===id&&!fin?"cur":"",f?"":"soon",/^Revise/.test(it.title)?"rc":""].join(" ");
+  const code=it.code||(/^Practical/.test(it.title)?"PE":/^Colloquial/.test(it.title)?"CE":"R&C");
+  const title=it.code?it.title:it.title.replace(/^(Practical English|Colloquial English|Revise and Check)\s*/,"$1 ");
+  const stat=f?(fin?"✓ пройдено":p?`${p.done}/${p.total} сторінок`:"відкрити"):"скоро";
+  const inner=`<span class="dot"></span><span class="code">${esc(code)}</span><span class="t">${esc(title)}</span><span class="g">${esc(it.topic.split("·")[0].trim())}</span><span class="s">${stat}</span>`;
+  return f?`<a class="${cls}" href="${f}${p&&p.page?"#page-"+p.page:""}">${inner}</a>`:`<div class="${cls}">${inner}</div>`}).join("");
+ return `<section class="line" style="--c:${colors[st.id]}"><h2><i></i>${esc(st.name)} <small>${esc(st.sub)}</small></h2><div class="stations">${items}</div></section>`}).join("");
+const pct=Math.round(done/total*100);document.getElementById("pct").textContent=pct+"%";document.getElementById("pbar").style.width=Math.max(pct,1)+"%";document.getElementById("pcount").textContent=done+" / "+total+" уроків";
+/* continue card */
+const lastId=P._last&&READY[P._last]?P._last:Object.keys(READY)[0];
+const [sid,...rest]=lastId.split("-");const st=COURSE.find(s=>s.id===sid);const it=st.items.find(x=>x.code===rest.join("-"))||st.items[0];const lp=P[lastId];
+document.getElementById("cont").innerHTML=`<small>${lp?"Продовжити":"Почати"} · ${esc(st.name)}</small><h3>${esc(it.code)} ${esc(it.title)}</h3><div>${esc(it.topic)}</div>${lp?`<div style="margin-top:6px;color:#5b6274">Сторінка ${lp.page} · пройдено ${lp.done}/${lp.total} · ${lp.last}</div>`:""}<a class="go" href="${READY[lastId]}${lp&&lp.page?"#page-"+lp.page:""}">${lp?"Продовжити":"Почати урок"} →</a>`;
+/* word bank due */
+try{const W=JSON.parse(localStorage.getItem("wb-b2"));const d=new Date(),t=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ const n=W&&W.st?Object.values(W.st).filter(x=>x.due<=t).length:null;document.getElementById("due").textContent=n==null?"Почати":n+" карток"}catch(e){document.getElementById("due").textContent="Почати"}
+}
+</script>
+</body>
+</html>
